@@ -27,7 +27,7 @@ def test_settings_defaults(clean_env):
     assert s.llm_model == "deepseek-chat"
     assert s.llm_fallback_providers == ["nvidia", "gemini", "glm"]
     assert s.embedding_device == "auto"
-    assert s.abstain_threshold == pytest.approx(0.30)
+    assert s.abstain_threshold == pytest.approx(0.40)
     assert s.rec_weights == {"P": 0.4, "K": 0.4, "D": 0.2}
     assert s.quiz_level_thresholds == {"advanced": 0.8, "intermediate": 0.5}
 
