@@ -24,7 +24,8 @@ def engine(tmp_path):
         connect_args={"check_same_thread": False},
     )
     Base.metadata.create_all(engine)
-    return engine
+    yield engine
+    engine.dispose()
 
 
 @pytest.fixture
