@@ -444,5 +444,2513 @@
     "resource_type": "textbook",
     "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
     "case": false
+  },
+  {
+    "file": "arxiv/2612.06265v1.pdf",
+    "title": "arXiv 2612.06265v1 — Neglecting mesoscale emission plumes underestimates aerosol-cloud-climate cooling",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06265v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06156v1.pdf",
+    "title": "arXiv 2612.06156v1 — Ocean boundary forecasts enhance hybrid dynamical-AI seasonal prediction",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06156v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06151v1.pdf",
+    "title": "arXiv 2612.06151v1 — The Oxygen Fugacity Gradient of Rocky Worlds",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06151v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05767v1.pdf",
+    "title": "arXiv 2612.05767v1 — Enhancing global subseasonal forecasts with the multi-clock generative model Rescene-S2S",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05767v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05495v1.pdf",
+    "title": "arXiv 2612.05495v1 — IRRADIA: an Attention-based Neural emulation of Infrared Radiative Transfer Model for hyperspectral sensors",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05495v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05112v1.pdf",
+    "title": "arXiv 2612.05112v1 — First Operational Verification of a Kilometre-Scale Regional Forecasting System for India: The WeatherEx Forecasting System (WFS), 2018-2026",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05112v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.04939v1.pdf",
+    "title": "arXiv 2612.04939v1 — ICE-T: An Integrated Ice Crystal Embeddings and Thermodynamics Dataset",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.04939v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.04739v1.pdf",
+    "title": "arXiv 2612.04739v1 — Instrument intercomparison of in situ water vapor measurements in the UTLS during the ACCLIP aircraft campaign",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.04739v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.04729v1.pdf",
+    "title": "arXiv 2612.04729v1 — Human-Agent Forensics and Recovery of an Extreme-Scale Climate Dataset",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.04729v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.04695v1.pdf",
+    "title": "arXiv 2612.04695v1 — Relative Atlantic Warming and a La Niña-Like Pacific Trend in the Post-1980 Increase in North Atlantic Hurricane Activity: A Statistical Decomposition",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.04695v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.04572v1.pdf",
+    "title": "arXiv 2612.04572v1 — A multidecadal resolution-enhanced Arctic Sea Ice record from Generative AI",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.04572v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.03601v1.pdf",
+    "title": "arXiv 2612.03601v1 — Causal collapse in autoregressive AI emulators of the coupled Earth system",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.03601v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.03564v1.pdf",
+    "title": "arXiv 2612.03564v1 — The signal-to-noise paradox in initialised forecasts: A simple explanation",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.03564v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.03430v1.pdf",
+    "title": "arXiv 2612.03430v1 — Semi-convection in a rotating spherical shell at low Rayleigh numbers",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.03430v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.02946v1.pdf",
+    "title": "arXiv 2612.02946v1 — Passive Acoustic Tracking of Multiple Sperm Whales in 3-D Using Belief Propagation With Integrated Ray-Tracing",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.02946v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.02784v1.pdf",
+    "title": "arXiv 2612.02784v1 — ENSO Simulation in a Coupled AI Climate Emulator",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.02784v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.02723v1.pdf",
+    "title": "arXiv 2612.02723v1 — Observation-space verification of AI weather models in JEDI",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.02723v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.02711v1.pdf",
+    "title": "arXiv 2612.02711v1 — Integrating Surface Observations and Numerical Weather Prediction Guidance for Wind Gust Nowcasting Using a Tabular Foundation Model",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.02711v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.02275v1.pdf",
+    "title": "arXiv 2612.02275v1 — POC flux without sediment traps: estimation from autonomous oxygen concentration measurements",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.02275v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.02227v1.pdf",
+    "title": "arXiv 2612.02227v1 — Generative emulation of past and near-future climate variability",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.02227v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.01953v1.pdf",
+    "title": "arXiv 2612.01953v1 — A stage-by-stage checklist for responsible AI in weather and climate modelling",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.01953v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.01716v2.pdf",
+    "title": "arXiv 2612.01716v2 — Basin-Scale Nonlinear Dynamics of Thermohaline Ocean Circulation. Part II: Forecasting Tipping Points",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.01716v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.01539v1.pdf",
+    "title": "arXiv 2612.01539v1 — Bayesian learning and data assimilation with differentiable glacier mass-balance models",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.01539v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.01067v1.pdf",
+    "title": "arXiv 2612.01067v1 — Space Dart, a Delta-Wing Stratospheric Glider, for Entertainment, Education and Scientific Research",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.01067v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00839v1.pdf",
+    "title": "arXiv 2612.00839v1 — Quantum-Enhanced RainNet: A Hybrid Quantum-Classical Framework for Pixel-Level Segmentation of Hourly Heavy-Rainfall Events",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00839v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00613v1.pdf",
+    "title": "arXiv 2612.00613v1 — A Multi-Agent Artificial Intelligence Platform for Integrating State-of-the-Art AI Forecasting Models in the Atmospheric Sciences",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00613v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00516v1.pdf",
+    "title": "arXiv 2612.00516v1 — Connecting Climate Projections to Disaster Impacts and Economic Vulnerability through an Interactive Visual Analytics Dashboard",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00516v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00294v1.pdf",
+    "title": "arXiv 2612.00294v1 — Parameter Sensitivity of an Ultra-Low-Resolution Climate Model",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00294v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00192v1.pdf",
+    "title": "arXiv 2612.00192v1 — The Cascade Remembers: Measuring the Coherence of Turbulence",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00192v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.41660v1.pdf",
+    "title": "arXiv 2611.41660v1 — VistaCast: Global Subseasonal-to-Seasonal Weather Forecasting with One-Step Generative Ensemble",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.41660v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.41628v1.pdf",
+    "title": "arXiv 2611.41628v1 — Wave Decomposition and Power-Law Scaling of Vertical Momentum Fluxes on the Sphere: Application to the QBO",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.41628v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.41592v1.pdf",
+    "title": "arXiv 2611.41592v1 — Do Ionogram Images Improve Short-Term Forecasts of Post-Sunset Equatorial GNSS Scintillation?",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.41592v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.41428v1.pdf",
+    "title": "arXiv 2611.41428v1 — Language-model agents map and edit the weights of climate emulators",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.41428v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40734v1.pdf",
+    "title": "arXiv 2611.40734v1 — Post-processing probabilities of exceeding historical heat records",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40734v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40450v1.pdf",
+    "title": "arXiv 2611.40450v1 — Machine Learning for Climate Downscaling in CORDEX: Opportunities and Challenges",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40450v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40281v1.pdf",
+    "title": "arXiv 2611.40281v1 — Joint Controls of Stem Water Storage, Root Conductance, and Rhizosphere Radial Flow on Hydraulic Redistribution",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40281v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40166v1.pdf",
+    "title": "arXiv 2611.40166v1 — Subseasonal Predictability and Atmospheric Dynamics of the 2025 Los Angeles Wildfires Revealed by Hybrid Machine-Learning Simulations",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40166v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40120v1.pdf",
+    "title": "arXiv 2611.40120v1 — The central role of scientific goals in modeling complex multiscale systems in nature",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40120v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40084v1.pdf",
+    "title": "arXiv 2611.40084v1 — AI Climate Emulators Reproduce Their Parents' Temperature Extremes but Lose Land Memory",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40084v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.39632v1.pdf",
+    "title": "arXiv 2611.39632v1 — Simulation-Based Multi-Objective PID Tuning for Autonomous Surface Vessels in Random Sea States",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.39632v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.39581v1.pdf",
+    "title": "arXiv 2611.39581v1 — Enhancing Medium-range Global Weather Forecasting with Spherical Harmonic Test-Time Calibration",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.39581v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.39405v1.pdf",
+    "title": "arXiv 2611.39405v1 — Sand sizes held by the ridge geometry of a pufferfish nest",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.39405v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.38793v1.pdf",
+    "title": "arXiv 2611.38793v1 — Training-free hydrostatic adjustment and limiters allow stable multi-year rollouts of AI weather models",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.38793v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.38495v1.pdf",
+    "title": "arXiv 2611.38495v1 — Benchmarking AIMIP models over the satellite era: Reproducing the training record does not imply physical consistency",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.38495v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.37369v1.pdf",
+    "title": "arXiv 2611.37369v1 — Spatial Transferability of Machine Learning Downscaling Under Varying Surface and Orographic Conditions",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.37369v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.38110v1.pdf",
+    "title": "arXiv 2611.38110v1 — WEAVE: Weather-field Exchange for Atmospheric Variable Estimation",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.38110v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36744v1.pdf",
+    "title": "arXiv 2611.36744v1 — WRF-AeroMELD: Advecting a Learned Representation of Particle-Resolved Aerosol",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36744v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36626v2.pdf",
+    "title": "arXiv 2611.36626v2 — AIFS-TCSAT: Causal Forecast Corrections from Intermittent Satellite Observations",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36626v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36373v1.pdf",
+    "title": "arXiv 2611.36373v1 — Multi-Site Astronomical, Meteorological, and Geological Comparative Study across Italian Localities (1990-2014): The NGICS Synthesis",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36373v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36280v1.pdf",
+    "title": "arXiv 2611.36280v1 — Distributed Acoustic Sensing Links Millisecond Lightning-Pulse Charge Transfer to Thunder-Induced Ground Motion",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36280v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36102v1.pdf",
+    "title": "arXiv 2611.36102v1 — Imposed mesoscale moisture heterogeneity enhances shortwave cloud radiative effects in large-eddy simulations of trade cumuli",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36102v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.35451v1.pdf",
+    "title": "arXiv 2611.35451v1 — Denoising Low-Latitude Ionograms Without Losing Spread-F Echoes",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.35451v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.35266v1.pdf",
+    "title": "arXiv 2611.35266v1 — A conservative Runge-Kutta framework for nonlinear free-surface ocean models",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.35266v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.35256v1.pdf",
+    "title": "arXiv 2611.35256v1 — Anvil cirrus suppresses tropical altocumulus",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.35256v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.35198v1.pdf",
+    "title": "arXiv 2611.35198v1 — Fine-tuning Earth System Emulators for Accurate Extreme Precipitation Projections",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.35198v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.34718v1.pdf",
+    "title": "arXiv 2611.34718v1 — ENSO-linked redistribution of post-monsoon tropical cyclone energy between the Arabian Sea and the Bay of Bengal: 1982--2025",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.34718v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.34574v1.pdf",
+    "title": "arXiv 2611.34574v1 — CLM-JAX v3.2.46: a differentiable, GPU-accelerated land surface model numerically indistinguishable from the Community Land Model 5.0",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.34574v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.34296v1.pdf",
+    "title": "arXiv 2611.34296v1 — LatENSO v1.0: a learned latent state of the tropical Pacific for seasonal ENSO operators and forecasting",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.34296v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.33882v1.pdf",
+    "title": "arXiv 2611.33882v1 — Skysail: Altitude Control of Long-Duration Weather Balloons by Extracting Work from Wind Shear",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.33882v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.33383v2.pdf",
+    "title": "arXiv 2611.33383v2 — Basin-Scale Nonlinear Dynamics of Thermohaline Ocean Circulation. Part I: Theory",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.33383v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.32703v1.pdf",
+    "title": "arXiv 2611.32703v1 — Effect of humidity and phase transition on turbulent diffusion of droplets and water vapour in atmospheric turbulent flows",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.32703v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.32589v1.pdf",
+    "title": "arXiv 2611.32589v1 — A consistent generalised kinetic equation for damped ocean waves",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.32589v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.31564v1.pdf",
+    "title": "arXiv 2611.31564v1 — Evaluation of Machine-Learning Weather Models in Reproducing Mesoscale Tornado-Favorable Convective Environments",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.31564v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.31448v1.pdf",
+    "title": "arXiv 2611.31448v1 — Critical ocean physics on the edge of AMOC instability",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.31448v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.31064v1.pdf",
+    "title": "arXiv 2611.31064v1 — A Comparison of Uncertainty in AI and Dynamical Climate Ensembles",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.31064v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.30868v1.pdf",
+    "title": "arXiv 2611.30868v1 — MUNDO: a multiresolution generative framework for temporal downscaling",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.30868v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.30866v1.pdf",
+    "title": "arXiv 2611.30866v1 — An exact and differentiable rewrite of a coupled weather and fire model",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.30866v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.30806v2.pdf",
+    "title": "arXiv 2611.30806v2 — A Fitch-Based Wind Farm Parameterization for CM1: Implementation, Validation, and Impacts on Convection Initiation",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.30806v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.30198v1.pdf",
+    "title": "arXiv 2611.30198v1 — Geospatial foundation models and deep learning for climate resilience: a review of transfer, uncertainty and decision readiness",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.30198v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.30182v3.pdf",
+    "title": "arXiv 2611.30182v3 — COSIMA Cookbook: a community-driven resource for ocean and sea-ice modelling science",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.30182v3 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06141v1.pdf",
+    "title": "arXiv 2612.06141v1 — USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06141v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05509v1.pdf",
+    "title": "arXiv 2612.05509v1 — PharmkGPT A KG Enhanced RAG Framework for Reliable Biomedical Question Answering in Alzheimer's and Delirium",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05509v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05414v1.pdf",
+    "title": "arXiv 2612.05414v1 — Ontology-RAG: Zero-LLM-Index Subject-Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05414v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05132v1.pdf",
+    "title": "arXiv 2612.05132v1 — Training-Free Improvement with Translation-Instruction Soft-Token Injection for Indonesian Retrieval Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05132v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.03679v1.pdf",
+    "title": "arXiv 2612.03679v1 — LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.03679v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.03623v1.pdf",
+    "title": "arXiv 2612.03623v1 — Web-to-Table: A Comparison of RAG Pipelines for Web-based Table Completion",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.03623v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.01982v1.pdf",
+    "title": "arXiv 2612.01982v1 — Evaluating Sparse, Dense, and Hybrid Retrieval-Augmented Generation for Sinhala Question Answering",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.01982v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.01130v2.pdf",
+    "title": "arXiv 2612.01130v2 — Benchmarking Small Language Models for Legal Retrieval-Augmented Generation: Structural Validity, Citation Compliance, and Inference Efficiency",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.01130v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00825v1.pdf",
+    "title": "arXiv 2612.00825v1 — How Does Soft Context Compression Adapt to New Knowledge? Test-Time Refinement on Top of Supervised Training",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00825v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.00801v1.pdf",
+    "title": "arXiv 2612.00801v1 — Tree-Constrained Adaptive Coverage Search for Knowledge Extraction Attacks against Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.00801v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.41367v1.pdf",
+    "title": "arXiv 2611.41367v1 — Conflict-Aware Retrieval-Augmented Generation: Knowledge Conflict Detection, Reranking, and Adaptive Context Selection",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.41367v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.40458v1.pdf",
+    "title": "arXiv 2611.40458v1 — Enhancing sLLM Translation for the Construction Domain via Fine-tuning and Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.40458v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.39979v1.pdf",
+    "title": "arXiv 2611.39979v1 — Adaptive Temporal Retrieval for Time-Sensitive Question Answering",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.39979v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.38590v2.pdf",
+    "title": "arXiv 2611.38590v2 — Can RAG-Based QA Stay Neutral? Selective Amplification of Informational Bias over Politically Framed Sources",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.38590v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.37839v1.pdf",
+    "title": "arXiv 2611.37839v1 — A Single Pass Captures the Gain of Document Assessment in Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.37839v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.37484v1.pdf",
+    "title": "arXiv 2611.37484v1 — Comparing Dialogue Management Strategies with a Modular Platform for Conversational Agent Voting Advice Applications",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.37484v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36826v1.pdf",
+    "title": "arXiv 2611.36826v1 — More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36826v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36485v1.pdf",
+    "title": "arXiv 2611.36485v1 — Scrutinizing the Scrutinizer: Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36485v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.36349v1.pdf",
+    "title": "arXiv 2611.36349v1 — KVFocus: A Perturbation-Theoretic Token-Risk Score for Selective KV Cache Reuse in RAG",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.36349v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.35738v1.pdf",
+    "title": "arXiv 2611.35738v1 — Federated Agentic RAG for Service Policy Consultation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.35738v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.34188v1.pdf",
+    "title": "arXiv 2611.34188v1 — MINE: A Training-Free Defense against Indirect Prompt Injection via Mutual Information and Embedding Variance",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.34188v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.33497v1.pdf",
+    "title": "arXiv 2611.33497v1 — CA-RAG: Constraint-Aligned Retrieval for Structurally Faithful Long-Form Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.33497v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.32266v1.pdf",
+    "title": "arXiv 2611.32266v1 — Unjamming Deferrals: Supporting Students Through JAMN Bot, a Mobile RAG-Grounded Policy Assistant",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.32266v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.30181v1.pdf",
+    "title": "arXiv 2611.30181v1 — Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.30181v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.29988v1.pdf",
+    "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.29988v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.29286v1.pdf",
+    "title": "arXiv 2611.29286v1 — LLM-Based Assistant for Dog Care Guidance",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.29286v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.27211v1.pdf",
+    "title": "arXiv 2611.27211v1 — Explicit Style Extraction for Personalized Long-Form Text Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.27211v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.26398v1.pdf",
+    "title": "arXiv 2611.26398v1 — Democratizing Cross-Project Knowledge for Transforming Water Governance and Climate Resilience: an Agentic AI Ecosystem",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.26398v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.25582v1.pdf",
+    "title": "arXiv 2611.25582v1 — AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.25582v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.24049v1.pdf",
+    "title": "arXiv 2611.24049v1 — A Hybrid RAG Framework for Deceptive Review Detection: Integrating RoBERTa-LoRA, FAISS-Based Retrieval, and LLM Reasoning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.24049v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.22766v1.pdf",
+    "title": "arXiv 2611.22766v1 — StitchRAG: Constructing Compact and Evidence-Preserving Contexts for RAG with Diffusion-Based Stitching",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.22766v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.22353v2.pdf",
+    "title": "arXiv 2611.22353v2 — NONSENSE: Non-Semantic Strings Expose Semanticity Gaps in Dense Retrieval",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.22353v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.21823v2.pdf",
+    "title": "arXiv 2611.21823v2 — TUSI: A Citation-Grounded Graph-Based Benchmark for Retrieval-Augmented Generation in Persian Legal Question Answering",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.21823v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.20261v1.pdf",
+    "title": "arXiv 2611.20261v1 — Estimating Outpatient Visit Prices from Hospital Price Transparency Data using Large Language Models",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.20261v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.19900v1.pdf",
+    "title": "arXiv 2611.19900v1 — Attribute or Abstain: Evaluating Evidence-Grounded Retrieval on the Low-Resource African Business Web",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.19900v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.19862v1.pdf",
+    "title": "arXiv 2611.19862v1 — Bioformer-RetroMAE: retrieval-oriented pretraining of a compact biomedical language model for literature search",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.19862v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.17788v1.pdf",
+    "title": "arXiv 2611.17788v1 — RAG-FGO: Dynamic Optimization of Query-Rewriting Agents for Generative RAG",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.17788v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.16425v1.pdf",
+    "title": "arXiv 2611.16425v1 — RMIT-ADM+S at TREC RAG 2026: Research Agents, Retriever Ablations, and Open-Weight Replication",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.16425v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.15538v1.pdf",
+    "title": "arXiv 2611.15538v1 — Faithful in Steps: Improving Generalization and Citation in RAG via Query Decomposition",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.15538v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.15467v1.pdf",
+    "title": "arXiv 2611.15467v1 — AutoOntic: Automatic Ontology Induction from Text for Knowledge Graph Construction",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.15467v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.13675v2.pdf",
+    "title": "arXiv 2611.13675v2 — OpticalRAG: Pixel-Space Compression for Token-Efficient Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.13675v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.11952v1.pdf",
+    "title": "arXiv 2611.11952v1 — BharatSynthQA: A Context-Grounded Question Answering Dataset on Indian Temples and Religious Heritage",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.11952v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.11349v1.pdf",
+    "title": "arXiv 2611.11349v1 — AOP-Smart-Finder: A High-Throughput Human-AI Hybrid Framework for AOP Discovery and Evidence Mapping from Large-Scale Literature",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.11349v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.11010v3.pdf",
+    "title": "arXiv 2611.11010v3 — Lightfoot: Graph Retrieval-Augmented Generation with Exact, Model-Free Document Deletion",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.11010v3 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.10335v1.pdf",
+    "title": "arXiv 2611.10335v1 — Two-Sided Conformal Evidence Sets for Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.10335v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.09807v1.pdf",
+    "title": "arXiv 2611.09807v1 — Compaction, decay and reinforcement in a two-tier conversational memory: a paired evaluation against retrieval-augmented generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.09807v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.09090v1.pdf",
+    "title": "arXiv 2611.09090v1 — MARS: Training Multilingual Search Agents for Retriever-Free Evidence Acquisition",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.09090v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.06715v1.pdf",
+    "title": "arXiv 2611.06715v1 — Reasoning over Non-Parametric Memory in Multilingual LLMs: A Cognitive-Based Analysis of Relational Knowledge",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.06715v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.06481v1.pdf",
+    "title": "arXiv 2611.06481v1 — ArcRAG: Agentic Compositional Retrieval over Knowledge Graphs",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.06481v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.06170v1.pdf",
+    "title": "arXiv 2611.06170v1 — AssameseLM-E2B: An Open-Weight Assamese Language Model for Efficient Consumer-Grade Deployment",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.06170v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.05596v1.pdf",
+    "title": "arXiv 2611.05596v1 — RAGCompass: Generalizable Retriever Routing via Reranking",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.05596v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.04949v1.pdf",
+    "title": "arXiv 2611.04949v1 — HERIT: Enabling Global Access to Hanja-to-English Historical Translation by Mitigating Temporal Bias",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.04949v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.02810v1.pdf",
+    "title": "arXiv 2611.02810v1 — TRIO: Task Refinement with Individual Optimization for Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.02810v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.02587v1.pdf",
+    "title": "arXiv 2611.02587v1 — They Know Where It Is, But Not What It Says: A Bilingual Hallucination Benchmark of Hadith Recall in Open LLMs",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.02587v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.02387v1.pdf",
+    "title": "arXiv 2611.02387v1 — EviCast: Forecasting Retrieval Gains Through Shared Response Calibration",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.02387v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.01409v1.pdf",
+    "title": "arXiv 2611.01409v1 — RAG-TRACE: Tracing Measurement Evidence and Diagnostic Completeness in AI-Generated ECG Reports",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.01409v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.00871v1.pdf",
+    "title": "arXiv 2611.00871v1 — ShiftRAG: Bypassing the Textual Bottleneck via Decoupled Learning and Continuous Soft Tokens",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.00871v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.00450v1.pdf",
+    "title": "arXiv 2611.00450v1 — From Lookups to Lessons: Turning Retrieved Knowledge into Parametric Memory",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.00450v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2611.00344v1.pdf",
+    "title": "arXiv 2611.00344v1 — SPARK: Self-Correcting Embodied Memory via Physical Re-Observation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2611.00344v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.41172v1.pdf",
+    "title": "arXiv 2610.41172v1 — Context as Infrastructure: Knowledge Compilation for Retrieval in Agentic Systems with Harnesses",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.41172v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.40454v1.pdf",
+    "title": "arXiv 2610.40454v1 — Glance: The Generator Is Its Own Reranker",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.40454v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.40742v1.pdf",
+    "title": "arXiv 2610.40742v1 — Prevented is Not Protected: What Attack Success Rate Hides about RAG",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.40742v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.39671v1.pdf",
+    "title": "arXiv 2610.39671v1 — Incentivizing Self-Learning in Large Language Models via Reinforcement Learning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.39671v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.38366v2.pdf",
+    "title": "arXiv 2610.38366v2 — TCC-RAG: Temporal Causal Chain-Guided RAG for Temporal Knowledge Graph Question Answering",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.38366v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.37826v2.pdf",
+    "title": "arXiv 2610.37826v2 — DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.37826v2 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.36991v4.pdf",
+    "title": "arXiv 2610.36991v4 — SpectRAG: Weighted Chunk Graphs for Token-Budgeted Context Selection in Multi-Hop Retrieval-Augmented Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.36991v4 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.36557v1.pdf",
+    "title": "arXiv 2610.36557v1 — QESChunker: A Single Objective Unifies Overlapping and Non-Overlapping Chunking for RAG",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.36557v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.35635v1.pdf",
+    "title": "arXiv 2610.35635v1 — Offline Language-Based Support System for Tactical Decision-Making in Air Combat Operations",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.35635v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.35142v1.pdf",
+    "title": "arXiv 2610.35142v1 — CalibraRL: Confidence-Calibrated Reinforcement Learning for Mitigating Hallucinations in RAG",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.35142v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2610.35094v1.pdf",
+    "title": "arXiv 2610.35094v1 — RAGing Against Misogyny: Improving Implicit Misogyny Explanations",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2610.35094v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06319v1.pdf",
+    "title": "arXiv 2612.06319v1 — Learning to Learn Experiential Knowledge",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06319v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06311v1.pdf",
+    "title": "arXiv 2612.06311v1 — Sphere Encoders for One-Step Text-to-Image Generation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06311v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06308v1.pdf",
+    "title": "arXiv 2612.06308v1 — Introspective Features for Failure Prediction in Vision-Language-Action Models",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06308v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06309v1.pdf",
+    "title": "arXiv 2612.06309v1 — Low-entanglement tensor-network reservoir computing with memory provided by width",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06309v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06305v1.pdf",
+    "title": "arXiv 2612.06305v1 — Multi-circuit learning of a differentiable noise model and its identifiability from Fisher information",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06305v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06303v1.pdf",
+    "title": "arXiv 2612.06303v1 — What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06303v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06302v1.pdf",
+    "title": "arXiv 2612.06302v1 — Self-Reinforcing Creativity in Diffusion Generative Models",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06302v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06298v1.pdf",
+    "title": "arXiv 2612.06298v1 — DDMD-V: Distilling Uniform Discrete Diffusion Models into a One-Step Video Generator",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06298v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06289v1.pdf",
+    "title": "arXiv 2612.06289v1 — SuGA: Surgical Gradient Alignment for Multi-Task Robot Learning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06289v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06281v1.pdf",
+    "title": "arXiv 2612.06281v1 — A dynamical systems theory of reward-modulated learning in linear recurrent networks",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06281v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06276v1.pdf",
+    "title": "arXiv 2612.06276v1 — Not Every Token Deserves Softmax",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06276v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06251v1.pdf",
+    "title": "arXiv 2612.06251v1 — GlimpseBC: Learning Saccadic Visual Policies from Global View Demonstrations",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06251v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06243v1.pdf",
+    "title": "arXiv 2612.06243v1 — Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06243v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06239v1.pdf",
+    "title": "arXiv 2612.06239v1 — Multi-View Representation Learning for Regional Opportunity Spaces and Industrial Path Development",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06239v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06233v1.pdf",
+    "title": "arXiv 2612.06233v1 — CADRoom3D: One Image, Shared Geometry, Structured Rooms",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06233v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06227v1.pdf",
+    "title": "arXiv 2612.06227v1 — HeadStart: Verifier-Guided Parallel Drafting for Speculative Decoding",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06227v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06225v1.pdf",
+    "title": "arXiv 2612.06225v1 — GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06225v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06223v1.pdf",
+    "title": "arXiv 2612.06223v1 — Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06223v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06207v1.pdf",
+    "title": "arXiv 2612.06207v1 — Diffusion-Based View Synthesis Revisited",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06207v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06206v1.pdf",
+    "title": "arXiv 2612.06206v1 — What a Full Patch Can Tell Us About a Sparse Transcoder: Native readout responses from local slopes to donor replacement",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06206v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06200v1.pdf",
+    "title": "arXiv 2612.06200v1 — Rescaling shapes the geometry and dynamics of learning in ReLU networks",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06200v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06186v1.pdf",
+    "title": "arXiv 2612.06186v1 — Differentiable 3D Quantum Transport Beyond Potentials",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06186v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06184v1.pdf",
+    "title": "arXiv 2612.06184v1 — DarijaEEG: An EEG Corpus of Imagined and Articulated Speech in Moroccan Darija, with a Reproducible Decoding Benchmark",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06184v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06183v1.pdf",
+    "title": "arXiv 2612.06183v1 — Class-Conditional Coverage from Label Proportions: PAC Calibration without Instance Labels",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06183v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06178v1.pdf",
+    "title": "arXiv 2612.06178v1 — Wind2Damage: Physics-Informed Dual-Task Learning for Pre-Landfall Prediction of Hurricane Wind-Induced Building Damage",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06178v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06155v1.pdf",
+    "title": "arXiv 2612.06155v1 — Preference-guided Pareto enhancement for complementary low-light object detection",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06155v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06148v1.pdf",
+    "title": "arXiv 2612.06148v1 — Revisiting Machine Learning for Koopman Operator Methods",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06148v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06138v1.pdf",
+    "title": "arXiv 2612.06138v1 — RAPID: How to distill models in-domain (fast)",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06138v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06122v1.pdf",
+    "title": "arXiv 2612.06122v1 — Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06122v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06114v1.pdf",
+    "title": "arXiv 2612.06114v1 — Emergent Symbols or Reasoning Shortcuts?",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06114v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06111v1.pdf",
+    "title": "arXiv 2612.06111v1 — StyleWarp: Phase-Aligned Gait Models for Stylized, Velocity-Controllable Robot Locomotion",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06111v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06100v1.pdf",
+    "title": "arXiv 2612.06100v1 — Nonconvex Singular-Value Shrinkage for Low-Rank Image Denoising: Global Linear Convergence and Oracle Error Bounds",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06100v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06081v1.pdf",
+    "title": "arXiv 2612.06081v1 — Can Registry Revision Histories Improve Point-in-Time Forecasts of Clinical Trial Progression?",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06081v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06078v1.pdf",
+    "title": "arXiv 2612.06078v1 — HealthOpsBench: Administrative Work in Outpatient Neurology",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06078v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06064v1.pdf",
+    "title": "arXiv 2612.06064v1 — MMD-DRO Bridges Distributional and Contamination Robustness",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06064v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06059v1.pdf",
+    "title": "arXiv 2612.06059v1 — Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06059v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06033v1.pdf",
+    "title": "arXiv 2612.06033v1 — A unified pairwise distribution matching framework for graph domain adaptation under structure shift",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06033v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06030v1.pdf",
+    "title": "arXiv 2612.06030v1 — Flow-based Slice Sampling",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06030v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06026v1.pdf",
+    "title": "arXiv 2612.06026v1 — A Pareto Front of Control Targets for the Learning Dynamics of Recurrent Neural Networks",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06026v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06006v1.pdf",
+    "title": "arXiv 2612.06006v1 — Laplacian Flows for Policy Learning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06006v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.06002v1.pdf",
+    "title": "arXiv 2612.06002v1 — RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.06002v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05973v1.pdf",
+    "title": "arXiv 2612.05973v1 — Curriculum Learning-Based Agent for Approximate Quantum State Preparation",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05973v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05961v1.pdf",
+    "title": "arXiv 2612.05961v1 — On the Optimality of Neural Compression for Structured Stationary Sources",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05961v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05958v1.pdf",
+    "title": "arXiv 2612.05958v1 — Tracing Perceptual Transfer in Vision-Language Models via Model Merging",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05958v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05954v1.pdf",
+    "title": "arXiv 2612.05954v1 — HypOC: Hypothetical Output Conditioned Prompting for Ranking-Based Classification",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05954v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05922v1.pdf",
+    "title": "arXiv 2612.05922v1 — Similarity-covariant SimGaussDerResNets for joint generalization over scales and image orientations",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05922v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05919v1.pdf",
+    "title": "arXiv 2612.05919v1 — On the role of Learning Rate in a Mixture-of-Experts ResNets",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05919v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05914v1.pdf",
+    "title": "arXiv 2612.05914v1 — Beyond Eigenfunctions: Divergence Principal Functions for Representation Learning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05914v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05890v1.pdf",
+    "title": "arXiv 2612.05890v1 — How Much of a Weight-Space Edit's Gain Does an Inference Configuration Recover? A Preregistered Check on Qwen3.5-0.8B",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05890v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05887v1.pdf",
+    "title": "arXiv 2612.05887v1 — What Does My Plan Change? Learning Plan-Conditioned Agent Responses from Matched Interventions",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05887v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05882v1.pdf",
+    "title": "arXiv 2612.05882v1 — Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05882v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05834v1.pdf",
+    "title": "arXiv 2612.05834v1 — HAFAR: Hallucination-Aware Filtering and Augmentation Refinement for LLM-Augmented Recommender Systems",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05834v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05830v1.pdf",
+    "title": "arXiv 2612.05830v1 — Prediction-to-Pathway Tracing: Explainable Pan-Cancer Classification and Biological Interpretation of Transcriptomic Profiles",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05830v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05828v1.pdf",
+    "title": "arXiv 2612.05828v1 — Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05828v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05825v1.pdf",
+    "title": "arXiv 2612.05825v1 — Fewer Messages or Coarser Messages? An Equal-Bit Comparison Between Recurrent Modules",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05825v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05764v1.pdf",
+    "title": "arXiv 2612.05764v1 — When Does Separable Structure Pay? Restriction Cost and a Predicted Crossing Size in Noise-Weighted Reconstruction",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05764v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05757v1.pdf",
+    "title": "arXiv 2612.05757v1 — CARAT: Contrast-Aware Token-Normalized Rollout Allocation for Efficient Group-Relative Policy Optimization",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05757v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05740v1.pdf",
+    "title": "arXiv 2612.05740v1 — Synthetic Corruptions Understate Class-Wise Conformal Failures under Real Shift",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05740v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05739v1.pdf",
+    "title": "arXiv 2612.05739v1 — Beyond the Decision Boundary: Explaining Anomaly Detectors through Counterfactuals",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05739v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05733v1.pdf",
+    "title": "arXiv 2612.05733v1 — Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05733v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05716v1.pdf",
+    "title": "arXiv 2612.05716v1 — SiblingAttention: Efficient Prefill-Decode Attention Parallelism via Tensor-Vector Specialization",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05716v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05712v1.pdf",
+    "title": "arXiv 2612.05712v1 — Adaptive Feature Selection in CNNs through a Novel Feedback Mechanism",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05712v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05711v1.pdf",
+    "title": "arXiv 2612.05711v1 — Remove, Compensate, Fold or Factorize? Benchmarking FFN Neuron Pruning in LLMs",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05711v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05705v1.pdf",
+    "title": "arXiv 2612.05705v1 — A Measure of Cross-Modal Deviation: Quantifying Adherence to Cross-Modal Patterns in the Comparison of Multimodal Datasets",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05705v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05702v1.pdf",
+    "title": "arXiv 2612.05702v1 — A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05702v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05696v1.pdf",
+    "title": "arXiv 2612.05696v1 — SVIPE: Sequentially Verified Prior Elicitation for Guaranteed Knowledge-Driven Bayesian Inference",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05696v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05687v1.pdf",
+    "title": "arXiv 2612.05687v1 — Search Pathology Diagnosis for Automated Discovery",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05687v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05681v1.pdf",
+    "title": "arXiv 2612.05681v1 — DREP: Diffusion Response and Evolution Profiles for Multivariate Time Series Anomaly Detection",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05681v1 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "arxiv/2612.05668v1.pdf",
+    "title": "arXiv 2612.05668v1 — Spiked-Wishart Predictive QDA with Empirical-Bayes Prototype Projection for Exemplar-Free Class-Incremental Learning",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2612.05668v1 (author-approved open preprint)",
+    "case": false
   }
 ]
