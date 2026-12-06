@@ -32,10 +32,14 @@ def render_login():
     st.title("🧑‍🏫 AI Learning Copilot — Teacher")
     st.caption("Teacher accounts: usernames must start with `teacher_` (e.g. teacher_ann).")
     username = st.text_input("Username", placeholder="teacher_ann")
+    access_code = st.text_input("Access code", type="password")
     if st.button("Enter", type="primary") and username.strip():
         with get_api() as api:
             try:
-                response = api.post("/auth/login", json={"username": username.strip()})
+                response = api.post(
+                    "/auth/login",
+                    json={"username": username.strip(), "access_code": access_code},
+                )
                 response.raise_for_status()
             except httpx.HTTPError as exc:
                 st.error(f"Cannot reach the backend at {API_BASE}: {exc}")
