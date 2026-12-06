@@ -24,6 +24,7 @@ from app.kb.vector_store import VectorStore  # noqa: E402
 
 SEED_DIR = PROJECT_ROOT / "data" / "seed"
 TEACHER_DIR = PROJECT_ROOT / "data" / "teacher_materials"
+OPEN_CORPUS_DIR = PROJECT_ROOT / "data" / "open_corpus"
 
 
 @dataclass
@@ -38,7 +39,7 @@ class SeedReport:
 def load_manifests() -> list[dict]:
     """Merge manifest entries from the seed corpus and teacher materials."""
     entries: list[dict] = []
-    for directory in (SEED_DIR, TEACHER_DIR):
+    for directory in (SEED_DIR, TEACHER_DIR, OPEN_CORPUS_DIR):
         manifest = directory / "manifest.json"
         if not manifest.exists():
             continue
