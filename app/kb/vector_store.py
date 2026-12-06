@@ -21,8 +21,14 @@ class BgeM3EmbeddingFunction(EmbeddingFunction):
     def name(self) -> str:
         return "bge-m3"
 
-    def is_legacy(self) -> bool:
-        return False
+    def get_config(self) -> dict:
+        return {"device": self._device}
+
+    def build_from_config(self, config: dict) -> "BgeM3EmbeddingFunction":
+        return BgeM3EmbeddingFunction(device=config.get("device", "auto"))
+
+    def supported_spaces(self) -> list[str]:
+        return ["cosine"]
 
     def _load(self):
         if self._model is None:

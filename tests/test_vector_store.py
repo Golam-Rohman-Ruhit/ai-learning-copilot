@@ -10,6 +10,15 @@ class FakeEmbeddings:
     def name(self) -> str:
         return "fake"
 
+    def get_config(self) -> dict:
+        return {}
+
+    def build_from_config(self, config):
+        return self
+
+    def supported_spaces(self) -> list[str]:
+        return ["cosine"]
+
     def is_legacy(self) -> bool:
         return False
 
