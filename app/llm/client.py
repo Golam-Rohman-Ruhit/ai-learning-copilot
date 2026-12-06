@@ -16,7 +16,14 @@ PRESETS: dict[str, tuple[str, str]] = {
     "glm": ("https://open.bigmodel.cn/api/paas/v4", "glm-4-flash"),
     "nvidia": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b"),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash"),
+    "ollama": ("http://127.0.0.1:11434/v1", "qwen2.5:7b"),
+    "cloudflare": ("https://api.cloudflare.com/client/v4/accounts/{account}/ai/v1",
+                   "@cf/meta/llama-3.3-70b-instruct-fp8-fast"),
 }
+
+# Public mode never routes to paid providers — strangers must not burn the
+# owner's API budget. Everything else has a free tier or is local.
+PAID_PROVIDERS = {"deepseek", "generic"}
 
 
 class LLMError(Exception):
@@ -39,9 +46,16 @@ def provider_table(settings: Settings) -> dict[str, Provider]:
         "glm": settings.glm_api_key,
         "nvidia": settings.nvidia_api_key,
         "gemini": settings.gemini_api_key,
+        "ollama": "ollama",  # local server — any non-empty key satisfies OpenAI-compat
+        "cloudflare": settings.cloudflare_api_token,
     }
     table = {}
     for name, (base_url, model) in PRESETS.items():
+        if name == "ollama":
+            base_url, model = settings.ollama_base_url, settings.ollama_model
+        if name == "cloudflare":
+            base_url = base_url.format(account=settings.cloudflare_account_id)
+            model = settings.cloudflare_model
         key = keys.get(name, "") or settings.llm_api_key
         table[name] = Provider(name=name, base_url=base_url, model=model, api_key=key)
     return table
@@ -67,6 +81,8 @@ def generate_chat(
     order = [settings.llm_provider] + [
         p for p in settings.llm_fallback_providers if p != settings.llm_provider
     ]
+    if settings.public_mode:
+        order = [p for p in order if p not in PAID_PROVIDERS]
     errors: list[str] = []
     own_clients = client is None
     if own_clients:

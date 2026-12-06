@@ -40,6 +40,10 @@ class BgeM3EmbeddingFunction(EmbeddingFunction):
 
     def _load(self):
         if self._model is None:
+            import os
+
+            # hf-mirror.com is the reliable route when huggingface.co is blocked
+            os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
             from sentence_transformers import SentenceTransformer
 
             self._model = SentenceTransformer("BAAI/bge-m3", device=self._resolve_device())
@@ -94,26 +98,34 @@ class VectorStore:
         kps: list[str],
         status: str,
         chunks: list[str],
+        pages: list[int | None] | None = None,
     ) -> int:
         """Index a resource's chunks. Returns the number of chunks added."""
         if not chunks:
             return 0
         if not kps:
             raise ValueError("kps must contain at least one knowledge point")
-        ids = [f"r{resource_id}-c{i}" for i in range(len(chunks))]
-        metadatas = [
-            {
-                "resource_id": resource_id,
-                "title": title,
-                "discipline": discipline,
-                "level": level,
-                "kps": list(kps),
-                "status": status,
-                "chunk_index": i,
-            }
-            for i in range(len(chunks))
-        ]
-        self._collection.add(ids=ids, documents=chunks, metadatas=metadatas)
+        if pages is not None and len(pages) != len(chunks):
+            raise ValueError("pages must match chunks length")
+        page_list = list(pages) if pages is not None else [None] * len(chunks)
+        batch_size = 5000  # chromadb caps a single add at 5461 embeddings
+        for start in range(0, len(chunks), batch_size):
+            batch = chunks[start:start + batch_size]
+            ids = [f"r{resource_id}-c{start + i}" for i in range(len(batch))]
+            metadatas = [
+                {
+                    "resource_id": resource_id,
+                    "title": title,
+                    "discipline": discipline,
+                    "level": level,
+                    "kps": list(kps),
+                    "status": status,
+                    "chunk_index": start + i,
+                    "page": page_list[start + i] or 0,
+                }
+                for i in range(len(batch))
+            ]
+            self._collection.add(ids=ids, documents=batch, metadatas=metadatas)
         return len(chunks)
 
     def search(

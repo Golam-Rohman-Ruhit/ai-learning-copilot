@@ -32,12 +32,58 @@ def _add(store, resource_id, title, discipline, level, status, texts):
     )
 
 
+def test_add_chunks_records_pages(store):
+    store.add_chunks(
+        resource_id=8, title="Paged", discipline="meteorology-geoscience",
+        level="foundation", kps=["atmosphere-basics"], status="approved",
+        chunks=["alpha first page", "alpha second page"], pages=[1, 2],
+    )
+    hits = store.search("alpha", discipline="meteorology-geoscience", k=5)
+    pages = {h.metadata.get("page", 0) for h in hits}
+    assert 2 in pages  # the paged chunk carries its page
+    assert 1 in pages
+
+
 def test_add_chunks_empty_kps_raises(store):
     with pytest.raises(ValueError):
         store.add_chunks(
             resource_id=1, title="T", discipline="meteorology-geoscience",
             level="foundation", kps=[], status="approved", chunks=["alpha text"],
         )
+
+
+class VariedEmbeddings(FakeEmbeddings):
+    """Hash-varied embeddings — identical one-hot vectors degenerate HNSW."""
+
+    @classmethod
+    def name(cls) -> str:
+        return "varied-fake"
+
+    def _embed_one(self, text: str):
+        import hashlib
+
+        digest = hashlib.md5(text.encode("utf-8")).digest()
+        vector = [b / 255.0 for b in digest[:8]]
+        norm = sum(x * x for x in vector) ** 0.5
+        return [x / norm for x in vector]
+
+
+def test_add_chunks_exceeding_chroma_batch_limit(tmp_path, monkeypatch):
+    """chromadb caps a single add at 5461 embeddings — big books must be batched."""
+    monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
+    from app.config import Settings
+
+    big_store = VectorStore(Settings(_env_file=None), embedding_fn=VariedEmbeddings())
+    chunks = [f"batch chunk {i}" for i in range(6000)]
+    added = big_store.add_chunks(
+        resource_id=7, title="Huge Book", discipline="meteorology-geoscience",
+        level="foundation", kps=["atmosphere-basics"], status="approved",
+        chunks=chunks,
+    )
+    assert added == 6000
+    hits = big_store.search("batch chunk 42", discipline="meteorology-geoscience", k=3)
+    assert hits
+    assert all(h.metadata["resource_id"] == 7 for h in hits)
 
 
 def test_add_and_search_roundtrip(store):

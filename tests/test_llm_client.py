@@ -38,7 +38,7 @@ def test_default_provider_is_deepseek(clean_env):
 
 def test_provider_table_covers_all_presets(clean_env):
     table = provider_table(clean_env)
-    assert set(table) == {"qwen", "deepseek", "glm", "nvidia", "gemini"}
+    assert set(table) == {"qwen", "deepseek", "glm", "nvidia", "gemini", "ollama", "cloudflare"}
     assert table["deepseek"].base_url == "https://api.deepseek.com/v1"
     assert table["glm"].model == "glm-4-flash"
 
@@ -171,6 +171,43 @@ def test_empty_content_retries_with_higher_max_tokens(clean_env, monkeypatch):
     assert seen == [2048, 4096]
 
 
+def test_public_mode_excludes_paid_providers(clean_env, monkeypatch):
+    """Public usage must never burn the user's paid DeepSeek key."""
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-paid")
+    monkeypatch.setenv("GEMINI_API_KEY", "sk-gem")
+    monkeypatch.setenv("PUBLIC_MODE", "true")
+    from app.config import Settings
+
+    settings = Settings(_env_file=None)
+    hosts = []
+
+    def handler(request):
+        hosts.append(request.url.host)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "free answer"}}]})
+
+    result = generate_chat(USER_MSG, settings=settings, client=make_client(handler))
+    assert result == "free answer"
+    assert not any("deepseek" in host for host in hosts)
+    assert any("generativelanguage" in host for host in hosts)
+
+
+def test_public_mode_without_free_provider_raises(clean_env, monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-paid")
+    monkeypatch.setenv("PUBLIC_MODE", "true")
+    from app.config import Settings
+
+    settings = Settings(_env_file=None)
+    with pytest.raises(LLMError):
+        generate_chat(USER_MSG, settings=settings, client=make_client(
+            lambda r: httpx.Response(200, json={"choices": [{"message": {"content": "x"}}]})))
+
+
+def test_ollama_and_cloudflare_presets(clean_env):
+    table = provider_table(clean_env)
+    assert table["ollama"].base_url == "http://127.0.0.1:11434/v1"
+    assert table["cloudflare"].base_url.startswith("https://api.cloudflare.com/client/v4/accounts/")
+
+
 def test_prompt_includes_context_and_level():
     messages = build_qa_prompt("What is a front?", "foundation", ["chunk one", "chunk two"])
     system = messages[0]
@@ -178,6 +215,8 @@ def test_prompt_includes_context_and_level():
     assert system["role"] == "system"
     assert "FOUNDATION" in system["content"].upper()
     assert "cite" in system["content"].lower()
+    assert ABSTAIN_MESSAGE in system["content"]  # abstain text lives in the system rule
+    assert "Abstain message:" not in user["content"]  # never suggested to the model
     assert "[1]" in user["content"] and "[2]" in user["content"]
     assert "chunk one" in user["content"] and "chunk two" in user["content"]
     assert "What is a front?" in user["content"]

@@ -12,6 +12,15 @@ def test_seed_dict_covers_2x3():
             assert TAG_DICT[discipline][level], f"{discipline}/{level} has no knowledge points"
 
 
+def test_mathematics_discipline_present():
+    """The 4-group extension interface: mathematics is the third discipline."""
+    assert "mathematics" in TAG_DICT
+    assert ALL_LEVELS <= set(TAG_DICT["mathematics"])
+    ok, errors, _ = validate_tags("mathematics", "intermediate", ["calculus"])
+    assert ok is True
+    assert not errors
+
+
 def test_unknown_discipline_rejected():
     ok, errors, warnings = validate_tags("chemistry", "foundation", ["python-basics"])
     assert ok is False

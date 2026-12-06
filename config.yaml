@@ -6,7 +6,7 @@ llm_fallback_providers: [nvidia, gemini, glm]
 embedding_device: auto
 db_path: data/app.db
 chroma_path: chroma_db
-abstain_threshold: 0.30
+abstain_threshold: 0.40
 rec_weights:
   P: 0.4
   K: 0.4

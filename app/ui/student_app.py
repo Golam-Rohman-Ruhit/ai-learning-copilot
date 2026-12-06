@@ -71,10 +71,41 @@ def render_ask():
                 f"Sources ({len(body['citations'])}) — evidence {body['evidence_score']:.2f}"
             ):
                 for i, citation in enumerate(body["citations"], start=1):
+                    page = citation.get("page", 0)
+                    page_text = f" — page {page}" if page else ""
                     st.markdown(
-                        f"**[{i}] {citation['title']}** — chunk {citation['chunk_index']}"
+                        f"**[{i}] {citation['title']}** — chunk {citation['chunk_index']}{page_text}"
                     )
                     st.caption(citation["text_excerpt"])
+                    if page and st.toggle(
+                        f"Preview page {page}", key=f"prev_{citation['resource_id']}_{i}"
+                    ):
+                        with get_api() as api:
+                            try:
+                                preview = api.get(
+                                    f"/kb/resource/{citation['resource_id']}/page/{page}/image"
+                                )
+                                preview.raise_for_status()
+                                st.image(preview.content, caption=f"{citation['title']} — p. {page}")
+                            except httpx.HTTPError:
+                                st.caption("Preview unavailable for this source.")
+                    if st.button(
+                        f"Read source page {page}" if page else "Read source",
+                        key=f"src_{citation['resource_id']}_{i}",
+                    ):
+                        with get_api() as api:
+                            try:
+                                source = api.get(f"/kb/resource/{citation['resource_id']}/file")
+                                source.raise_for_status()
+                            except httpx.HTTPError as exc:
+                                st.error(f"Source unavailable: {exc}")
+                                continue
+                        st.download_button(
+                            f"Download {citation['title'][:40]}{page_text}",
+                            data=source.content,
+                            file_name=f"{citation['resource_id']}_p{page or 1}.pdf",
+                            key=f"dl_{citation['resource_id']}_{i}",
+                        )
 
 
 def render_quiz():

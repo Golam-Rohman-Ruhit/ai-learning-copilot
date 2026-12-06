@@ -17,8 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.config import PROJECT_ROOT, Settings  # noqa: E402
 from app.db.models import Resource  # noqa: E402
 from app.db.session import build_engine, init_db  # noqa: E402
-from app.ingestion.chunker import chunk_text  # noqa: E402
-from app.ingestion.parsers import parse_document  # noqa: E402
+from app.ingestion.chunker import chunk_with_pages  # noqa: E402
+from app.ingestion.parsers import parse_document_with_pages  # noqa: E402
 from app.kb.tags import validate_tags  # noqa: E402
 from app.kb.vector_store import VectorStore  # noqa: E402
 
@@ -36,16 +36,80 @@ class SeedReport:
     per_discipline_level: Counter = field(default_factory=Counter)
 
 
+def open_corpus_dir() -> Path:
+    """Corpus location — CORPUS_DIR env can point at any large drive."""
+    configured = Settings().corpus_dir
+    return Path(configured) if configured else OPEN_CORPUS_DIR
+
+
 def load_manifests() -> list[dict]:
     """Merge manifest entries from the seed corpus and teacher materials."""
     entries: list[dict] = []
-    for directory in (SEED_DIR, TEACHER_DIR, OPEN_CORPUS_DIR):
+    for directory in (SEED_DIR, TEACHER_DIR, open_corpus_dir()):
         manifest = directory / "manifest.json"
         if not manifest.exists():
             continue
         for entry in json.loads(manifest.read_text(encoding="utf-8")):
             entries.append({**entry, "_path": str(directory / entry["file"])})
     return entries
+
+
+def seed_entries(db: Session, store, entries: list[dict], existing_titles: set[str],
+                 report: SeedReport) -> SeedReport:
+    """Index manifest entries not already present. Idempotent; shared by the
+    CLI seed and the teacher batch-import endpoint."""
+    for entry in entries:
+        if entry["title"] in existing_titles:
+            continue
+        ok, errors, warnings = validate_tags(
+            entry["discipline"], entry["level"], entry["knowledge_points"]
+        )
+        if not ok:
+            print(f"[seed] SKIP {entry['title']}: {errors}")
+            report.n_skipped += 1
+            continue
+        for warning in warnings:
+            print(f"[seed] WARN {entry['title']}: {warning}")
+        file_path = Path(entry["_path"])
+        if not file_path.exists():
+            print(f"[seed] SKIP {entry['title']}: file missing ({entry['file']})")
+            report.n_skipped += 1
+            continue
+        text = parse_document_with_pages(file_path)
+        chunk_pages = chunk_with_pages(text)
+        chunks = [chunk for chunk, _page in chunk_pages]
+        pages = [page for _chunk, page in chunk_pages]
+        resource = Resource(
+            title=entry["title"],
+            discipline=entry["discipline"],
+            level=entry["level"],
+            knowledge_points=entry["knowledge_points"],
+            resource_type=entry.get("resource_type", "document"),
+            source=entry.get("source", ""),
+            file_path=entry["file"],
+            status="approved",
+            chunk_count=len(chunks),
+            uploaded_by="seed",
+        )
+        db.add(resource)
+        db.flush()
+        store.add_chunks(
+            resource.id,
+            resource.title,
+            resource.discipline,
+            resource.level,
+            resource.knowledge_points,
+            "approved",
+            chunks,
+            pages=pages,
+        )
+        report.n_resources += 1
+        report.n_chunks += len(chunks)
+        if entry.get("case"):
+            report.n_cases += 1
+        report.per_discipline_level[(entry["discipline"], entry["level"])] += 1
+        existing_titles.add(entry["title"])
+    return report
 
 
 def seed_kb(settings: Settings | None = None, reset: bool = False, embedding_fn=None) -> SeedReport:
@@ -62,49 +126,7 @@ def seed_kb(settings: Settings | None = None, reset: bool = False, embedding_fn=
                 db.delete(resource)
             db.commit()
         existing_titles = {r.title for r in db.execute(select(Resource)).scalars().all()}
-        for entry in load_manifests():
-            if entry["title"] in existing_titles:
-                continue
-            ok, errors, warnings = validate_tags(
-                entry["discipline"], entry["level"], entry["knowledge_points"]
-            )
-            if not ok:
-                print(f"[seed] SKIP {entry['title']}: {errors}")
-                report.n_skipped += 1
-                continue
-            for warning in warnings:
-                print(f"[seed] WARN {entry['title']}: {warning}")
-            text = parse_document(Path(entry["_path"]))
-            chunks = chunk_text(text)
-            resource = Resource(
-                title=entry["title"],
-                discipline=entry["discipline"],
-                level=entry["level"],
-                knowledge_points=entry["knowledge_points"],
-                resource_type=entry.get("resource_type", "document"),
-                source=entry.get("source", ""),
-                file_path=entry["file"],
-                status="approved",
-                chunk_count=len(chunks),
-                uploaded_by="seed",
-            )
-            db.add(resource)
-            db.flush()
-            store.add_chunks(
-                resource.id,
-                resource.title,
-                resource.discipline,
-                resource.level,
-                resource.knowledge_points,
-                "approved",
-                chunks,
-            )
-            report.n_resources += 1
-            report.n_chunks += len(chunks)
-            if entry.get("case"):
-                report.n_cases += 1
-            report.per_discipline_level[(entry["discipline"], entry["level"])] += 1
-            existing_titles.add(entry["title"])
+        seed_entries(db, store, load_manifests(), existing_titles, report)
         db.commit()
     engine.dispose()
     return report
