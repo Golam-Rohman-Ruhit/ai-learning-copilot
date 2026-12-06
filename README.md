@@ -26,7 +26,7 @@ A runnable, testable, handover-ready web prototype: students get diagnosis → l
                 profiles)          BGE-M3 embeddings (any OpenAI-compatible key)
 ```
 
-- **Knowledge base**: tagged course resources (discipline × level × knowledge points), parsed → chunked → vector-indexed with source traceability
+- **Knowledge base**: tagged course resources (discipline × level × knowledge points), parsed → chunked → vector-indexed with source traceability. Currently **340 resource entries, 61 case tasks, 66k chunks** (open textbooks + 225 papers + generated case bank) — exceeds the brief's 300/60 targets; teachers can add any file **or paste text** with one click (auto-tagging + immediate indexing).
 - **Adaptive RAG**: tag-constrained retrieval + level-adaptive prompts + inline citations + evidence-gated abstention
 - **Learner profile**: 15-question diagnostic quiz → rule-based profile (level + weak knowledge points)
 - **Recommendation**: `S = 0.4P + 0.4K + 0.2D` (discipline fit, knowledge-gap fit, difficulty fit; initial weights for teacher review)
