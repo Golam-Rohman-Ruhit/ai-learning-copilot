@@ -51,6 +51,26 @@ def test_all_seeded_resources_approved(seeded):
         assert statuses == {"approved"}
 
 
+def test_load_manifests_includes_open_corpus(tmp_path, monkeypatch):
+    """Open-corpus manifests (downloaded books/papers) merge at seed time."""
+    import json
+
+    open_dir = tmp_path / "open_corpus"
+    open_dir.mkdir()
+    entry = {
+        "file": "book.pdf", "title": "Open Book", "discipline": "meteorology-geoscience",
+        "level": "foundation", "knowledge_points": ["atmosphere-basics"],
+        "resource_type": "textbook", "source": "open", "case": False,
+    }
+    (open_dir / "manifest.json").write_text(json.dumps([entry]), encoding="utf-8")
+    monkeypatch.setattr("scripts.seed_kb.OPEN_CORPUS_DIR", open_dir)
+
+    from scripts.seed_kb import load_manifests
+
+    entries = load_manifests()
+    assert any(e["title"] == "Open Book" and "_path" in e for e in entries)
+
+
 def test_seed_reset_clears_then_reseeds(seeded):
     tmp_path, settings, report = seeded
     report2 = seed_kb(settings, reset=True, embedding_fn=FakeEmbeddings())
