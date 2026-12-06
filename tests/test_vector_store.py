@@ -1,8 +1,15 @@
 """Tests for the Chroma-backed vector store with metadata filtering."""
 import pytest
 
-from app.kb.vector_store import VectorStore
+from app.kb.vector_store import BgeM3EmbeddingFunction, VectorStore
 from tests.fakes import FakeEmbeddings
+
+
+def test_auto_device_resolves_to_none():
+    """torch.device('auto') is invalid — sentence-transformers wants None for auto-detect."""
+    assert BgeM3EmbeddingFunction(device="auto")._resolve_device() is None
+    assert BgeM3EmbeddingFunction(device="cpu")._resolve_device() == "cpu"
+    assert BgeM3EmbeddingFunction(device="cuda")._resolve_device() == "cuda"
 
 
 @pytest.fixture

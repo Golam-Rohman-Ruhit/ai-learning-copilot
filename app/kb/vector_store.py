@@ -32,11 +32,17 @@ class BgeM3EmbeddingFunction(EmbeddingFunction):
     def supported_spaces(self) -> list[str]:
         return ["cosine"]
 
+    def _resolve_device(self) -> str | None:
+        """Translate the config value to what torch accepts: 'auto' → None."""
+        if self._device == "auto":
+            return None
+        return self._device
+
     def _load(self):
         if self._model is None:
             from sentence_transformers import SentenceTransformer
 
-            self._model = SentenceTransformer("BAAI/bge-m3", device=self._device)
+            self._model = SentenceTransformer("BAAI/bge-m3", device=self._resolve_device())
         return self._model
 
     def __call__(self, input: Documents) -> Embeddings:
