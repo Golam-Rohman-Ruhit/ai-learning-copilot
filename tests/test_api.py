@@ -16,11 +16,15 @@ class FakeLLM:
         return self.answer
 
 
+TEACHER_CODE = "test-code"
+
+
 @pytest.fixture
 def app(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
     monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
     monkeypatch.setenv("SECRET_KEY", "test-secret")
+    monkeypatch.setenv("TEACHER_ACCESS_CODE", TEACHER_CODE)
     settings = Settings(_env_file=None)  # hermetic — never reads the real .env
     from app.main import create_app
 
@@ -33,8 +37,8 @@ def client(app):
         yield c
 
 
-def login(client, username):
-    response = client.post("/auth/login", json={"username": username})
+def login(client, username, access_code=""):
+    response = client.post("/auth/login", json={"username": username, "access_code": access_code})
     assert response.status_code == 200
     return response.json()["token"]
 
@@ -43,8 +47,9 @@ def student_headers(client, name="stu1"):
     return {"Authorization": f"Bearer {login(client, name)}"}
 
 
-def teacher_headers(client, name="teacher_ann"):
-    return {"Authorization": f"Bearer {login(client, name)}"}
+def teacher_headers(client, name="Teacher Rahim"):
+    """Any username works for teachers — the access code is the gate."""
+    return {"Authorization": f"Bearer {login(client, name, access_code=TEACHER_CODE)}"}
 
 
 def upload(client, headers, content=b"alpha weather systems explained", title="T1", **extra):
@@ -72,9 +77,9 @@ def test_login_creates_student(client):
 
 
 def test_login_teacher_role(client):
-    token = login(client, "teacher_ann")
+    token = login(client, "Teacher Rahim", access_code=TEACHER_CODE)
     response = client.get("/logs", headers={"Authorization": f"Bearer {token}"})
-    assert response.status_code == 200  # teacher role granted
+    assert response.status_code == 200  # teacher role granted by the code
 
 
 def test_upload_requires_teacher(client):

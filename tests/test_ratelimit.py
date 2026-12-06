@@ -51,16 +51,19 @@ def test_qa_rate_limited(tmp_path, monkeypatch):
 
 
 def test_teacher_code_required_when_configured(tmp_path, monkeypatch):
+    """Any username + the correct password => teacher; without it => student."""
     app = _make_app(tmp_path, monkeypatch, {"TEACHER_ACCESS_CODE": "secret-code"})
     with TestClient(app) as client:
-        bad = client.post("/auth/login", json={"username": "teacher_ann"})
-        assert bad.status_code == 403
+        no_code = client.post("/auth/login", json={"username": "Anyone"})
+        assert no_code.status_code == 200
+        assert no_code.json()["role"] == "student"
         bad_code = client.post(
-            "/auth/login", json={"username": "teacher_ann", "access_code": "wrong"}
+            "/auth/login", json={"username": "Anyone", "access_code": "wrong"}
         )
-        assert bad_code.status_code == 403
+        assert bad_code.status_code == 200
+        assert bad_code.json()["role"] == "student"
         good = client.post(
-            "/auth/login", json={"username": "teacher_ann", "access_code": "secret-code"}
+            "/auth/login", json={"username": "Anyone", "access_code": "secret-code"}
         )
         assert good.status_code == 200
         assert good.json()["role"] == "teacher"
@@ -71,6 +74,7 @@ def test_teacher_code_disabled_by_default(tmp_path, monkeypatch):
     with TestClient(app) as client:
         response = client.post("/auth/login", json={"username": "teacher_ann"})
         assert response.status_code == 200
+        assert response.json()["role"] == "student"  # no code configured => no teacher role
 
 
 def test_student_login_never_needs_code(tmp_path, monkeypatch):
@@ -78,3 +82,4 @@ def test_student_login_never_needs_code(tmp_path, monkeypatch):
     with TestClient(app) as client:
         response = client.post("/auth/login", json={"username": "student1"})
         assert response.status_code == 200
+        assert response.json()["role"] == "student"
