@@ -17,6 +17,10 @@ data/uploaded/
 logs/
 *.log
 
+# Teacher-provided course materials (copyright) — keep local, not in git
+data/teacher_materials/*
+!data/teacher_materials/README.md
+
 # Superpowers workspace (git-ignored scratch)
 .superpowers/
 
