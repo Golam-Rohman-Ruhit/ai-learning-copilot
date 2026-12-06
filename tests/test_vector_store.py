@@ -14,8 +14,9 @@ class FakeEmbeddings:
     def get_config(self) -> dict:
         return {}
 
-    def build_from_config(self, config):
-        return self
+    @staticmethod
+    def build_from_config(config):
+        return FakeEmbeddings()
 
     def supported_spaces(self) -> list[str]:
         return ["cosine"]

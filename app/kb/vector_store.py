@@ -25,7 +25,8 @@ class BgeM3EmbeddingFunction(EmbeddingFunction):
     def get_config(self) -> dict:
         return {"device": self._device}
 
-    def build_from_config(self, config: dict) -> "BgeM3EmbeddingFunction":
+    @staticmethod
+    def build_from_config(config: dict) -> "BgeM3EmbeddingFunction":
         return BgeM3EmbeddingFunction(device=config.get("device", "auto"))
 
     def supported_spaces(self) -> list[str]:
