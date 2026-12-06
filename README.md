@@ -22,8 +22,8 @@ A runnable, testable, handover-ready web prototype: students get diagnosis → l
                        │              │               │
                        ▼              ▼               ▼
                 SQLite (users,     ChromaDB        LLM provider chain
-                resources, logs,   vector store     qwen → glm → nvidia
-                profiles)          BGE-M3 embeddings → gemini (OpenAI-compat)
+                resources, logs,   vector store     deepseek → nvidia → gemini
+                profiles)          BGE-M3 embeddings (any OpenAI-compatible key)
 ```
 
 - **Knowledge base**: tagged course resources (discipline × level × knowledge points), parsed → chunked → vector-indexed with source traceability

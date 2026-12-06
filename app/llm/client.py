@@ -15,7 +15,7 @@ PRESETS: dict[str, tuple[str, str]] = {
     "deepseek": ("https://api.deepseek.com/v1", "deepseek-chat"),
     "glm": ("https://open.bigmodel.cn/api/paas/v4", "glm-4-flash"),
     "nvidia": ("https://integrate.api.nvidia.com/v1", "nvidia/nemotron-3.5-lightning-30b-a3b"),
-    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.0-flash"),
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash"),
 }
 
 

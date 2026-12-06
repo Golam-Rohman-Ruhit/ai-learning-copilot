@@ -22,10 +22,10 @@ def clean_env(monkeypatch):
 def test_settings_defaults(clean_env):
     from app.config import Settings
     s = Settings(_env_file=None)
-    assert s.llm_provider == "qwen"
-    assert s.llm_base_url == "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    assert s.llm_model == "qwen-plus"
-    assert s.llm_fallback_providers == ["glm", "nvidia", "gemini"]
+    assert s.llm_provider == "deepseek"
+    assert s.llm_base_url == "https://api.deepseek.com/v1"
+    assert s.llm_model == "deepseek-chat"
+    assert s.llm_fallback_providers == ["nvidia", "gemini", "glm"]
     assert s.embedding_device == "auto"
     assert s.abstain_threshold == pytest.approx(0.30)
     assert s.rec_weights == {"P": 0.4, "K": 0.4, "D": 0.2}
@@ -34,11 +34,11 @@ def test_settings_defaults(clean_env):
 
 def test_env_overrides_yaml(clean_env):
     monkeypatch = clean_env
-    monkeypatch.setenv("LLM_PROVIDER", "deepseek")
+    monkeypatch.setenv("LLM_PROVIDER", "qwen")
     monkeypatch.setenv("ABSTAIN_THRESHOLD", "0.25")
     from app.config import Settings
     s = Settings(_env_file=None)
-    assert s.llm_provider == "deepseek"
+    assert s.llm_provider == "qwen"
     assert s.abstain_threshold == pytest.approx(0.25)
 
 

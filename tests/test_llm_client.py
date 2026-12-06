@@ -29,10 +29,11 @@ def make_client(handler):
 USER_MSG = [{"role": "user", "content": "hi"}]
 
 
-def test_default_provider_is_qwen(clean_env):
+def test_default_provider_is_deepseek(clean_env):
     table = provider_table(clean_env)
+    assert table["deepseek"].base_url == "https://api.deepseek.com/v1"
+    assert table["deepseek"].model == "deepseek-chat"
     assert table["qwen"].base_url == "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    assert table["qwen"].model == "qwen-plus"
 
 
 def test_provider_table_covers_all_presets(clean_env):
@@ -43,14 +44,14 @@ def test_provider_table_covers_all_presets(clean_env):
 
 
 def test_generate_chat_success(clean_env, monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-ds")
     from app.config import Settings
 
     settings = Settings(_env_file=None)
 
     def handler(request):
         assert request.url.path.endswith("/chat/completions")
-        assert request.headers["Authorization"] == "Bearer sk-qwen"
+        assert request.headers["Authorization"] == "Bearer sk-ds"
         return httpx.Response(200, json={"choices": [{"message": {"content": "hello"}}]})
 
     result = generate_chat(USER_MSG, settings=settings, client=make_client(handler))
@@ -58,7 +59,7 @@ def test_generate_chat_success(clean_env, monkeypatch):
 
 
 def test_retries_on_429(clean_env, monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-ds")
     from app.config import Settings
 
     settings = Settings(_env_file=None)
@@ -75,7 +76,7 @@ def test_retries_on_429(clean_env, monkeypatch):
 
 
 def test_llm_error_on_401(clean_env, monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "bad-key")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "bad-key")
     from app.config import Settings
 
     settings = Settings(_env_file=None)
@@ -87,9 +88,8 @@ def test_llm_error_on_401(clean_env, monkeypatch):
         generate_chat(USER_MSG, settings=settings, client=make_client(handler))
 
 
-def test_fallback_to_glm_when_qwen_down(clean_env, monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
-    monkeypatch.setenv("GLM_API_KEY", "sk-glm")
+def test_fallback_to_nvidia_when_deepseek_down(clean_env, monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-ds")
     monkeypatch.setenv("NVIDIA_API_KEY", "sk-nv")
     monkeypatch.setenv("GEMINI_API_KEY", "sk-gem")
     from app.config import Settings
@@ -99,18 +99,17 @@ def test_fallback_to_glm_when_qwen_down(clean_env, monkeypatch):
 
     def handler(request):
         hosts.append(request.url.host)
-        if "dashscope" in str(request.url):
+        if "deepseek" in str(request.url):
             return httpx.Response(500, json={})
         return httpx.Response(200, json={"choices": [{"message": {"content": "from fallback"}}]})
 
     result = generate_chat(USER_MSG, settings=settings, client=make_client(handler))
     assert result == "from fallback"
-    assert any("bigmodel" in host for host in hosts)
+    assert any("integrate.api.nvidia" in host for host in hosts)
 
 
 def test_provider_without_key_is_skipped(clean_env, monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
-    monkeypatch.setenv("GLM_API_KEY", "sk-glm")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-ds")
     monkeypatch.setenv("GEMINI_API_KEY", "sk-gem")
     from app.config import Settings
 
@@ -119,12 +118,12 @@ def test_provider_without_key_is_skipped(clean_env, monkeypatch):
 
     def handler(request):
         hosts.append(request.url.host)
-        if "dashscope" in str(request.url):
+        if "deepseek" in str(request.url):
             return httpx.Response(500, json={})
-        return httpx.Response(200, json={"choices": [{"message": {"content": "via glm"}}]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "via gemini"}}]})
 
     result = generate_chat(USER_MSG, settings=settings, client=make_client(handler))
-    assert result == "via glm"
+    assert result == "via gemini"
     assert not any("integrate.api.nvidia" in host for host in hosts)
 
 
@@ -135,7 +134,7 @@ def test_no_keys_raises_llm_error(clean_env):
 
 
 def test_transport_error_falls_back_to_direct_client(clean_env, monkeypatch):
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-ds")
     from app.config import Settings
 
     settings = Settings()
@@ -154,7 +153,7 @@ def test_transport_error_falls_back_to_direct_client(clean_env, monkeypatch):
 
 def test_empty_content_retries_with_higher_max_tokens(clean_env, monkeypatch):
     """Reasoning models can exhaust max_tokens on reasoning and return null content."""
-    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "sk-ds")
     from app.config import Settings
 
     settings = Settings()

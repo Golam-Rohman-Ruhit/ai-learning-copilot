@@ -11,10 +11,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEV_DEFAULT_SECRET = "dev-secret-change-in-production"
 
 BUILTIN_DEFAULTS = {
-    "llm_provider": "qwen",
-    "llm_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-    "llm_model": "qwen-plus",
-    "llm_fallback_providers": ["glm", "nvidia", "gemini"],
+    "llm_provider": "deepseek",
+    "llm_base_url": "https://api.deepseek.com/v1",
+    "llm_model": "deepseek-chat",
+    "llm_fallback_providers": ["nvidia", "gemini", "glm"],
     "embedding_device": "auto",
     "db_path": "data/app.db",
     "chroma_path": "chroma_db",

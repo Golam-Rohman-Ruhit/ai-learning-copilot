@@ -21,10 +21,13 @@ Exact tested versions: see `requirements.lock.txt`.
 ## Configuration
 
 1. `cp .env.example .env` (Windows: `copy .env.example .env`)
-2. Fill at least one free API key — the fallback chain tries providers in order
-   `qwen → glm → nvidia → gemini` (configurable in `config.yaml`):
+2. Fill at least one API key — the fallback chain tries providers in order
+   `deepseek → nvidia → gemini → glm` (configurable in `config.yaml`; the
+   default provider is deepseek-chat). Each request is attempted over the
+   system proxy first, then directly, so mixed networks work.
 
 ```
+DEEPSEEK_API_KEY=sk-...      # DeepSeek (pay-as-you-go, very cheap)
 DASHSCOPE_API_KEY=sk-...     # Qwen / Alibaba Cloud Model Studio (free quota)
 GLM_API_KEY=...              # Zhipu AI (free tier)
 NVIDIA_API_KEY=nvapi-...     # NVIDIA NIM (free credits)
