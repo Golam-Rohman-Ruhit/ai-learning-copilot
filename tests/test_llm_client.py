@@ -178,6 +178,8 @@ def test_prompt_includes_context_and_level():
     assert system["role"] == "system"
     assert "FOUNDATION" in system["content"].upper()
     assert "cite" in system["content"].lower()
+    assert ABSTAIN_MESSAGE in system["content"]  # abstain text lives in the system rule
+    assert "Abstain message:" not in user["content"]  # never suggested to the model
     assert "[1]" in user["content"] and "[2]" in user["content"]
     assert "chunk one" in user["content"] and "chunk two" in user["content"]
     assert "What is a front?" in user["content"]
