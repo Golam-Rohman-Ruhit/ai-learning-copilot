@@ -12,7 +12,8 @@ def clean_env(monkeypatch):
     for key in (
         "LLM_PROVIDER", "LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL",
         "EMBEDDING_DEVICE", "DB_PATH", "CHROMA_PATH", "ABSTAIN_THRESHOLD",
-        "DEEPSEEK_API_KEY", "DASHSCOPE_API_KEY",
+        "DEEPSEEK_API_KEY", "DASHSCOPE_API_KEY", "GLM_API_KEY",
+        "NVIDIA_API_KEY", "GEMINI_API_KEY",
     ):
         monkeypatch.delenv(key, raising=False)
     return monkeypatch
@@ -24,6 +25,7 @@ def test_settings_defaults(clean_env):
     assert s.llm_provider == "qwen"
     assert s.llm_base_url == "https://dashscope.aliyuncs.com/compatible-mode/v1"
     assert s.llm_model == "qwen-plus"
+    assert s.llm_fallback_providers == ["glm", "nvidia", "gemini"]
     assert s.embedding_device == "auto"
     assert s.abstain_threshold == pytest.approx(0.30)
     assert s.rec_weights == {"P": 0.4, "K": 0.4, "D": 0.2}
@@ -32,11 +34,11 @@ def test_settings_defaults(clean_env):
 
 def test_env_overrides_yaml(clean_env):
     monkeypatch = clean_env
-    monkeypatch.setenv("LLM_PROVIDER", "qwen")
+    monkeypatch.setenv("LLM_PROVIDER", "deepseek")
     monkeypatch.setenv("ABSTAIN_THRESHOLD", "0.25")
     from app.config import Settings
     s = Settings()
-    assert s.llm_provider == "qwen"
+    assert s.llm_provider == "deepseek"
     assert s.abstain_threshold == pytest.approx(0.25)
 
 
@@ -44,20 +46,31 @@ def test_deepseek_key_env_alias(clean_env):
     clean_env.setenv("DEEPSEEK_API_KEY", "sk-test-123")
     from app.config import Settings
     s = Settings()
-    assert s.llm_api_key == "sk-test-123"
+    assert s.deepseek_api_key == "sk-test-123"
 
 
 def test_dashscope_key_env_alias(clean_env):
     clean_env.setenv("DASHSCOPE_API_KEY", "sk-qwen-456")
     from app.config import Settings
     s = Settings()
-    assert s.llm_api_key == "sk-qwen-456"
+    assert s.qwen_api_key == "sk-qwen-456"
+
+
+def test_glm_nvidia_gemini_keys(clean_env):
+    clean_env.setenv("GLM_API_KEY", "glm-key")
+    clean_env.setenv("NVIDIA_API_KEY", "nv-key")
+    clean_env.setenv("GEMINI_API_KEY", "gem-key")
+    from app.config import Settings
+    s = Settings()
+    assert s.glm_api_key == "glm-key"
+    assert s.nvidia_api_key == "nv-key"
+    assert s.gemini_api_key == "gem-key"
 
 
 def test_missing_key_ok_at_import(clean_env):
     from app.config import Settings
     s = Settings()
-    assert s.llm_api_key == ""
+    assert s.qwen_api_key == ""
     assert s.has_llm_key is False
 
 

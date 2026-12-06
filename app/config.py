@@ -11,6 +11,7 @@ BUILTIN_DEFAULTS = {
     "llm_provider": "qwen",
     "llm_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
     "llm_model": "qwen-plus",
+    "llm_fallback_providers": ["glm", "nvidia", "gemini"],
     "embedding_device": "auto",
     "db_path": "data/app.db",
     "chroma_path": "chroma_db",
@@ -45,17 +46,22 @@ class Settings(BaseSettings):
     llm_provider: str = DEFAULT_VALUES["llm_provider"]
     llm_base_url: str = DEFAULT_VALUES["llm_base_url"]
     llm_model: str = DEFAULT_VALUES["llm_model"]
+    llm_fallback_providers: list = DEFAULT_VALUES["llm_fallback_providers"]
     embedding_device: str = DEFAULT_VALUES["embedding_device"]
     db_path: str = DEFAULT_VALUES["db_path"]
     chroma_path: str = DEFAULT_VALUES["chroma_path"]
     abstain_threshold: float = DEFAULT_VALUES["abstain_threshold"]
     rec_weights: dict = DEFAULT_VALUES["rec_weights"]
     quiz_level_thresholds: dict = DEFAULT_VALUES["quiz_level_thresholds"]
-    llm_api_key: str = Field(
-        default=DEFAULT_VALUES["llm_api_key"],
-        validation_alias=AliasChoices("LLM_API_KEY", "DEEPSEEK_API_KEY", "DASHSCOPE_API_KEY"),
-    )
+    llm_api_key: str = Field(default="", validation_alias="LLM_API_KEY")
+    qwen_api_key: str = Field(default="", validation_alias=AliasChoices("DASHSCOPE_API_KEY", "LLM_API_KEY"))
+    deepseek_api_key: str = Field(default="", validation_alias="DEEPSEEK_API_KEY")
+    glm_api_key: str = Field(default="", validation_alias="GLM_API_KEY")
+    nvidia_api_key: str = Field(default="", validation_alias="NVIDIA_API_KEY")
+    gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
 
     @property
     def has_llm_key(self) -> bool:
-        return bool(self.llm_api_key.strip())
+        keys = (self.llm_api_key, self.qwen_api_key, self.deepseek_api_key,
+                self.glm_api_key, self.nvidia_api_key, self.gemini_api_key)
+        return any(k.strip() for k in keys)
