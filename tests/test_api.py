@@ -342,6 +342,55 @@ def test_upload_without_file_or_text_rejected(client):
     assert response.status_code == 400
 
 
+def test_qa_citations_include_pages_and_source_file(client):
+    """Citations must carry the PDF page so students can read the source."""
+    import io
+
+    import pymupdf
+
+    pdf_buf = io.BytesIO()
+    doc = pymupdf.open()
+    for text in ("alpha First page about weather.", "alpha Second page about clouds."):
+        page = doc.new_page()
+        page.insert_text((72, 72), text)
+    doc.save(pdf_buf)
+    doc.close()
+
+    headers = teacher_headers(client)
+    up = client.post(
+        "/resources/upload",
+        headers=headers,
+        files={"file": ("pages.pdf", pdf_buf.getvalue(), "application/pdf")},
+        data={"title": "Paged Doc", "knowledge_points": "atmosphere-basics",
+              "discipline": "meteorology-geoscience", "level": "foundation",
+              "auto_approve": "true"},
+    )
+    assert up.status_code == 200
+    rid = up.json()["id"]
+    ask = client.get(
+        "/qa/ask", params={"question": "alpha clouds", "discipline": "meteorology-geoscience"},
+        headers=student_headers(client, "stu_pages"),
+    )
+    body = ask.json()
+    assert body["abstained"] is False
+    assert any(c.get("page", 0) >= 1 for c in body["citations"])
+
+    source = client.get(f"/kb/resource/{rid}/file", headers=student_headers(client, "stu_pages"))
+    assert source.status_code == 200
+    assert source.content  # readable source bytes
+
+
+def test_source_file_student_only_and_approved_only(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Pending Source")
+    rid = up.json()["id"]
+    student = student_headers(client, "stu_src")
+    assert client.get(f"/kb/resource/{rid}/file", headers=student).status_code == 404
+    assert client.get(f"/kb/resource/{rid}/file").status_code == 401
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    assert client.get(f"/kb/resource/{rid}/file", headers=student).status_code == 200
+
+
 def test_batch_reseed_endpoint(client):
     headers = teacher_headers(client)
     response = client.post("/kb/reseed", headers=headers)

@@ -46,6 +46,23 @@ def _parse_pdf(path: Path) -> str:
     return _require_nonempty("\n".join(pages), path.name)
 
 
+def parse_document_with_pages(path: Path) -> str:
+    """Parse a document; PDFs get [[PAGE:n]] markers before each page's text."""
+    if path.suffix.lower() == ".pdf":
+        try:
+            import pymupdf
+
+            with pymupdf.open(path) as doc:
+                parts = []
+                for number, page in enumerate(doc, start=1):
+                    parts.append(f"[[PAGE:{number}]]")
+                    parts.append(page.get_text())
+        except Exception as exc:  # noqa: BLE001
+            raise IngestionError(f"Failed to parse PDF '{path.name}': {exc}") from exc
+        return _require_nonempty("\n".join(parts), path.name)
+    return parse_document(path)
+
+
 def _parse_docx(path: Path) -> str:
     try:
         from docx import Document

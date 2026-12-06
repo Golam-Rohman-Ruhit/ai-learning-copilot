@@ -103,3 +103,42 @@ def test_chunk_long_paragraph_splits():
 def test_chunk_empty_returns_empty():
     assert chunk_text("   ") == []
     assert chunk_text("") == []
+
+
+def test_chunk_with_pages_assigns_and_strips_markers():
+    from app.ingestion.chunker import chunk_with_pages
+
+    text = (
+        "[[PAGE:1]] First page paragraph one. First page paragraph two.\n\n"
+        "[[PAGE:2]] Second page paragraph."
+    )
+    chunks = chunk_with_pages(text, chunk_size=1000, overlap=0)
+    assert chunks
+    assert chunks[0][1] == 1
+    assert "[[PAGE:" not in chunks[0][0]
+    assert any(page == 2 for _, page in chunks)
+    assert all("[[PAGE:" not in chunk for chunk, _ in chunks)
+
+
+def test_chunk_with_pages_no_markers_returns_none_pages():
+    from app.ingestion.chunker import chunk_with_pages
+
+    chunks = chunk_with_pages("Just plain text without markers.", chunk_size=500, overlap=0)
+    assert chunks[0][1] is None
+
+
+def test_parse_pdf_includes_page_markers(tmp_path):
+    import pymupdf
+
+    from app.ingestion.parsers import parse_document_with_pages
+
+    f = tmp_path / "pages.pdf"
+    doc = pymupdf.open()
+    for page_text in ("First page content", "Second page content"):
+        page = doc.new_page()
+        page.insert_text((72, 72), page_text)
+    doc.save(str(f))
+    doc.close()
+    text = parse_document_with_pages(f)
+    assert "[[PAGE:1]]" in text
+    assert "[[PAGE:2]]" in text
