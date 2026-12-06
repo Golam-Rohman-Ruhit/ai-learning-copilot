@@ -2,6 +2,8 @@
 
 Run with: uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000
 """
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from app.api import auth, kb_admin, logs, qa, quiz_profile
@@ -31,7 +33,12 @@ def create_app(
 
         llm = partial(generate_chat, settings=settings)
 
-    app = FastAPI(title="AI Learning Copilot", version="0.1.0")
+    @asynccontextmanager
+    async def lifespan(_app: FastAPI):
+        yield
+        engine.dispose()
+
+    app = FastAPI(title="AI Learning Copilot", version="0.1.0", lifespan=lifespan)
     app.state.settings = settings
     app.state.engine = engine
     app.state.store = store

@@ -106,6 +106,7 @@ def seed_kb(settings: Settings | None = None, reset: bool = False, embedding_fn=
             report.per_discipline_level[(entry["discipline"], entry["level"])] += 1
             existing_titles.add(entry["title"])
         db.commit()
+    engine.dispose()
     return report
 
 
