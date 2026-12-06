@@ -1,0 +1,196 @@
+"""Teacher UI — resource upload, review queue, resource table, logs.
+
+Run: streamlit run app/ui/teacher_app.py
+"""
+import os
+import sys
+from pathlib import Path
+
+import httpx
+import streamlit as st
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
+
+from app.kb.tags import TAG_DICT  # noqa: E402
+
+API_BASE = os.environ.get("API_BASE", "http://127.0.0.1:8000")
+DISCIPLINES = ["meteorology-geoscience", "information-engineering"]
+LEVELS = ["foundation", "intermediate", "advanced"]
+RESOURCE_TYPES = ["lecture", "textbook", "notes", "case"]
+
+
+def get_api() -> httpx.Client:
+    # trust_env=False: the local API must bypass the Windows system proxy
+    client = httpx.Client(base_url=API_BASE, timeout=60, trust_env=False)
+    token = st.session_state.get("token")
+    if token:
+        client.headers["Authorization"] = f"Bearer {token}"
+    return client
+
+
+def render_login():
+    st.title("🧑‍🏫 AI Learning Copilot — Teacher")
+    st.caption("Teacher accounts: usernames must start with `teacher_` (e.g. teacher_ann).")
+    username = st.text_input("Username", placeholder="teacher_ann")
+    if st.button("Enter", type="primary") and username.strip():
+        with get_api() as api:
+            try:
+                response = api.post("/auth/login", json={"username": username.strip()})
+                response.raise_for_status()
+            except httpx.HTTPError as exc:
+                st.error(f"Cannot reach the backend at {API_BASE}: {exc}")
+                return
+        body = response.json()
+        if body["role"] != "teacher":
+            st.error("This is not a teacher account — username must start with teacher_")
+            return
+        st.session_state["token"] = body["token"]
+        st.session_state["username"] = body["username"]
+        st.rerun()
+
+
+def render_upload():
+    st.header("Upload a resource")
+    file = st.file_uploader(
+        "File (PDF / DOCX / PPTX / MD / TXT)",
+        type=["pdf", "docx", "pptx", "md", "txt"],
+    )
+    title = st.text_input("Title")
+    discipline = st.selectbox("Discipline", DISCIPLINES, key="up_discipline")
+    level = st.selectbox("Level", LEVELS, key="up_level")
+    allowed_kps = TAG_DICT.get(discipline, {}).get(level, [])
+    kps = st.multiselect("Knowledge points", options=allowed_kps)
+    resource_type = st.selectbox("Resource type", RESOURCE_TYPES)
+    source = st.text_input("Source (author, course, license)", "")
+    if st.button("Upload", type="primary") and file is not None and title.strip():
+        files = {"file": (file.name, file.getvalue(), file.type or "text/plain")}
+        data = {
+            "title": title,
+            "discipline": discipline,
+            "level": level,
+            "knowledge_points": ",".join(kps),
+            "resource_type": resource_type,
+            "source": source,
+        }
+        with get_api() as api:
+            try:
+                response = api.post("/resources/upload", files=files, data=data)
+            except httpx.HTTPError as exc:
+                st.error(f"Backend error: {exc}")
+                return
+        if response.status_code != 200:
+            st.error(f"{response.status_code}: {response.json().get('detail')}")
+            return
+        st.success(f"Uploaded — status **pending** (resource id {response.json()['id']})")
+
+
+def _review_action(resource_id: int, status: str, note: str):
+    with get_api() as api:
+        try:
+            response = api.post(
+                f"/resources/{resource_id}/review",
+                json={"status": status, "note": note},
+            )
+        except httpx.HTTPError as exc:
+            st.error(f"Backend error: {exc}")
+            return
+    if response.status_code != 200:
+        st.error(f"{response.status_code}: {response.json().get('detail')}")
+        return
+    st.rerun()
+
+
+def render_review():
+    st.header("Review queue")
+    with get_api() as api:
+        try:
+            response = api.get("/resources", params={"status": "pending"})
+        except httpx.HTTPError as exc:
+            st.error(f"Backend error: {exc}")
+            return
+    pending = response.json() if response.status_code == 200 else []
+    if not pending:
+        st.info("Nothing pending review.")
+    for resource in pending:
+        with st.container(border=True):
+            st.markdown(
+                f"**{resource['title']}** — {resource['discipline']} / "
+                f"{resource['level']} / {resource['resource_type']}"
+            )
+            st.caption("Knowledge points: " + ", ".join(resource["knowledge_points"]))
+            st.caption(
+                f"Source: {resource['source'] or '(none)'} — uploaded by {resource['uploaded_by']}"
+            )
+            note = st.text_input("Review note", key=f"note_{resource['id']}")
+            col1, col2 = st.columns(2)
+            with col1:
+                if st.button("✅ Approve", key=f"appr_{resource['id']}", type="primary"):
+                    _review_action(resource["id"], "approved", note)
+            with col2:
+                if st.button("❌ Reject", key=f"rej_{resource['id']}"):
+                    _review_action(resource["id"], "rejected", note)
+
+
+def render_resources():
+    st.header("All resources")
+    discipline = st.selectbox("Filter by discipline", ["(all)"] + DISCIPLINES, key="res_discipline")
+    status = st.selectbox("Filter by status", ["(all)", "pending", "approved", "rejected"], key="res_status")
+    params = {}
+    if discipline != "(all)":
+        params["discipline"] = discipline
+    if status != "(all)":
+        params["status"] = status
+    with get_api() as api:
+        try:
+            response = api.get("/resources", params=params or None)
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            st.error(f"Backend error: {exc}")
+            return
+    st.dataframe(response.json(), use_container_width=True)
+
+
+def render_logs():
+    st.header("Recent logs")
+    with get_api() as api:
+        try:
+            response = api.get("/logs", params={"limit": 50})
+            response.raise_for_status()
+        except httpx.HTTPError as exc:
+            st.error(f"Backend error: {exc}")
+            return
+    body = response.json()
+    st.subheader("Q&A logs")
+    if body["qa_logs"]:
+        st.dataframe(body["qa_logs"], use_container_width=True)
+    else:
+        st.caption("No Q&A yet.")
+    st.subheader("Activity logs")
+    if body["activity_logs"]:
+        st.dataframe(body["activity_logs"], use_container_width=True)
+    else:
+        st.caption("No activity yet.")
+
+
+def main():
+    st.set_page_config(page_title="AI Learning Copilot — Teacher", page_icon="🧑‍🏫")
+    if "token" not in st.session_state:
+        render_login()
+        return
+    with st.sidebar:
+        st.markdown(f"👤 **{st.session_state.get('username')}** (teacher)")
+        page = st.radio("Go to", ["Upload", "Review queue", "All resources", "Logs"])
+        if st.button("Log out"):
+            for key in ("token", "username"):
+                st.session_state.pop(key, None)
+            st.rerun()
+    pages = {
+        "Upload": render_upload,
+        "Review queue": render_review,
+        "All resources": render_resources,
+        "Logs": render_logs,
+    }
+    pages[page]()
+
+
+main()
