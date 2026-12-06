@@ -1,0 +1,448 @@
+[
+  {
+    "file": "d2l.pdf",
+    "title": "Dive into Deep Learning (full text)",
+    "discipline": "information-engineering",
+    "level": "intermediate",
+    "knowledge_points": [
+      "machine-learning-basics",
+      "neural-networks"
+    ],
+    "resource_type": "textbook",
+    "source": "Zhang, Lipton, Li, Smola — d2l.ai (CC BY 4.0)",
+    "case": false
+  },
+  {
+    "file": "mml.pdf",
+    "title": "Mathematics for Machine Learning (full text)",
+    "discipline": "information-engineering",
+    "level": "intermediate",
+    "knowledge_points": [
+      "machine-learning-basics",
+      "neural-networks"
+    ],
+    "resource_type": "textbook",
+    "source": "Deisenroth, Faisal, Ong — mml-book.github.io (CC BY-NC 4.0)",
+    "case": false
+  },
+  {
+    "file": "islr.pdf",
+    "title": "An Introduction to Statistical Learning (full text)",
+    "discipline": "information-engineering",
+    "level": "intermediate",
+    "knowledge_points": [
+      "machine-learning-basics"
+    ],
+    "resource_type": "textbook",
+    "source": "James, Witten, Hastie, Tibshirani — statlearning.com (free official PDF)",
+    "case": false
+  },
+  {
+    "file": "attention.pdf",
+    "title": "Attention Is All You Need",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "transformers"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:1706.03762 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "bert.pdf",
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "transformers"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:1810.04805 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "gpt3.pdf",
+    "title": "Language Models are Few-Shot Learners",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "transformers"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2005.14165 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "rag.pdf",
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2005.11401 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "vit.pdf",
+    "title": "An Image is Worth 16x16 Words",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "transformers"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2010.11929 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "resnet.pdf",
+    "title": "Deep Residual Learning for Image Recognition",
+    "discipline": "information-engineering",
+    "level": "intermediate",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:1512.03385 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "adam.pdf",
+    "title": "Adam: A Method for Stochastic Optimization",
+    "discipline": "information-engineering",
+    "level": "intermediate",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:1412.6980 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "dropout.pdf",
+    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "discipline": "information-engineering",
+    "level": "intermediate",
+    "knowledge_points": [
+      "neural-networks"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:1207.0580 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "scaling.pdf",
+    "title": "Scaling Laws for Neural Language Models",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "transformers"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2001.08361 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "cot.pdf",
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "discipline": "information-engineering",
+    "level": "advanced",
+    "knowledge_points": [
+      "rag-systems"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2201.11903 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "fourcastnet.pdf",
+    "title": "FourCastNet: A Global Data-driven Weather Model",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2202.11214 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "graphcast.pdf",
+    "title": "GraphCast: Learning Skillful Medium-range Weather Forecasting",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2212.12794 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "pangu.pdf",
+    "title": "Pangu-Weather: A 3D Model for Fast and Accurate Global Weather Forecast",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2211.02556 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "dgmr.pdf",
+    "title": "Skilful Precipitation Nowcasting using Deep Generative Models of Radar",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "radar-satellite-analysis"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2104.00954 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "metnet.pdf",
+    "title": "MetNet: A Neural Weather Model for Precipitation Forecasting",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "radar-satellite-analysis"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2003.12140 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "weatherbench.pdf",
+    "title": "WeatherBench: A Benchmark Dataset for Data-Driven Weather Forecasting",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "paper",
+    "source": "arXiv:2002.00469 (author-approved open preprint)",
+    "case": false
+  },
+  {
+    "file": "stull-ch01.pdf",
+    "title": "Stull, Practical Meteorology — Atmosphere Basics",
+    "discipline": "meteorology-geoscience",
+    "level": "foundation",
+    "knowledge_points": [
+      "atmosphere-basics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch02.pdf",
+    "title": "Stull, Practical Meteorology — Solar and Infrared Radiation",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "atmospheric-physics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch03.pdf",
+    "title": "Stull, Practical Meteorology — Thermodynamics",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "atmospheric-physics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch04.pdf",
+    "title": "Stull, Practical Meteorology — Water Vapour",
+    "discipline": "meteorology-geoscience",
+    "level": "foundation",
+    "knowledge_points": [
+      "weather-observation"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch05.pdf",
+    "title": "Stull, Practical Meteorology — Atmospheric Stability",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "synoptic-patterns"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch06.pdf",
+    "title": "Stull, Practical Meteorology — Clouds",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "atmospheric-physics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch07.pdf",
+    "title": "Stull, Practical Meteorology — Precipitation",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "atmospheric-physics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch09.pdf",
+    "title": "Stull, Practical Meteorology — Weather Reports and Maps",
+    "discipline": "meteorology-geoscience",
+    "level": "foundation",
+    "knowledge_points": [
+      "weather-observation"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch10.pdf",
+    "title": "Stull, Practical Meteorology — Atmospheric Forces and Winds",
+    "discipline": "meteorology-geoscience",
+    "level": "foundation",
+    "knowledge_points": [
+      "atmosphere-basics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch11.pdf",
+    "title": "Stull, Practical Meteorology — General Circulation",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "synoptic-patterns"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch12.pdf",
+    "title": "Stull, Practical Meteorology — Fronts and Airmasses",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "synoptic-patterns"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch13.pdf",
+    "title": "Stull, Practical Meteorology — Extratropical Cyclones",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "synoptic-patterns"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch14.pdf",
+    "title": "Stull, Practical Meteorology — Thunderstorm Fundamentals",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "radar-satellite-analysis"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch16.pdf",
+    "title": "Stull, Practical Meteorology — Tropical Cyclones",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "ensemble-forecasting"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch19.pdf",
+    "title": "Stull, Practical Meteorology — Climate Zones",
+    "discipline": "meteorology-geoscience",
+    "level": "foundation",
+    "knowledge_points": [
+      "climate-zones"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch20.pdf",
+    "title": "Stull, Practical Meteorology — Numerical Weather Prediction (NWP)",
+    "discipline": "meteorology-geoscience",
+    "level": "intermediate",
+    "knowledge_points": [
+      "numerical-prediction-basics"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch21.pdf",
+    "title": "Stull, Practical Meteorology — Ensemble Forecasting",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "ensemble-forecasting"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  },
+  {
+    "file": "stull-ch22.pdf",
+    "title": "Stull, Practical Meteorology — Radar and Satellites",
+    "discipline": "meteorology-geoscience",
+    "level": "advanced",
+    "knowledge_points": [
+      "radar-satellite-analysis"
+    ],
+    "resource_type": "textbook",
+    "source": "Stull, Practical Meteorology (CC BY-NC-SA)",
+    "case": false
+  }
+]
