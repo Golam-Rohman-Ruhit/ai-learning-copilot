@@ -1,11 +1,12 @@
 """Student endpoints: diagnostic quiz, profile, recommendations, task tracking."""
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
 from app.db import crud
-from app.db.models import Resource
+from app.db.models import Resource, TaskRecord
 from app.profile.quiz import build_profile, get_quiz_questions, score_quiz
 from app.profile.recommender import recommend, update_profile_after_task
 from app.security import get_current_user
@@ -88,6 +89,25 @@ def recommendations(
         }
         for s in scored
     ]
+
+
+@router.get("/tasks")
+def my_tasks(db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+    rows = db.execute(
+        select(TaskRecord)
+        .where(TaskRecord.username == user["username"])
+        .order_by(TaskRecord.completed_at.desc(), TaskRecord.id.desc())
+    ).scalars().all()
+    tasks = []
+    for record in rows:
+        resource = db.get(Resource, record.resource_id)
+        tasks.append({
+            "resource_id": record.resource_id,
+            "kind": record.kind,
+            "title": resource.title if resource else "(deleted)",
+            "completed_at": str(record.completed_at),
+        })
+    return tasks
 
 
 class TaskCompleteRequest(BaseModel):

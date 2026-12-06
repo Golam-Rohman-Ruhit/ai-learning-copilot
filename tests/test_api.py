@@ -210,6 +210,21 @@ def test_task_complete_idempotent(client):
     assert second.json()["recorded"] is False
 
 
+def test_task_list_returns_completed(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Tracked Task")
+    rid = up.json()["id"]
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    student = student_headers(client, "stu4")
+    client.post("/tasks/complete", json={"resource_id": rid}, headers=student)
+    tasks = client.get("/tasks", headers=student)
+    assert tasks.status_code == 200
+    body = tasks.json()
+    assert len(body) == 1
+    assert body[0]["resource_id"] == rid
+    assert body[0]["title"] == "Tracked Task"
+
+
 def test_logs_teacher_only(client):
     assert client.get("/logs", headers=student_headers(client)).status_code == 403
     assert client.get("/logs", headers=teacher_headers(client)).status_code == 200
