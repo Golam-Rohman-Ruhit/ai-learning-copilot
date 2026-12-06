@@ -50,38 +50,61 @@ def render_login():
 
 
 def render_upload():
-    st.header("Upload a resource")
+    st.header("Give it anything — file or pasted text")
     file = st.file_uploader(
-        "File (PDF / DOCX / PPTX / MD / TXT)",
+        "Drop a file (PDF / DOCX / PPTX / MD / TXT)",
         type=["pdf", "docx", "pptx", "md", "txt"],
     )
+    pasted = st.text_area(
+        "…or type/paste text directly",
+        placeholder="Paste any text here — the system will parse, chunk, index and tag it.",
+        height=140,
+    )
     title = st.text_input("Title")
-    discipline = st.selectbox("Discipline", DISCIPLINES, key="up_discipline")
-    level = st.selectbox("Level", LEVELS, key="up_level")
-    allowed_kps = TAG_DICT.get(discipline, {}).get(level, [])
-    kps = st.multiselect("Knowledge points", options=allowed_kps)
-    resource_type = st.selectbox("Resource type", RESOURCE_TYPES)
-    source = st.text_input("Source (author, course, license)", "")
-    if st.button("Upload", type="primary") and file is not None and title.strip():
-        files = {"file": (file.name, file.getvalue(), file.type or "text/plain")}
+    smart = st.toggle("Smart upload — auto-detect tags from the content", value=True)
+    index_now = st.toggle("Index immediately (skip review queue)", value=True)
+    if not smart:
+        discipline = st.selectbox("Discipline", DISCIPLINES, key="up_discipline")
+        level = st.selectbox("Level", LEVELS, key="up_level")
+        allowed_kps = TAG_DICT.get(discipline, {}).get(level, [])
+        kps = st.multiselect("Knowledge points", options=allowed_kps)
+        resource_type = st.selectbox("Resource type", RESOURCE_TYPES)
+        source = st.text_input("Source (author, course, license)", "")
+    can_submit = (file is not None or pasted.strip()) and title.strip()
+    if st.button("Process & upload", type="primary", disabled=not can_submit):
+        files = None
+        if file is not None:
+            files = {"file": (file.name, file.getvalue(), file.type or "text/plain")}
         data = {
             "title": title,
-            "discipline": discipline,
-            "level": level,
-            "knowledge_points": ",".join(kps),
-            "resource_type": resource_type,
-            "source": source,
+            "text": pasted,
+            "auto_tag": "true" if smart else "false",
+            "auto_approve": "true" if index_now else "false",
         }
-        with get_api() as api:
-            try:
-                response = api.post("/resources/upload", files=files, data=data)
-            except httpx.HTTPError as exc:
-                st.error(f"Backend error: {exc}")
-                return
+        if not smart:
+            data.update({
+                "discipline": discipline,
+                "level": level,
+                "knowledge_points": ",".join(kps),
+                "resource_type": resource_type,
+                "source": source,
+            })
+        with st.spinner("Parsing → chunking → vector indexing → tagging…"):
+            with get_api() as api:
+                try:
+                    response = api.post("/resources/upload", files=files, data=data)
+                except httpx.HTTPError as exc:
+                    st.error(f"Backend error: {exc}")
+                    return
         if response.status_code != 200:
             st.error(f"{response.status_code}: {response.json().get('detail')}")
             return
-        st.success(f"Uploaded — status **pending** (resource id {response.json()['id']})")
+        body = response.json()
+        st.success(
+            f"Done — status **{body['status']}**, {body['chunk_count']} chunks indexed. "
+            f"Tags: {body['discipline']} / {body['level']} / "
+            f"{', '.join(body['knowledge_points'])}"
+        )
 
 
 def render_batch_import():
