@@ -100,3 +100,42 @@ def test_filtered_mode_passes_discipline_and_level():
     call = store.calls[0]
     assert call["discipline"] == "information-engineering"
     assert call["level"] == "advanced"
+
+
+class SplitStore:
+    """Returns weak hits for kp-filtered queries, strong hits for plain queries."""
+
+    def __init__(self, kp_hits, plain_hits):
+        self._kp = kp_hits
+        self._plain = plain_hits
+
+    def search(self, query, discipline=None, level=None, kps=None, k=5, approved_only=True):
+        return self._kp if kps else self._plain
+
+
+def test_kp_filter_merges_plain_hits_to_avoid_false_abstention():
+    store = SplitStore(
+        kp_hits=[_hit("weak kp hit", score=0.1, rid=1)],
+        plain_hits=[_hit("strong plain hit", score=0.8, rid=2)],
+    )
+    llm = FakeLLM()
+    result = answer_question(
+        store, llm, "q", "meteorology-geoscience", "foundation", kps=["atmosphere-basics"]
+    )
+    assert result.abstained is False
+    assert result.evidence_score == pytest.approx((0.1 + 0.8) / 2)
+    assert len(result.citations) == 2
+    assert result.citations[1].text_excerpt == "strong plain hit"
+
+
+def test_kp_matched_hits_rank_first():
+    store = SplitStore(
+        kp_hits=[_hit("kp matched", score=0.9, rid=1)],
+        plain_hits=[_hit("kp matched", score=0.9, rid=2), _hit("plain", score=0.7, rid=3)],
+    )
+    llm = FakeLLM()
+    result = answer_question(
+        store, llm, "q", "meteorology-geoscience", "foundation", kps=["atmosphere-basics"]
+    )
+    assert result.citations[0].text_excerpt == "kp matched"
+    assert len(result.citations) == 3

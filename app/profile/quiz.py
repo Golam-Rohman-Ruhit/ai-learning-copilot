@@ -89,7 +89,7 @@ def build_profile(
             for kp, total in quiz_result.per_kp_total.items()
         }
         weak_points = sorted(kp for kp, ratio in ratios.items() if ratio < WEAK_KP_THRESHOLD)
-        if not weak_points:
+        if not weak_points and quiz_result.score < 1.0:
             weak_points = [min(ratios, key=ratios.get)]
     return LearnerProfile(
         username=username,

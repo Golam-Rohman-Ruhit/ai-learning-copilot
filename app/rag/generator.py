@@ -44,6 +44,14 @@ def answer_question(
     settings = settings or Settings()
     start = time.perf_counter()
     hits = retrieve(store, question, discipline, level, kps=kps, k=k, mode=mode)
+    if kps and mode == "filtered":
+        # Weak-point matches rank first, but plain discipline/level hits fill in —
+        # otherwise a question whose topic is NOT in the weak set would wrongly
+        # abstain even when the answer is in the KB.
+        plain_hits = retrieve(store, question, discipline, level, kps=None, k=k, mode=mode)
+        seen_ids = {h.chunk_id for h in hits}
+        hits = hits + [h for h in plain_hits if h.chunk_id not in seen_ids]
+        hits = hits[:k]
     if not hits:
         latency_ms = (time.perf_counter() - start) * 1000
         return QAResult(

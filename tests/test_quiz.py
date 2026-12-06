@@ -123,6 +123,16 @@ def test_duplicate_answers_counted_once():
     assert result.per_kp_correct[first["knowledge_point"]] == 1
 
 
+def test_perfect_score_has_no_weak_points():
+    qr = QuizResult(
+        score=1.0,
+        per_kp_correct={"atmosphere-basics": 2, "weather-observation": 2},
+        per_kp_total={"atmosphere-basics": 2, "weather-observation": 2},
+    )
+    profile = build_profile("alice", "meteorology-geoscience", ["pass"], qr)
+    assert profile.weak_points == []
+
+
 def test_empty_quiz_returns_foundation():
     qr = QuizResult(score=0.0, per_kp_correct={}, per_kp_total={})
     profile = build_profile("alice", "meteorology-geoscience", ["pass"], qr)
