@@ -1,0 +1,2210 @@
+[
+  {
+    "id": 1,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "根据课程资料，大气中大部分天气现象发生在**对流层**（troposphere）[3]。\n\n对流层是大气的最低层，从地表延伸到大约 8–15 公里高度（赤道处较高，两极处较低），几乎所有天气都发生在这里 [3]。这一层从下方被地表加热，所以温度随高度升高而下降，平均递减率约为每公里 6.5 摄氏度 [3]。",
+    "citations": [
+      {
+        "resource_id": 1,
+        "title": "Layers of the Atmosphere"
+      },
+      {
+        "resource_id": 59,
+        "title": "Stull, Practical Meteorology — Thermodynamics"
+      },
+      {
+        "resource_id": 1,
+        "title": "Layers of the Atmosphere"
+      },
+      {
+        "resource_id": 132,
+        "title": "arXiv 2612.06265v1 — Neglecting mesoscale emission plumes underestimates aerosol-cloud-climate cooling"
+      },
+      {
+        "resource_id": 367,
+        "title": "arXiv 2611.25807v1 — Multi-scale dynamics of deep convective self-aggregation. Part I: physical-space structures and energy variance budget"
+      }
+    ],
+    "evidence_score": 0.6676177779833475,
+    "latency_ms": 33260.798099996464,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Layers of the Atmosphere"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 2,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The average mean sea-level atmospheric pressure is about **1013 hectopascals (hPa)** [3].",
+    "citations": [
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      },
+      {
+        "resource_id": 636,
+        "title": "arXiv 2610.28219v1 — Disentangling forced and internal components in observed climate evolution using spatiotemporal deep learning"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 66,
+        "title": "Stull, Practical Meteorology — General Circulation"
+      },
+      {
+        "resource_id": 565,
+        "title": "arXiv 2604.03303v1 — Downscaling weather forecasts from Low- to High-Resolution with Diffusion Models"
+      }
+    ],
+    "evidence_score": 0.6873411734898885,
+    "latency_ms": 3232.997000006435,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 3,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A barometer measures **atmospheric pressure** [2]. In simple terms, it tells you how hard the air around us is pressing down.\n\nHere's an everyday analogy: imagine the air is like a pile of invisible blankets pressing on everything. A barometer is a tool that measures how heavy that \"blanket\" of air is at a given moment.\n\nThe context explains a few ways barometers do this:\n\n- **Aneroid barometers** use a sealed metal capsule (a small can with a vacuum inside). As the air pressure changes, the capsule expands or contracts, and a needle moves to show the reading [2][3].\n- **Mercury barometers** use a column of mercury in a glass tube; the height of the mercury balances the atmospheric pressure [1][2].\n- **Electronic/digital barometers** use a small can and measure its tiny deflection with sensors [4].\n\nPressure is usually reported in **hectopascals (hPa)**, and average sea-level pressure is about **1013 hPa** [2].",
+    "citations": [
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      },
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      },
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      },
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      },
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      }
+    ],
+    "evidence_score": 0.6564294695854187,
+    "latency_ms": 4226.909900004102,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 4,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "When air cools, relative humidity rises even though no moisture is added because warm air can hold more water vapour than cold air, so relative humidity depends on both moisture content and temperature [2]. In other words, as the air gets colder, its capacity to hold water vapour shrinks, so the same amount of moisture makes the air relatively more humid [2][3].\n\nA useful way to picture it: think of the air as a container for water vapour. Cold air is like a smaller container, so the same amount of water fills it up more [3]. The course materials describe this by saying that cold air has a smaller capacity to hold water vapour (the saturation value decreases) [3].\n\nThe materials also note that when the air temperature equals the dew point, relative humidity is 100 percent and condensation (dew, fog, or cloud) begins [4].",
+    "citations": [
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 61,
+        "title": "Stull, Practical Meteorology — Atmospheric Stability"
+      },
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      }
+    ],
+    "evidence_score": 0.7231354117393494,
+    "latency_ms": 3900.7480000000214,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 5,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The Köppen climate group that includes deserts is **Group B – Dry** [1].\n\nGroup B covers arid and semi-arid regions where evaporation is greater than precipitation, and this group includes both deserts and steppes [1]. Within this group, the table of Köppen climate class names lists specific desert types such as \"warm desert climate\" (BWh) and \"cold desert climate\" (BWk) [2].",
+    "citations": [
+      {
+        "resource_id": 3,
+        "title": "Climate Zones of the Earth"
+      },
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      },
+      {
+        "resource_id": 83,
+        "title": "Case: Classify Your City's Climate"
+      },
+      {
+        "resource_id": 3,
+        "title": "Climate Zones of the Earth"
+      },
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      }
+    ],
+    "evidence_score": 0.5012107094128927,
+    "latency_ms": 3532.225200004177,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Zones of the Earth"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 6,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The force that pushes air from higher pressure toward lower pressure is called the **pressure gradient force (PGF)** [2].\n\nA simple way to think about it: air is like a ball that rolls downhill — it naturally moves from where pressure is high to where pressure is low, and the PGF is the \"push\" that makes it happen [2]. The bigger the pressure difference over a given distance, the stronger this push and the stronger the wind [2]. On a weather map, you can spot a strong push when the isobars (lines of equal pressure) are packed closely together [2].",
+    "citations": [
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      }
+    ],
+    "evidence_score": 0.6524376273155212,
+    "latency_ms": 3515.680100004829,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 7,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The dew point temperature is the temperature to which air must be cooled (at constant pressure) for saturation to occur [2]. In simple terms, it tells you how much moisture is in the air: when the air temperature drops down to the dew point, relative humidity reaches 100 percent and condensation begins — forming dew, fog, or clouds [2].\n\nAn everyday way to think about it: the dew point is like a \"moisture marker.\" The closer the actual air temperature is to the dew point, the closer the air is to being \"full\" of moisture — so the difference between temperature and dew point is a quick measure of how close the air is to saturation [1][2].\n\nFor example, if the temperature is 25 °C and the dew point is 20 °C, the air is fairly humid; if the temperature falls to 20 °C overnight, fog may form [1].",
+    "citations": [
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 85,
+        "title": "Case: Humidity and Dew Point in Practice"
+      },
+      {
+        "resource_id": 620,
+        "title": "arXiv 2611.10201v1 — New Astronomical, Meteorological and Geological Study of the \"Torre Spaccata District\" - VII district of the Municipality of Rome"
+      },
+      {
+        "resource_id": 69,
+        "title": "Stull, Practical Meteorology — Thunderstorm Fundamentals"
+      }
+    ],
+    "evidence_score": 0.6626941760381063,
+    "latency_ms": 3921.046199997363,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 8,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "During the afternoon, a sea breeze blows inland because the land heats up faster than the sea. The air over the land rises, which lowers the surface pressure there, and the cooler air from the sea then flows inland to replace it [2]. At night the reverse can happen, producing a land breeze [1][2].",
+    "citations": [
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 359,
+        "title": "arXiv 2611.28422v1 — Diurnal Warm Layer and Marginal Instability in the Ocean Surface Boundary Layer"
+      },
+      {
+        "resource_id": 620,
+        "title": "arXiv 2611.10201v1 — New Astronomical, Meteorological and Geological Study of the \"Torre Spaccata District\" - VII district of the Municipality of Rome"
+      },
+      {
+        "resource_id": 66,
+        "title": "Stull, Practical Meteorology — General Circulation"
+      }
+    ],
+    "evidence_score": 0.687284012635549,
+    "latency_ms": 3551.1464000010164,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 9,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The instrument that measures wind speed is called an **anemometer** [1]. This is the general name for any device used to measure wind speed [1].\n\nHere are some types described in the materials:\n\n- **Cup anemometer**: It has cone- or hemisphere-shaped cups mounted on spokes that rotate around a vertical axle. The rotation speed of the axle can be calibrated as a wind speed [1][2].\n- **Hot-wire or hot-film anemometer**: A fine metal wire is heated electrically, and the power needed to keep it hot against the cooling effect of the wind is a measure of wind speed [2].\n- **Pitot tube**: It points into the wind and measures the dynamic pressure as moving air stagnates in a dead-end tube; comparing this with static pressure gives the wind speed [2].\n\nThere are also other ways to measure wind speed, such as fixed vanes and other shapes that use strain gauges to measure tiny deformations when wind hits them [3], and anemometers mounted on aircraft [4].",
+    "citations": [
+      {
+        "resource_id": 65,
+        "title": "Stull, Practical Meteorology — Atmospheric Forces and Winds"
+      },
+      {
+        "resource_id": 65,
+        "title": "Stull, Practical Meteorology — Atmospheric Forces and Winds"
+      },
+      {
+        "resource_id": 65,
+        "title": "Stull, Practical Meteorology — Atmospheric Forces and Winds"
+      },
+      {
+        "resource_id": 65,
+        "title": "Stull, Practical Meteorology — Atmospheric Forces and Winds"
+      },
+      {
+        "resource_id": 65,
+        "title": "Stull, Practical Meteorology — Atmospheric Forces and Winds"
+      }
+    ],
+    "evidence_score": 0.6912136475245158,
+    "latency_ms": 3994.7219000023324,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 10,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The greenhouse effect is the process by which certain atmospheric gases absorb infrared (IR) radiation emitted by the Earth's surface and re-radiate a large amount of that IR radiation back toward the surface [1][3]. This downward IR from the atmosphere adds to the solar input, allowing the Earth's surface to reach a higher surface temperature (Ts) than it would have without an atmosphere [3]. Without the greenhouse effect, the average surface temperature would be about −18 °C instead of about +15 °C [4].\n\nKey points from the course materials:\n\n- **Mechanism:** Internally, chemicals that normally exist in the atmosphere (water vapor, carbon dioxide, etc.) absorb IR radiation, causing the air to become warmer and re-radiate a large amount of IR radiation back toward the Earth's surface [1]. The surface absorbs 100% of the IR that hits it [3].\n- **Greenhouse gases:** A greenhouse gas (GHG) is an atmospheric gas that absorbs and emits IR radiation [2]. Water vapor is one of many greenhouse gases that absorbs and emits IR radiation [3]; the chief greenhouse gases are water vapour and carbon dioxide [4].\n- **Imperfect efficiency / atmospheric window:** The greenhouse effect does not have perfect efficiency, because some wavelength bands of IR radiation can escape directly to space through the so-called \"atmospheric window\" [1]. Of particular concern are gases that absorb and emit within the 8 to 14 µm wavelength range of the atmospheric window; as concentrations of such gases increase, the atmospheric window can close due to increased atmospheric emissivity, resulting in global warming [2].\n- **Terminology note:** It is called the greenhouse effect \"even though real greenhouses do not work this way\" [3].",
+    "citations": [
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      },
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      },
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      },
+      {
+        "resource_id": 6,
+        "title": "Atmospheric Physics: Radiation and Energy Balance"
+      },
+      {
+        "resource_id": 528,
+        "title": "arXiv 2608.29471v1 — Is the Atmosphere Really Such a Good Blanket?"
+      }
+    ],
+    "evidence_score": 0.646376351515452,
+    "latency_ms": 4391.937099993811,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Atmospheric Physics: Radiation and Energy Balance"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 11,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A cold front differs from a warm front in several key respects:\n\n**Slope/steepness:** A cold front has a steeper nose (slope ≈ 1:100) than a warm front (slope ≈ 1:300), though wide ranges of slopes have been observed [2]. Within about 200 m of the surface, there are appreciable differences in frontal slope [2].\n\n**Weather and cloud type:** Cold fronts are steeper and often produce showers and thunderstorms, followed by clearing and cooler conditions [1]. Warm fronts are shallower and produce widespread stratiform cloud and steady precipitation ahead of the front [1].\n\n**Motion relative to air masses:** A warm front occurs when warm air advances over retreating cold air [1]. Advancing cold air at the surface defines the cold front, whereas advancing warm air defines the warm front, where the front moves toward the cold airmass [2][4].\n\n**Timing of temperature change:** Significant warming is observed BEFORE passage of a warm front [3].",
+    "citations": [
+      {
+        "resource_id": 7,
+        "title": "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+      },
+      {
+        "resource_id": 67,
+        "title": "Stull, Practical Meteorology — Fronts and Airmasses"
+      },
+      {
+        "resource_id": 67,
+        "title": "Stull, Practical Meteorology — Fronts and Airmasses"
+      },
+      {
+        "resource_id": 67,
+        "title": "Stull, Practical Meteorology — Fronts and Airmasses"
+      },
+      {
+        "resource_id": 67,
+        "title": "Stull, Practical Meteorology — Fronts and Airmasses"
+      }
+    ],
+    "evidence_score": 0.6934686899185181,
+    "latency_ms": 3788.9480000012554,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 12,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Data assimilation is necessary for numerical weather prediction because NWP is an initial-value problem: the forecast model must start from an estimate of the current atmospheric state, and that state cannot be obtained from observations alone.\n\nKey reasons, based on the course materials:\n\n1. **Observations alone are insufficient.** All observations are \"indirect, uncertain, unrepresentative, and incomplete,\" so the observing system in isolation is \"merely necessary but insufficient\" for monitoring the atmosphere [3]. DA emerged in the early days of operational NWP precisely from the need for objective analysis to address this [3].\n\n2. **DA produces the initial condition for the forecast.** The operational pipeline begins with DA, which \"optimally blend[s] tens of millions of heterogeneous observations with short-range forecasts (background) to estimate the current atmospheric state\"; this estimated state (the analysis) \"serves as the initial condition for the prediction model\" [1].\n\n3. **DA links observations and the model.** In operational NWP, \"data assimilation is the glue that connects the observing system and the forecast model\": every 6 hours, millions of heterogeneous observations (satellite radiances, aircraft, radiosondes, surface networks, radar) are combined with a short-range background forecast to produce a best-estimate analysis state [5].\n\n4. **Better DA reduces initial-condition error.** Since further reductions in model error become harder, it is essential to reduce the initial-condition error through better data assimilation systems [5].\n\nOne nuance worth noting: analyses are not necessarily expected to be strictly physically consistent, because the goal of DA is to bring the atmospheric state closer to observations, which can produce small deviations from the governing dynamical equations [4].",
+    "citations": [
+      {
+        "resource_id": 569,
+        "title": "arXiv 2603.15358v1 — FuXiWeather2: Learning accurate atmospheric state estimation for operational global weather forecasting"
+      },
+      {
+        "resource_id": 594,
+        "title": "arXiv 2510.27388v1 — Using data assimilation tools to dissect GraphDOP"
+      },
+      {
+        "resource_id": 675,
+        "title": "arXiv 2609.36077v1 — Climate-informed cryospheric reanalysis via hierarchical Bayesian data assimilation"
+      },
+      {
+        "resource_id": 563,
+        "title": "arXiv 2604.01454v1 — Assessing the ability of a stretched-grid deep-learning weather prediction model to capture physical balances"
+      },
+      {
+        "resource_id": 583,
+        "title": "arXiv 2601.17636v2 — HealDA: Highlighting the importance of initial errors in end-to-end AI weather forecasts"
+      }
+    ],
+    "evidence_score": 0.7238882382710775,
+    "latency_ms": 4441.706199999317,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Numerical Weather Prediction: The Basics"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 13,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Based on the course materials, Earth's average global albedo is approximately **30%** (A = 0.30) [2]. This is defined as the average global reflectivity—the portion of incoming sunlight reflected back to space [5].\n\nA few related points from the context:\n\n- The exact value is difficult to measure because of natural variability in cloud and snow cover, as well as calibration errors in satellite radiation sensors [5].\n- The instantaneous global albedo varies with ice cover, snow cover, cloud cover, soil moisture, topography, and vegetation [2].\n- For comparison, the Moon's albedo is much lower—about 7% [2] (elsewhere cited as ≈0.11) [1].\n- Some literature values for the Earth's surface albedo (without atmosphere) are around 0.2 [1], and the current surface albedo is cited as ≈0.16 [1].",
+    "citations": [
+      {
+        "resource_id": 528,
+        "title": "arXiv 2608.29471v1 — Is the Atmosphere Really Such a Good Blanket?"
+      },
+      {
+        "resource_id": 58,
+        "title": "Stull, Practical Meteorology — Solar and Infrared Radiation"
+      },
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      },
+      {
+        "resource_id": 655,
+        "title": "arXiv 2610.11883v1 — legoESM: a modular, differentiable, multiscale, AI-ready Earth system model built with AI agents"
+      },
+      {
+        "resource_id": 73,
+        "title": "Stull, Practical Meteorology — Ensemble Forecasting"
+      }
+    ],
+    "evidence_score": 0.6837783257166544,
+    "latency_ms": 4009.7652999975253,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Atmospheric Physics: Radiation and Energy Balance"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 14,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Three mechanisms that lift air to form clouds are:\n\n1. **Surface heating (convection)** — air rises due to its own buoyancy when heated at the surface [1][3].\n2. **Orographic lift** — horizontal winds hit mountains and are forced upward [1][2].\n3. **Convergence in low-pressure systems** — air converges and is forced upward in low-pressure systems [1].\n\n(Note: lifting along fronts is also mentioned as a rising mechanism [1], and anabatic circulation along sun-heated mountain slopes is described as another mechanism [2].)",
+    "citations": [
+      {
+        "resource_id": 9,
+        "title": "Clouds and Precipitation Physics"
+      },
+      {
+        "resource_id": 62,
+        "title": "Stull, Practical Meteorology — Clouds"
+      },
+      {
+        "resource_id": 62,
+        "title": "Stull, Practical Meteorology — Clouds"
+      },
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 62,
+        "title": "Stull, Practical Meteorology — Clouds"
+      }
+    ],
+    "evidence_score": 0.6396235028902689,
+    "latency_ms": 3785.714300000109,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Clouds and Precipitation Physics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 15,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 933,
+        "title": "arXiv 2611.18157v1 — A Multi-Layered AI Pipeline for BPMN Generation from Natural Language"
+      },
+      {
+        "resource_id": 933,
+        "title": "arXiv 2611.18157v1 — A Multi-Layered AI Pipeline for BPMN Generation from Natural Language"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      },
+      {
+        "resource_id": 814,
+        "title": "arXiv 2612.02171v1 — Level-Set-Guided CNN-Based Segmentation of CTPA Scans for Pulmonary Emboli Extraction"
+      },
+      {
+        "resource_id": 933,
+        "title": "arXiv 2611.18157v1 — A Multi-Layered AI Pipeline for BPMN Generation from Natural Language"
+      }
+    ],
+    "evidence_score": 0.4574439525604248,
+    "latency_ms": 3458.303399995202,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Clouds and Precipitation Physics"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 16,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "In the Northern Hemisphere, air circulates **counterclockwise** around a cyclone (a low-pressure center) [1][5]. This counterclockwise rotation corresponds to positive (cyclonic) vorticity in the Northern Hemisphere [3]. For contrast, the same materials note that circulation is clockwise around high-pressure centers (anticyclones) in the Northern Hemisphere [5], and that cyclones rotate clockwise in the Southern Hemisphere [1].",
+    "citations": [
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 68,
+        "title": "Stull, Practical Meteorology — Extratropical Cyclones"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      }
+    ],
+    "evidence_score": 0.663614551226298,
+    "latency_ms": 3538.5212000037427,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 17,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A stable atmosphere is one in which a small disturbance is damped, whereas an unstable atmosphere responds to a disturbance with an amplifying response (irregular motions or regular oscillations) [3]. In terms of flow behaviour, unstable air becomes or is turbulent (irregular, gusty, stormy), while stable air becomes or is laminar (non-turbulent, smooth, non-stormy) [1][3]. Neutral air, by contrast, has no tendency to change, since disturbances are neither amplified nor dampened [1].\n\nStability can be determined from soundings of temperature, humidity, and wind, and it varies with time and place because of the corresponding variation of the soundings [2]. In terms of lapse rates, if the environmental lapse rate is less than the moist adiabatic rate, the atmosphere is absolutely stable, since any lifting produces buoyancy back downward; if it is greater than the dry adiabatic rate, the atmosphere is absolutely unstable [4]. Between the two rates the atmosphere is conditionally unstable—stable for unsaturated parcels but unstable for saturated parcels, the situation favouring thunderstorm development [4].",
+    "citations": [
+      {
+        "resource_id": 61,
+        "title": "Stull, Practical Meteorology — Atmospheric Stability"
+      },
+      {
+        "resource_id": 61,
+        "title": "Stull, Practical Meteorology — Atmospheric Stability"
+      },
+      {
+        "resource_id": 61,
+        "title": "Stull, Practical Meteorology — Atmospheric Stability"
+      },
+      {
+        "resource_id": 10,
+        "title": "Air Masses and Atmospheric Stability"
+      },
+      {
+        "resource_id": 10,
+        "title": "Air Masses and Atmospheric Stability"
+      }
+    ],
+    "evidence_score": 0.6811572114626566,
+    "latency_ms": 3919.9395999967237,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Air Masses and Atmospheric Stability"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 18,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Ensemble spread indicates how uncertain the forecast is — it is the variance across ensemble members [4]. In other words, it provides information about forecast confidence [5].\n\nKey points from the course materials:\n\n- **Definition and interpretation:** Spread is the variance across members, indicating forecast uncertainty [4]. It can also be visualized as the ensemble range — the difference between the maximum and minimum values across ensemble members [2].\n- **Calibration:** Spread is not inherently calibrated [5]. A reliable ensemble yields a spread–skill ratio (SSR) of 1, whereas SSR < 1 indicates underdispersion [1]. Values below a ratio of 1.0 indicate an under-dispersive (overconfident) ensemble, and values above 1 indicate an over-dispersive ensemble [3].\n- **Comparability with error:** Because the ensemble variance is averaged over the domain before taking the square root, spread and RMSE are directly comparable second-moment quantities, with a prefactor correcting for finite ensemble size [1].",
+    "citations": [
+      {
+        "resource_id": 362,
+        "title": "arXiv 2611.27641v1 — Beyond Resolution: Inference-Time Parameterized Temporal Consistency in Generative Regional Climate Downscaling"
+      },
+      {
+        "resource_id": 596,
+        "title": "arXiv 2510.25481v2 — Diagnostic vs dynamic representation of the inverse barometer effect in a global ocean model and its potential for probabilistic storm surge forecasting"
+      },
+      {
+        "resource_id": 681,
+        "title": "arXiv 2609.25706v1 — Precursors, Pathways, and State-Dependent Reliability of Long-range ENSO Prediction in the CESM2 Seasonal-to-Multiyear Large Ensemble"
+      },
+      {
+        "resource_id": 11,
+        "title": "Ensemble Forecasting"
+      },
+      {
+        "resource_id": 390,
+        "title": "arXiv 2611.20251v1 — Improving Tropical Cyclone Forecasts through Objective Ensemble Track-Error Reduction"
+      }
+    ],
+    "evidence_score": 0.6749427119890848,
+    "latency_ms": 3994.439499998407,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Numerical Weather Prediction: The Basics"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 19,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A deterministic forecast cannot be perfectly accurate beyond about a week because forecast error generally grows with forecast lead time, and we have not found a way to eliminate all errors [1]. This is tied to the inherent unpredictability of the atmosphere, which is why confident deterministic statements (e.g., an exact temperature) are not possible, and probabilistic forecasts are used instead [4].\n\nOn skill specifically: short-range forecasts (out to 3 days) show significant skill, while medium-range forecasts show only modest skill out to about 10 days [1]. Relatedly, a single deterministic trajectory represents a central tendency of the conditional distribution and therefore cannot represent the full range of possible outcomes [2]. Ensemble forecasts, by contrast, are significantly more accurate than deterministic forecasts once lead time exceeds about 5 days, even though they are slightly worse at short range (e.g., 1 day) [5].\n\nEdge cases and limitations in the materials:\n- The \"about a week\" framing is approximate; the chunks describe significant skill to 3 days and modest skill to ~10 days [1], and note ensembles outperform deterministic forecasts beyond ~5 days [5].\n- One chunk notes that within AI models, predictability beyond two weeks can arise when initial conditions are optimized [2] — a caveat to any hard cutoff.\n- The materials do not give a specific physical mechanism (e.g., error-doubling rates) for the limit; they state only that errors cannot all be reduced and that the atmosphere is inherently unpredictable [1][4].",
+    "citations": [
+      {
+        "resource_id": 72,
+        "title": "Stull, Practical Meteorology — Numerical Weather Prediction (NWP)"
+      },
+      {
+        "resource_id": 510,
+        "title": "arXiv 2610.09770v1 — Artificial intelligence pathways from weather to climate"
+      },
+      {
+        "resource_id": 11,
+        "title": "Ensemble Forecasting"
+      },
+      {
+        "resource_id": 72,
+        "title": "Stull, Practical Meteorology — Numerical Weather Prediction (NWP)"
+      },
+      {
+        "resource_id": 53,
+        "title": "Pangu-Weather: A 3D Model for Fast and Accurate Global Weather Forecast"
+      }
+    ],
+    "evidence_score": 0.6511545976003011,
+    "latency_ms": 4728.16800000146,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Ensemble Forecasting"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 20,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A velocity couplet is a classic Doppler radar signature consisting of inbound velocities adjacent to outbound velocities, which indicates rotation and possible tornado development [1]. Doppler radars measure the component of wind along the radar beam, and velocity data of this kind also reveal gust fronts, downbursts, and wind shear [1].",
+    "citations": [
+      {
+        "resource_id": 12,
+        "title": "Radar Meteorology"
+      },
+      {
+        "resource_id": 355,
+        "title": "arXiv 2611.28805v2 — Lagrangian particle simulations of an idealized deep convective squall line: Aggregation, fragmentation, and their polarimetric signatures"
+      },
+      {
+        "resource_id": 12,
+        "title": "Radar Meteorology"
+      },
+      {
+        "resource_id": 355,
+        "title": "arXiv 2611.28805v2 — Lagrangian particle simulations of an idealized deep convective squall line: Aggregation, fragmentation, and their polarimetric signatures"
+      },
+      {
+        "resource_id": 355,
+        "title": "arXiv 2611.28805v2 — Lagrangian particle simulations of an idealized deep convective squall line: Aggregation, fragmentation, and their polarimetric signatures"
+      }
+    ],
+    "evidence_score": 0.6043436527252197,
+    "latency_ms": 3654.1231000010157,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 21,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Based on the available course materials, I can only partially address this question.\n\nThe materials state that the radar equation relates returned power to the radar reflectivity factor Z, which is proportional to the sixth power of the particle diameters [1]. However, the chunks do **not** provide the physical derivation or explanation for *why* this sixth-power dependence arises (e.g., the combination of the Rayleigh scattering cross-section scaling with the sixth power of diameter and the backscattered power relationship). The question \"Why is reflectivity proportional to the sixth power of particle diameter?\" appears only as a review question [2], without an accompanying explanatory answer in the provided context.\n\nTherefore, while the proportionality itself is confirmed [1], the underlying reasoning for the sixth-power relationship cannot be reliably answered from these materials. I recommend consulting your teacher or additional course readings on the radar equation and Rayleigh scattering for the derivation.\n\n基于现有课程资料，我无法可靠地解释这一比例关系的物理成因。资料仅确认了反射率因子 Z 与粒子直径的六次方成正比这一事实 [1]，但未提供其推导或原理说明；该问题本身仅作为复习题出现 [2]，没有配套解答。建议向老师咨询或查阅关于雷达方程与瑞利散射的补充材料。",
+    "citations": [
+      {
+        "resource_id": 12,
+        "title": "Radar Meteorology"
+      },
+      {
+        "resource_id": 12,
+        "title": "Radar Meteorology"
+      },
+      {
+        "resource_id": 348,
+        "title": "OpenStax: College Algebra (full text)"
+      },
+      {
+        "resource_id": 350,
+        "title": "OpenStax: Precalculus (full text)"
+      },
+      {
+        "resource_id": 355,
+        "title": "arXiv 2611.28805v2 — Lagrangian particle simulations of an idealized deep convective squall line: Aggregation, fragmentation, and their polarimetric signatures"
+      }
+    ],
+    "evidence_score": 0.641415516535441,
+    "latency_ms": 4558.8788999957615,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 22,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Geostationary satellites provide **continuous imaging of one hemisphere**, which is essential for tracking storms and convection [2]. In contrast, polar-orbiting satellites observe the whole globe with high spatial resolution only **twice daily** [2].\n\nA related limitation of geostationary satellites is that they cannot see the Earth's poles; polar orbiters can supply upper-air wind data over polar regions that are not visible from geostationary platforms [3].",
+    "citations": [
+      {
+        "resource_id": 13,
+        "title": "Satellite Remote Sensing of the Atmosphere"
+      },
+      {
+        "resource_id": 13,
+        "title": "Satellite Remote Sensing of the Atmosphere"
+      },
+      {
+        "resource_id": 64,
+        "title": "Stull, Practical Meteorology — Weather Reports and Maps"
+      },
+      {
+        "resource_id": 400,
+        "title": "arXiv 2611.18393v1 — WeatherDreamer: Learning a World Model from Multimodal Earth Observations"
+      },
+      {
+        "resource_id": 400,
+        "title": "arXiv 2611.18393v1 — WeatherDreamer: Learning a World Model from Multimodal Earth Observations"
+      }
+    ],
+    "evidence_score": 0.6154014468193054,
+    "latency_ms": 3955.408100002387,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Satellite Remote Sensing of the Atmosphere"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 23,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The Dvorak technique is used for estimating tropical cyclone intensity from satellite imagery patterns [2]. It relies almost entirely on satellite imagery, which makes it a key method for observing tropical cyclones over oceans where surface observations are sparse [2]. The course materials also frame it as a practice exercise involving satellite IR imagery of a tropical cyclone showing a symmetric dense overcast with a small eye, where one task is to describe the Dvorak pattern type and estimate the intensity stage [1]. Additionally, the materials reference investigation of machine learning using satellite-based advanced Dvorak technique analysis parameters to estimate tropical cyclone intensity [5].",
+    "citations": [
+      {
+        "resource_id": 99,
+        "title": "Case: Dvorak Technique Practice"
+      },
+      {
+        "resource_id": 13,
+        "title": "Satellite Remote Sensing of the Atmosphere"
+      },
+      {
+        "resource_id": 862,
+        "title": "arXiv 2611.32538v1 — Advanced Synthetic Image Detection Using Hybrid Feature Extraction"
+      },
+      {
+        "resource_id": 862,
+        "title": "arXiv 2611.32538v1 — Advanced Synthetic Image Detection Using Hybrid Feature Extraction"
+      },
+      {
+        "resource_id": 626,
+        "title": "arXiv 2611.03925v1 — Tropical Cyclone-Following Dataset for Limited-Area Machine Learning Applications"
+      }
+    ],
+    "evidence_score": 0.5154599746068319,
+    "latency_ms": 3776.220800005831,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Satellite Remote Sensing of the Atmosphere"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 24,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The three main sources of uncertainty in climate projections are:\n\n1. **Scenario uncertainty** — uncertainty about which emissions pathway (and thus which forcing trajectory) will actually occur; this source dominates late in the century [1][3].\n2. **Model uncertainty** — different models respond differently to the same forcing, reflecting computational limits and gaps in physical understanding [1][3][5].\n3. **Internal variability** — chaotic natural fluctuations of the climate system, which may dampen or amplify the forced response [1][3].\n\nA few nuances worth noting for an advanced reading:\n\n- **Timescale dependence:** Internal variability dominates *near-term* (monthly-to-decadal) uncertainty [2][3], whereas scenario uncertainty dominates *long-term* uncertainty, with model uncertainty about the forced response also contributing at long timescales [3].\n- **Regional caveat:** Internal variability also plays a role for regional impacts at long timescales, especially at high latitudes [3].\n- **Ensemble interpretation:** In single-model ensembles, intramodel differences between simulations represent internal variability, while the ensemble mean approximates the forced response [5].",
+    "citations": [
+      {
+        "resource_id": 14,
+        "title": "Climate Models"
+      },
+      {
+        "resource_id": 196,
+        "title": "arXiv 2611.31064v1 — A Comparison of Uncertainty in AI and Dynamical Climate Ensembles"
+      },
+      {
+        "resource_id": 196,
+        "title": "arXiv 2611.31064v1 — A Comparison of Uncertainty in AI and Dynamical Climate Ensembles"
+      },
+      {
+        "resource_id": 14,
+        "title": "Climate Models"
+      },
+      {
+        "resource_id": 196,
+        "title": "arXiv 2611.31064v1 — A Comparison of Uncertainty in AI and Dynamical Climate Ensembles"
+      }
+    ],
+    "evidence_score": 0.6929895281791687,
+    "latency_ms": 4156.296200002544,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Models"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 25,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "**Dynamical downscaling** runs a high-resolution regional model driven by coarse (global) data [1]. It couples kilometre-scale regional models to coarser global models, allowing explicit simulation of local processes—but at very high computational cost [3].\n\nKey characteristics and limitations from the materials:\n\n- **Cost constraint:** At convection-permitting resolution, its cost limits it to short periods or small domains [1].\n- **Explicit local processes:** It permits explicit simulation of local processes (unlike statistical approaches) [3].\n- **Contrast with statistical downscaling:** Statistical downscaling instead learns relations between coarse and fine records and is computationally efficient, emerging as a cost-effective alternative [1][4].\n- **Application context:** The materials describe an AI-based limited-area model (LAM) workflow for dynamical downscaling over the Southern Great Plains and southeastern United States (28–40°N, 87–103°W) [2].\n\n**Edge cases / limitations noted in the context:** The high computational cost restricts dynamical downscaling to short time periods or small spatial domains at convection-permitting resolution [1][3]. The materials also note that AI-based approaches (e.g., cBottle) perform low-resolution forecasting followed by on-demand high-resolution downscaling as an alternative strategy [3].",
+    "citations": [
+      {
+        "resource_id": 197,
+        "title": "arXiv 2611.30868v1 — MUNDO: a multiresolution generative framework for temporal downscaling"
+      },
+      {
+        "resource_id": 573,
+        "title": "arXiv 2602.18646v2 — AI-Based Regional Emulation for Kilometer-Scale Dynamical Downscaling"
+      },
+      {
+        "resource_id": 565,
+        "title": "arXiv 2604.03303v1 — Downscaling weather forecasts from Low- to High-Resolution with Diffusion Models"
+      },
+      {
+        "resource_id": 671,
+        "title": "arXiv 2609.40140v2 — Less is more: error-distance scaling relation for data-efficient kilometer-scale downscaling of extreme heat"
+      },
+      {
+        "resource_id": 639,
+        "title": "arXiv 2610.24708v1 — Spherical Physics-informed Neural Operator with Multi-scale Coupling for Meteorological Downscaling"
+      }
+    ],
+    "evidence_score": 0.633420487244924,
+    "latency_ms": 4264.305700002296,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Models"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 26,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The rank histogram diagnoses the **reliability** of an ensemble forecast by counting where the reference truth falls among the sorted ensemble members [1][3]. Specifically, the ensemble members at time t are ordered from smallest to largest, and the rank of the truth among them is recorded; over T forecasts these ranks form a histogram with n + 1 bins [1].\n\nDifferent histogram shapes are used to infer specific problems [1]:\n- **Sloped distribution** → bias\n- **U-shaped distribution** → underdispersion\n- **Dome-shaped distribution** → overdispersion\n\nDepartures from uniformity are quantified using the χ² test [1].\n\nImportant limitations and edge cases:\n- The rank histogram can only assess reliability in an **unconditional sense** [2]. A flat rank histogram is **necessary but insufficient** for demonstrating reliability [4].\n- Uniformity can arise from distributions that are not actually equal at individual times—e.g., opposing conditional biases combined with excessive dispersion [4], or forecasts subject to excess climatological variance [4].\n- To guard against false diagnoses, it is recommended to separately evaluate marginal calibration (e.g., via quantile-quantile plots) [2], and to stratify forecasts by scenario and verify that each subset yields a flat rank histogram [2].\n- As a compact reliability measure, one can use the distance (e.g., Earth Mover Distance) between the observed rank histogram and the truth-centered histogram [5].",
+    "citations": [
+      {
+        "resource_id": 590,
+        "title": "arXiv 2512.02160v1 — Are we misdiagnosing ensemble forecast reliability? On the insufficiency of Spread-Error and rank-based reliability metrics"
+      },
+      {
+        "resource_id": 590,
+        "title": "arXiv 2512.02160v1 — Are we misdiagnosing ensemble forecast reliability? On the insufficiency of Spread-Error and rank-based reliability metrics"
+      },
+      {
+        "resource_id": 511,
+        "title": "arXiv 2610.06509v2 — Xaurora: Generative Weather Forecasting with Denoising Stochastic Interpolants from a Foundation Model Prior"
+      },
+      {
+        "resource_id": 590,
+        "title": "arXiv 2512.02160v1 — Are we misdiagnosing ensemble forecast reliability? On the insufficiency of Spread-Error and rank-based reliability metrics"
+      },
+      {
+        "resource_id": 144,
+        "title": "arXiv 2612.03564v1 — The signal-to-noise paradox in initialised forecasts: A simple explanation"
+      }
+    ],
+    "evidence_score": 0.6087273756663004,
+    "latency_ms": 4510.006599994085,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Ensemble Forecasting"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 27,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Based on the provided course materials, dual-polarization radar reveals the following about hail:\n\n- **Particle shape:** Because polarimetric radars transmit and receive in both horizontal and vertical polarizations, the differences between the two reveal particle shape and type. In this context, hail is described as nearly spherical, in contrast to oblate raindrops and wet snow, which have distinctive signatures [1].\n- **Hail detection:** Dual-pol measurements improve hail detection (along with rainfall estimation and discrimination between precipitation and non-meteorological echoes such as insects) [1].\n\n**Related context and limitations:**\n- In the severe-storm case task, a dual-polarization Doppler radar observes a supercell with a hook-echo reflectivity signature (core values above 60 dBZ), a velocity couplet, and a correlation coefficient minimum in the hook region [2]. Note, however, that the chunks do not explicitly state that the correlation coefficient minimum is a hail signature—this connection is not made in the provided materials.\n- The materials also note that DOST-PAGASA operates dual-pol C-band and S-band radars, including the Iloilo S-band radar that tracked a tornadic supercell [4], but they do not specify what these particular systems reveal about hail.\n\nThe chunks do not provide further detail (e.g., specific polarimetric variables like differential reflectivity or their hail thresholds) beyond the shape and detection points above.",
+    "citations": [
+      {
+        "resource_id": 12,
+        "title": "Radar Meteorology"
+      },
+      {
+        "resource_id": 17,
+        "title": "Case Task: Radar Analysis of a Severe Storm"
+      },
+      {
+        "resource_id": 12,
+        "title": "Radar Meteorology"
+      },
+      {
+        "resource_id": 393,
+        "title": "arXiv 2611.19987v3 — Twister After Dark: Diagnosing a Damaging Nocturnal Tornado in Iloilo, Philippines (08 August 2026)"
+      },
+      {
+        "resource_id": 393,
+        "title": "arXiv 2611.19987v3 — Twister After Dark: Diagnosing a Damaging Nocturnal Tornado in Iloilo, Philippines (08 August 2026)"
+      }
+    ],
+    "evidence_score": 0.6593100825945536,
+    "latency_ms": 4610.765100005665,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 28,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 19,
+        "title": "Data Structures in Python"
+      },
+      {
+        "resource_id": 207,
+        "title": "arXiv 2612.03623v1 — Web-to-Table: A Comparison of RAG Pipelines for Web-based Table Completion"
+      },
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.5551402568817139,
+    "latency_ms": 3425.159500002337,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Python Basics"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 29,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The `with open(...)` statement guarantees that the file is closed afterwards, even if an error occurs [1].",
+    "citations": [
+      {
+        "resource_id": 18,
+        "title": "Python Basics"
+      },
+      {
+        "resource_id": 551,
+        "title": "arXiv 2605.21673v1 — From Licensing to Open Access: Designing a Sustainable Transition in Operational Weather Data"
+      },
+      {
+        "resource_id": 369,
+        "title": "arXiv 2611.25209v1 — From FAIR to AWARE: Data Readiness for Agentic AI in the Earth Sciences"
+      },
+      {
+        "resource_id": 424,
+        "title": "arXiv 2610.26730v2 — EpiLens: Lightweight RAG for Epidemiological Knowledge Acquisition"
+      },
+      {
+        "resource_id": 551,
+        "title": "arXiv 2605.21673v1 — From Licensing to Open Access: Designing a Sustainable Transition in Operational Weather Data"
+      }
+    ],
+    "evidence_score": 0.5533299048741659,
+    "latency_ms": 3324.1456000032485,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Python Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 30,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 807,
+        "title": "arXiv 2612.03664v1 — Automated Platelet Subpopulation Analysis Using Deep Learning and Stability-Aware Clustering: Preliminary Study in Hemodialysis Patients"
+      },
+      {
+        "resource_id": 762,
+        "title": "arXiv 2612.00577v1 — Zero-Data On-Policy Self-Evolution of Large Language Models"
+      },
+      {
+        "resource_id": 954,
+        "title": "arXiv 2610.32212v2 — SOPO: Socratic Guided Policy Optimization for Span-Level Hallucination Detection"
+      },
+      {
+        "resource_id": 762,
+        "title": "arXiv 2612.00577v1 — Zero-Data On-Policy Self-Evolution of Large Language Models"
+      },
+      {
+        "resource_id": 866,
+        "title": "arXiv 2611.30736v1 — Object-Centric Differentiable Logic Networks for Abstract Visual Reasoning"
+      }
+    ],
+    "evidence_score": 0.5004367232322693,
+    "latency_ms": 3439.708399993833,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Structures in Python"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 31,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "**What is overfitting?**\n\nOverfitting is when a model fits the training data \"too well\" but fails to work well on new, unseen data [2]. Think of it like memorizing the answers to a practice test instead of actually learning the material — you do great on the practice test but poorly on the real exam.\n\nHere are the key ideas in simple terms:\n\n- **Too flexible a model:** Overfitting typically happens when the model is overly flexible and expressive [2]. For example, if your data was generated by a simple straight line (a linear function), but you use a very complicated model like a seventh-order polynomial, the model can capture much more complexity than needed [1]. Such overfitting models typically have a large number of parameters [1].\n\n- **Capturing noise, not signal:** Overfitting occurs when a model captures idiosyncratic patterns in the observed data that do not generalize to new examples [3]. In other words, it picks up on random quirks of the training data rather than the real underlying pattern.\n\n- **Training vs. test performance:** We almost always expect training error to be smaller than test error, because most methods try to minimize training error [4]. But overfitting refers specifically to the case where a *less flexible* model would have yielded a smaller test error [4]. If the test risk is much larger than the training risk, that's a sign of overfitting [5].\n\n- **The complementary goal — generalization:** Generalization means strong performance on data not seen during training [3]. Overfitting is the opposite of good generalization.\n\nIn short: overfitting = the model learns the training data too specifically (including its quirks) and therefore performs poorly on new data [2][3][4].",
+    "citations": [
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      },
+      {
+        "resource_id": 924,
+        "title": "arXiv 2611.35679v1 — On Applications of Natural Language Processing and Artificial Intelligence in Intelligent Tutoring Systems"
+      },
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.6606345176696777,
+    "latency_ms": 4596.770100004505,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 32,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "**Supervised vs. unsupervised learning — the key difference**\n\nThe core difference comes down to whether the data has a \"correct answer\" attached to it.\n\n**Supervised learning** works with **labeled examples** — you have input-output pairs, and the model learns to map inputs to outputs. Examples include classifying emails as spam or not, or predicting tomorrow's temperature from today's observations [5]. Because you know the true answer (the response Y), you can check your work: you can see how well the model predicts Y on observations it wasn't trained on [1]. This is why supervised learning is described as a \"well-understood area\" [3], and it's possible to validate results using cross-validation or an independent test set [2].\n\n**Unsupervised learning** is different: for each observation you only see a vector of measurements, but **no associated response** [4]. In other words, there's no \"answer key.\" You can't fit a regression model because there's no response variable to predict [4]. The text describes this as \"working blind\" [4].\n\n**Why unsupervised is harder:**\n- There's no simple goal like predicting a response — the exercise tends to be more **subjective** [2].\n- It's often done as part of **exploratory data analysis** [2].\n- It's hard to assess results because there's **no universally accepted mechanism** for cross-validation or validating on an independent data set — you can't check your work because you don't know the true answer [1][2].\n\n**Everyday analogy:** Supervised learning is like studying with an answer key — you can check whether your answers are right. Unsupervised learning is like being handed a pile of unsorted photos and asked to group them — you might find meaningful groups, but there's no answer key to tell you if your grouping is \"correct.\"\n\n**What unsupervised learning is used for:** finding structure in unlabeled data — clustering similar items, reducing dimensions, or discovering topics in documents [5]. The chapter focuses on two types: **principal components analysis** (for data visualization or pre-processing before supervised techniques) and **clustering** (for discovering unknown subgroups in data) [3].",
+    "citations": [
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 20,
+        "title": "Introduction to Artificial Intelligence"
+      }
+    ],
+    "evidence_score": 0.6781907081604004,
+    "latency_ms": 5187.149199999112,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 33,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Based on the course materials, here are three strategies for handling missing values:\n\n1. **Deletion** — this discards every row (or column) that contains a missing value [1].\n\n2. **Skip the record** — leave out the record containing the missing value (for example, skipping missing temperatures when computing a mean, while keeping the row for other statistics) [3][5].\n\n3. **Fill with a default** — replace the missing value with a default value, or alternatively **record that the value was missing** [3].\n\nThe materials also warn that silently treating missing values as zero corrupts the analysis, so missing data must be handled explicitly [3].",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 881,
+        "title": "arXiv 2611.25219v1 — Statistical, Machine Learning and Deep Learning Methods for Missing Covariates: An Empirical Evaluation with Applications to Alzheimer's Disease Research"
+      },
+      {
+        "resource_id": 21,
+        "title": "Python Data Processing Basics"
+      },
+      {
+        "resource_id": 881,
+        "title": "arXiv 2611.25219v1 — Statistical, Machine Learning and Deep Learning Methods for Missing Covariates: An Empirical Evaluation with Applications to Alzheimer's Disease Research"
+      },
+      {
+        "resource_id": 35,
+        "title": "Case Task: Parse a Weather Data File"
+      }
+    ],
+    "evidence_score": 0.634325385093689,
+    "latency_ms": 3930.342699997709,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Python Data Processing Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 34,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "API keys should never be committed to git because they are secrets (like passwords), and the course materials list this as a good practice: \"Never commit secrets (API keys, passwords); use environment variables and a .gitignore file\" [1].\n\nIn simple terms: think of an API key like the key to your house. If you copy that key into a public notebook (the git repository), anyone who reads the notebook can get in. Instead, the course says to keep secrets in environment variables and use a `.gitignore` file so they don't get saved into the repository [1].\n\nNote: The other chunks [2][3][4][5] don't explain the reason for this rule — they cover unrelated topics (licenses, API task workflows, dataset rules, and a reproducibility package). So the answer above rests only on chunk [1].",
+    "citations": [
+      {
+        "resource_id": 22,
+        "title": "Git and Version Control Basics"
+      },
+      {
+        "resource_id": 906,
+        "title": "arXiv 2611.20565v1 — Memory-Efficient Speculative Decoding with Quantized Draft KV Cache"
+      },
+      {
+        "resource_id": 272,
+        "title": "arXiv 2612.06319v1 — Learning to Learn Experiential Knowledge"
+      },
+      {
+        "resource_id": 729,
+        "title": "arXiv 2612.03206v1 — DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring"
+      },
+      {
+        "resource_id": 794,
+        "title": "arXiv 2611.40161v1 — RevGuard: Transactional, Version-Bound Contracts for LLM Document Editing"
+      }
+    ],
+    "evidence_score": 0.5637881755828857,
+    "latency_ms": 4089.942400001746,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Git and Version Control Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 35,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A **histogram** shows the distribution of a single numeric variable [3]. It works by binning values into intervals [3].\n\nThink of it like sorting test scores into buckets (e.g., 0–10, 10–20, 20–30) and drawing a bar for each bucket whose height shows how many scores fall in that range [5]. The bars are of equal width and drawn adjacent to each other, with the horizontal scale representing classes of quantitative data values and the vertical scale representing frequencies [5].\n\nFor contrast, a bar chart compares categories [3], a scatter plot shows the relationship between two numeric variables [3], and a heatmap displays a matrix of values as colours [3].",
+    "citations": [
+      {
+        "resource_id": 778,
+        "title": "arXiv 2611.41210v1 — SciChartAlign: Scientific Chart-Message Aligned Dataset and Applications"
+      },
+      {
+        "resource_id": 942,
+        "title": "arXiv 2611.06090v1 — Overview of the NTCIR-19 SciClaimEval Task: Cross-modal Claim Verification in Scientific Papers"
+      },
+      {
+        "resource_id": 23,
+        "title": "Data Visualization Basics"
+      },
+      {
+        "resource_id": 778,
+        "title": "arXiv 2611.41210v1 — SciChartAlign: Scientific Chart-Message Aligned Dataset and Applications"
+      },
+      {
+        "resource_id": 349,
+        "title": "OpenStax: Introductory Statistics (full text)"
+      }
+    ],
+    "evidence_score": 0.6180777351061503,
+    "latency_ms": 3889.9499000035576,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Visualization Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 36,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 348,
+        "title": "OpenStax: College Algebra (full text)"
+      },
+      {
+        "resource_id": 350,
+        "title": "OpenStax: Precalculus (full text)"
+      },
+      {
+        "resource_id": 348,
+        "title": "OpenStax: College Algebra (full text)"
+      },
+      {
+        "resource_id": 348,
+        "title": "OpenStax: College Algebra (full text)"
+      },
+      {
+        "resource_id": 350,
+        "title": "OpenStax: Precalculus (full text)"
+      }
+    ],
+    "evidence_score": 0.5696829557418823,
+    "latency_ms": 3388.3195000016713,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Visualization Basics"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 37,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The test set must be used only once because it is meant to evaluate generalization performance on data not seen by the algorithm during training, and cycling back to a new round of training after having observed the test set undermines this purpose [2]. In practice, since we have only a finite set of data, we split it into a training set (used to fit the model) and a test set (used to evaluate generalization) [2]. The user must not return to a new round of training after observing the test set [2].\n\nThis principle is reflected in how the external collection was handled: it was used only once, for a pre-registered test of frozen hypotheses and models [1]. Similarly, test labels are never used for fitting or hyperparameter selection—they are read only for the final evaluation and for diagnostics identified as post hoc, none of which informed the model [4].",
+    "citations": [
+      {
+        "resource_id": 822,
+        "title": "arXiv 2612.00586v1 — Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      },
+      {
+        "resource_id": 266,
+        "title": "arXiv 2610.37826v2 — DeFT-RAG: Decomposing Multi-Hop Questions into Self-Contained Sub-Questions with Reusable Answers"
+      },
+      {
+        "resource_id": 904,
+        "title": "arXiv 2611.20660v1 — Enhancing Mixed Oil Length Prediction through Graph Representation Learning"
+      },
+      {
+        "resource_id": 1006,
+        "title": "arXiv 2609.30906v3 — ToolSearcher: Optimizing Tool Selection at Scale via Reinforcement Learning"
+      }
+    ],
+    "evidence_score": 0.5684656302134196,
+    "latency_ms": 4074.5664999994915,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Machine Learning Basics"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 38,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Two remedies for overfitting are **more data** and **simpler models** [1]. The same passage also lists **regularization** (penalizing large weights), **early stopping**, and **cross-validation** as further remedies [1].",
+    "citations": [
+      {
+        "resource_id": 24,
+        "title": "Machine Learning Basics"
+      },
+      {
+        "resource_id": 24,
+        "title": "Machine Learning Basics"
+      },
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      },
+      {
+        "resource_id": 109,
+        "title": "Case: Spot the Overfitting"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.5940325657526652,
+    "latency_ms": 3511.5597999974852,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Machine Learning Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 39,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Backpropagation computes the derivatives (gradients) of the cost function J with respect to the network's variables, rather than the derivatives of each individual output yj [1]. Specifically, it starts from ∂J/∂yj and propagates ∂J/∂x(ℓ) (which has only one index) in the same manner [1].\n\nMore generally, given a function f : X → Y, backpropagation generates a reverse derivative Rf, yielding a linear map between cotangent spaces from Y to X, where the X input may include activations or parameters [2]. It can always be expressed as a reverse, compositional process [2].\n\nIn the multilayer perceptron case, backpropagation reduces to three local matrix rules applied in reverse topological order: ∂J/∂W = X⊤G and ∂J/∂X = GW⊤ for matrix products A = XW, row summation G⊤1 for broadcasted biases, and elementwise gating G ⊙ φ′(Z) for activations, summing incoming gradients wherever a parameter feeds both the data loss and weight decay [3].\n\nBackpropagation is also a special case of automatic differentiation, a set of techniques to numerically (in contrast to symbolically) evaluate the exact (up to machine precision) gradient of a function by working with intermediate variables and applying the chain rule [4]. Thanks to the chain rule, the problem can be decomposed into small steps [1].",
+    "citations": [
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      },
+      {
+        "resource_id": 806,
+        "title": "arXiv 2612.04311v1 — Grab, Drop, Glue: Formalizing Deep Learning's Data Flows"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      },
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      }
+    ],
+    "evidence_score": 0.665818432966868,
+    "latency_ms": 4318.9496000049985,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Neural Networks: An Introduction"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 40,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The activation function serves several key roles in neural networks, according to the course materials:\n\n**1. Introducing nonlinearity (the central role)**\n\nThe most important feature of an activation function is its nonlinearity [1]. Without introducing nonlinearity via an activation function, there is no point in adding many layers [1]. To illustrate this, the materials consider a two-layer network without an activation function: taking x′₁ = w·x, x′₂ = w′·x, and y = w′′·x′, the output collapses into a single linear combination of the inputs, y = (w′′₁b + w′′₂b′ + b′′) + (w′′₁w₁ + w′′₂w′₁)x₁ + (w′′₁w₂ + w′′₂w′₂)... [1]. In other words, stacking layers without nonlinear activation yields no gain in representational power.\n\n**2. Shaping gradient flow during training**\n\nBecause the activation is written as hⱼ = φ(zⱼ), the chain rule scales every incoming weight gradient by the local slope φ′(zⱼ): ∂l/∂w⁽¹⁾ᵢⱼ = (∂l/∂hⱼ) φ′(zⱼ) xᵢ [2]. Wherever φ′(zⱼ) ≈ 0, gradient flow stalls [2]. This is why the choice of activation (ReLU, Leaky ReLU, sigmoid, tanh, GELU) matters for trainability — for example, ReLU(z) = max(z, 0) has derivative 1 for z > 0 and 0 for z < 0 [2].\n\n**3. Acting as the link in the GLM/network correspondence**\n\nFrom the generalized-linear-model perspective, a single-layer neural network can be identified with a generalized linear model y = σ(Ax + b), where σ(·) is the activation function [4]. For ordinary linear regression the activation function would simply be the identity [4], and these functions can be recursively composed to build deep feedforward networks [4].\n\n**4. Enforcing output bounds**\n\nActivation functions can be used in a straightforward way to enforce bounds on the output of machine-learned forecast models [5]. ReLU maps all negative values to zero, effectively enforcing a hard lower bound on the output, while for variables requiring both upper and lower bounds (such as concentrations or fractions), HardTanh is an effective choice [5].",
+    "citations": [
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      },
+      {
+        "resource_id": 39,
+        "title": "Mathematics for Machine Learning (full text)"
+      },
+      {
+        "resource_id": 603,
+        "title": "arXiv 2509.18994v1 — An update to ECMWF's machine-learned weather forecast model AIFS"
+      }
+    ],
+    "evidence_score": 0.5899442434310913,
+    "latency_ms": 5059.371200004534,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Neural Networks: An Introduction"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 41,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The relevant material is in chunk [2], which addresses feature scaling in the preprocessing pipeline.\n\n**Why scalers must be fit on training data only:**\n\nDistance- and gradient-based models are sensitive to feature scale, so features are typically standardized (subtract the mean, divide by the standard deviation, giving zero mean and unit variance) or min-max scaled (mapped to [0,1]) [2]. The scaler's parameters — the mean, standard deviation, or min/max values — must be computed from the training set alone, and then the same fitted scaler is applied to the validation and test sets [2].\n\nThe reason is **data leakage**: if you fit the scaler on the full dataset (including validation/test), information about the test data's distribution leaks into the training pipeline, which invalidates the evaluation [2]. This is discussed under the heading \"Train-Test Splits and Leakage\" [2].\n\nA related point from chunk [4] explains why scaling matters in the first place: scaling a feature by *s* > 1 increases the loss curvature along that weight by *s²* and shrinks the maximum stable learning rate to roughly 2/*s²*, which is a major practical reason for standardizing input features before training [4].",
+    "citations": [
+      {
+        "resource_id": 289,
+        "title": "arXiv 2612.06223v1 — Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning"
+      },
+      {
+        "resource_id": 26,
+        "title": "Data Preprocessing"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 402,
+        "title": "arXiv 2610.34585v1 — Large Language Models: A Plain-Language Overview for Engineers"
+      }
+    ],
+    "evidence_score": 0.6273449460665385,
+    "latency_ms": 4258.448200002022,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 42,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Data leakage occurs when information from the test set or future data influences training [1]. It can arise in several ways, for example: scaling before splitting, imputing with full-dataset statistics, or using a feature that would not be available at prediction time (such as the label of a neighbouring future record) [1]. The consequence is that leakage inflates evaluation scores and produces models that fail in production [1][2].\n\nA related form is **temporal leakage**, which occurs when a model is trained on information that comes from after the observations it is tested on [5]. In network intrusion detection systems (NIDS), this typically arises from sliding windows with stride s < T: a window wᵢ = [fₜ, …, fₜ₊T₋₁] and the next window wⱼ = [fₜ₊s, …, fₜ₊s₊T₋₁] share T − s flows, so if the train/test boundary falls inside the overlap, test information leaks into training [5]. Temporal leakage is also a recognized challenge in clinical prediction tasks involving future outcomes, such as discharge timing, where models may inadvertently access information recorded after the prediction window or use proxy variables that encode downstream clinical decisions [3].\n\nMore broadly, inappropriate preprocessing strategies and subject allocation procedures can inadvertently introduce patient-specific information into both the training and testing datasets, leading to overly optimistic performance estimates that fail to reflect genuine performance [4].",
+    "citations": [
+      {
+        "resource_id": 26,
+        "title": "Data Preprocessing"
+      },
+      {
+        "resource_id": 26,
+        "title": "Data Preprocessing"
+      },
+      {
+        "resource_id": 1016,
+        "title": "arXiv 2611.18626v1 — Interpretability-Guided Auditing for Clinical Language Models for Discharge Prediction"
+      },
+      {
+        "resource_id": 858,
+        "title": "arXiv 2611.35032v1 — ADD-Net+: A Leakage-Free and Explainable Deep Learning Framework for Alzheimer's Disease Staging from MRI"
+      },
+      {
+        "resource_id": 914,
+        "title": "arXiv 2611.19109v1 — ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection"
+      }
+    ],
+    "evidence_score": 0.6320511102676392,
+    "latency_ms": 4424.897299999429,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 43,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Based on the course materials, precision and recall are defined in several contexts. Here are the formulas as given:\n\n**1. k-NN precision and recall (feature-set based)** [1]:\n\nPrecision = (1/n_q) · Σ_{j=1}^{n_q} 𝟙[φ(x′_j) ∈ ⋃_i B(φ(x_i), r_i)]\n\nRecall = (1/n_p) · Σ_{i=1}^{n_p} 𝟙[φ(x_i) ∈ ⋃_j B(φ(x′_j), r′_j)]\n\nHere, precision is the fraction of generated samples that fall within the estimated real feature support, while recall is the fraction of real samples covered by the estimated generated feature support [1].\n\n**2. Classification-based precision and recall (confusion-matrix form)** [4]:\n\nPrecision_c = TP_c / (TP_c + FP_c)\n\nRecall_c = TP_c / (TP_c + FN_c)\n\n**3. Retrieval-based precision and recall** [3]: These are reported as Precision@k and Recall@k, where |C_q| = k is fixed by the context budget; enlarging k monotonically increases recall while generally depressing precision [3].\n\nNote that the F1-score, the harmonic mean of precision and recall, is also given in the materials as F1_c = 2 · Precision_c · Recall_c / (Precision_c + Recall_c) [4].",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 267,
+        "title": "arXiv 2610.36991v4 — SpectRAG: Weighted Chunk Graphs for Token-Budgeted Context Selection in Multi-Hop Retrieval-Augmented Generation"
+      },
+      {
+        "resource_id": 914,
+        "title": "arXiv 2611.19109v1 — ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection"
+      },
+      {
+        "resource_id": 601,
+        "title": "arXiv 2510.04017v2 — Zephyrus: An Agentic Framework for Weather Science"
+      }
+    ],
+    "evidence_score": 0.6720549464225769,
+    "latency_ms": 4302.388899996004,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 44,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Accuracy is a poor metric when classes are imbalanced and when errors carry different costs. Raw accuracy is only an adequate figure of merit when classes are balanced and all errors cost the same [4]. When positive examples are rare, true negatives dominate overall accuracy, so positive detection should instead be separated into recall (TP/(TP + FN), an intrinsic property of the classifier) and precision (TP/(TP + FP), which scales with population prevalence via Bayes' theorem) [4].\n\nA concrete illustration is given: a trivial classifier that predicts the negative class for every case would achieve 99% accuracy but would not be effective at detecting actual cancer cases; therefore, accuracy alone is not always a reliable indicator of model performance [5]. In such settings, precision and recall are used instead: precision = TP/(TP + FP) (all positive predictions), where low precision means many positive predictions are false alarms, and recall = TP/(TP + FN) (all positive cases), where low recall indicates missed positive cases [5].",
+    "citations": [
+      {
+        "resource_id": 325,
+        "title": "arXiv 2612.05828v1 — Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows"
+      },
+      {
+        "resource_id": 678,
+        "title": "arXiv 2609.30589v1 — Weather and Climate Without Fluid Mechanics"
+      },
+      {
+        "resource_id": 524,
+        "title": "arXiv 2609.18381v2 — Every Fixed Metric Has a Blind Spot: A Learned Atmospheric Critic for Scoring Forecast Realism"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      }
+    ],
+    "evidence_score": 0.6267125407854716,
+    "latency_ms": 3994.1134999971837,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 45,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "The main advantage of k-fold cross-validation over a single holdout is that it uses the data more efficiently and provides a variance estimate, since it trains k times, holding out each fold once, and averages the results [1]. A holdout estimate trains each candidate on only part of the training data (e.g., 80%) and measures error on the remainder, whereas k-fold CV repeats this k times so that every example is held out once and averages the errors [4].\n\nAdditionally, the validation set approach (single holdout) can lead to overestimates of the test error rate, and k-fold CV often gives more accurate estimates of the test error rate due to a bias-variance trade-off [2].",
+    "citations": [
+      {
+        "resource_id": 28,
+        "title": "Model Evaluation Basics"
+      },
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 822,
+        "title": "arXiv 2612.00586v1 — Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.627005418141683,
+    "latency_ms": 3914.521799997601,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Model Evaluation Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 46,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "In attention, the three vectors are defined as follows: for each token, **query** represents \"what am I looking for,\" **key** represents \"what do I contain,\" and **value** represents \"the content itself\" [1]. Attention weights are derived from query–key similarity (a scaled dot product), and the output is a weighted sum of the values [1]. The separate query, key, and value projections decouple \"who looks, who is found, and what content is passed on\" [2].\n\nFormally, attention pooling over a database of key–value pairs returns a weighted sum of the values, where the weights depend on the query and keys [4].",
+    "citations": [
+      {
+        "resource_id": 29,
+        "title": "Transformers and Attention"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 806,
+        "title": "arXiv 2612.04311v1 — Grab, Drop, Glue: Formalizing Deep Learning's Data Flows"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 907,
+        "title": "arXiv 2611.20150v1 — Symmetry Fingerprinting with Geometric Learnable Invariants Transformers"
+      }
+    ],
+    "evidence_score": 0.6441277464230856,
+    "latency_ms": 3826.1765999995987,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 47,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A decoder uses masked (causal) self-attention because unmasked self-attention would let every position read its own target under next-token prediction [1]. In other words, without masking, a position could attend to the very token it is supposed to predict, which would leak the answer and break the next-token prediction objective [1].\n\nThis is why the same TransformerBlock can be wired as a causal decoder with `is_causal=True`, whereas bidirectional encoders (which do allow every position to see the whole sequence) must instead be trained with Masked Language Modeling (MLM) [1]. In an encoder–decoder architecture, each DecoderBlock interleaves this causal target self-attention with cross-attention [1][5].\n\nAn important edge case: the causal mask applies only to the decoder's *self*-attention, not to cross-attention. Because the entire encoded source `Henc` exists before decoding begins, cross-attention uses no causal mask [2][5].",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 29,
+        "title": "Transformers and Attention"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.6288622816403707,
+    "latency_ms": 3971.1547999977483,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 48,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "RAG reduces hallucination by **grounding model responses in retrieved evidence** rather than relying solely on the model's parametric knowledge [1][4].\n\nKey mechanisms described in the materials:\n\n- **Grounding in verifiable external context:** RAG conditions generation on verifiable, external context, explicitly grounding its responses [4]. This expands the model's factual scope beyond its original training boundary and significantly mitigates the risk of *extrinsic* hallucination [4].\n- **Empirical reduction across domains:** RAG architectures were shown to reduce hallucinations and improve performance by grounding responses in retrieved evidence across medical domains [1].\n\nImportant edge cases and limitations noted in the materials:\n\n- **Dependence on retrieval quality:** RAG's effectiveness \"depends critically on the quality of the retrievals\" [1]. Grounding only helps if the retrieved evidence is itself reliable.\n- **Residual hallucination persists:** Even with RAG, unsupported claims remain possible — e.g., in SHAKTI, 0.5–1.9% of claims were unsupported, and self-reflective RAG still had a 5.8% hallucination rate [5]. So RAG mitigates but does not eliminate hallucination.\n- **Scope of the claim:** The reduction is specifically framed as mitigating *extrinsic* hallucination (claims unsupported by external context) [4], not necessarily other error types.\n\nNote: The context does not detail the precise internal mechanism (e.g., how retrieved passages are fused into the prompt), so any finer mechanistic explanation would go beyond these chunks.",
+    "citations": [
+      {
+        "resource_id": 235,
+        "title": "arXiv 2611.20261v1 — Estimating Outpatient Visit Prices from Hospital Price Transparency Data using Large Language Models"
+      },
+      {
+        "resource_id": 30,
+        "title": "Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "resource_id": 750,
+        "title": "arXiv 2612.01543v1 — Towards LLM-KG Symbiosis for Reducing Factual Hallucinations"
+      },
+      {
+        "resource_id": 440,
+        "title": "arXiv 2610.20419v2 — Analyzing performance of Retrieval Augmented Generation models for Question Answering Tasks"
+      },
+      {
+        "resource_id": 226,
+        "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health"
+      }
+    ],
+    "evidence_score": 0.6276698311169943,
+    "latency_ms": 4494.721799994295,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 49,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Two retrieval improvements beyond plain vector search, based on the course materials:\n\n1. **Two-stage retrieval (retrieve-then-rerank):** AT-RAFT first performs retrieval with a dual encoder and then reranks the results with a cross-encoder [2]. IIKM similarly applies a second round of ranking to candidate results [2]. Such two-stage retrieval can improve relevance and recall [2].\n\n2. **Hybrid retrieval:** IIKM combines BM25 with vector retrieval (in addition to the second ranking round) [2]. This hybrid approach, like the two-stage approach, can improve relevance and recall [2].\n\nRelated variants mentioned in the materials include adaptive retrieval, which selectively expands insufficient retrieval to improve evidence coverage and recommendation performance while reducing mean latency by 12.9% and increasing throughput by 14.8% relative to multi-query retrieval [5], and a ReAct-style controller that iteratively orchestrates retrieval actions by allocating retrieval budget across domain collections and accumulating evidence until a stopping criterion is met [3].",
+    "citations": [
+      {
+        "resource_id": 30,
+        "title": "Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "resource_id": 404,
+        "title": "arXiv 2610.34294v1 — Factual Yet One-Sided: Stance Poisoning and Evidence Balancing in Retrieval-Augmented Generation"
+      },
+      {
+        "resource_id": 229,
+        "title": "arXiv 2611.26398v1 — Democratizing Cross-Project Knowledge for Transforming Water Governance and Climate Resilience: an Agentic AI Ecosystem"
+      },
+      {
+        "resource_id": 226,
+        "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health"
+      },
+      {
+        "resource_id": 444,
+        "title": "arXiv 2610.16440v1 — ARMED: Adaptive Retrieval-Augmented Medication Recommendation"
+      }
+    ],
+    "evidence_score": 0.607257346312205,
+    "latency_ms": 4060.598600000958,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 50,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "A well-structured prompt should make clear what the model should do, what information it should use, and what the desired output should look like [4]. A useful general structure is: Role, Task, Context, Constraints, Output format [4].\n\nAdditional considerations from the materials:\n\n- **Role clarity:** Give clear instructions about what role the LLM should have [4].\n- **Level of explicitness:** For simple questions, a short instruction may be sufficient, while more complex tasks generally benefit from more explicit instructions [2].\n- **Iterative refinement:** Prompting is usually an iterative process—if the first answer is unsatisfactory, the prompt can be refined by adding missing context, clarifying the task, changing the constraints, or specifying the desired output more precisely [2].\n- **Component structure (alternative framing):** A complete prompt can consist of three parts: the task instruction, in-context examples, and a query, where the in-context examples provide input-output demonstrations [5].\n\nNote on scope: the chunks do not provide a single exhaustive checklist beyond the Role/Task/Context/Constraints/Output format structure [4] and the three-part instruction/examples/query framing [5]; these two framings come from different sources and are not explicitly reconciled in the provided context.",
+    "citations": [
+      {
+        "resource_id": 231,
+        "title": "arXiv 2611.24049v1 — A Hybrid RAG Framework for Deceptive Review Detection: Integrating RoBERTa-LoRA, FAISS-Based Retrieval, and LLM Reasoning"
+      },
+      {
+        "resource_id": 443,
+        "title": "arXiv 2610.37684v1 — An Introduction to Large Language Models for Scientists and Professionals"
+      },
+      {
+        "resource_id": 959,
+        "title": "arXiv 2610.27034v1 — Fluent but Fallible: Benchmarking Hallucination and Factual Reliability in Large Language Models"
+      },
+      {
+        "resource_id": 443,
+        "title": "arXiv 2610.37684v1 — An Introduction to Large Language Models for Scientists and Professionals"
+      },
+      {
+        "resource_id": 712,
+        "title": "arXiv 2612.04878v1 — A Knowledge-Base-Grounded Framework for Task-Agnostic Semantic Communication via In-Context LLM Decoding"
+      }
+    ],
+    "evidence_score": 0.6461003621419271,
+    "latency_ms": 4296.182199999748,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 51,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Based on the provided course materials, I cannot give a substantive answer to how level-adaptive prompting helps differentiated learning.\n\nThe question appears verbatim as a review question in the materials [3], but none of the chunks actually explains or answers it. The surrounding content covers related but distinct topics:\n\n- Prompt-Based Learning as a reflective, iterative process of constructing and refining reasoning strategies, with prompts acting as cognitive organisers and external reasoning traces [1][5].\n- Prompting as supporting reflective problem decomposition and metacognitive regulation—planning, monitoring, evaluation, debugging, revision—resembling self-regulatory mechanisms in metacognitive learning theories [5].\n- In-context learning enabling task adaptation via exemplars without parameter updates [2].\n- Prompt evaluation methodology (fixed test set, fixed sampling parameters, measuring correctness, format compliance, abstention) [3].\n- Teacher–student credit assignment and gradient coherence in reinforcement learning [4].\n\nNone of these chunks defines \"level-adaptive prompting\" or connects it to \"differentiated learning,\" so any explanation would require outside knowledge, which the rules prohibit.\n\nI cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 932,
+        "title": "arXiv 2611.23106v1 — Natural Language Programming: Rethinking Language, Memory, and Cognition in the Era of Generative AI"
+      },
+      {
+        "resource_id": 264,
+        "title": "arXiv 2610.39671v1 — Incentivizing Self-Learning in Large Language Models via Reinforcement Learning"
+      },
+      {
+        "resource_id": 31,
+        "title": "Large Language Model Prompting"
+      },
+      {
+        "resource_id": 218,
+        "title": "arXiv 2611.36826v1 — More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation"
+      },
+      {
+        "resource_id": 932,
+        "title": "arXiv 2611.23106v1 — Natural Language Programming: Rethinking Language, Memory, and Cognition in the Era of Generative AI"
+      }
+    ],
+    "evidence_score": 0.6019509037335714,
+    "latency_ms": 4169.186700004502,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 52,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "校准（calibration）指的是分类模型输出的预测概率与数据中真实经验概率之间的一致性 [1]。具体而言，当模型对某样本赋予类别 i 的概率为 0.8 时，预期这些样本中约有 80% 在真实标签下确实属于类别 i [1]。\n\n形式上，校准可定义为 [1][5]：\n\nP(Y = i | p_i(X) = q) = q，∀q ∈ [0, 1], i ∈ [k]\n\n其中 k 表示类别数，X 和 Y 分别为模型输入与真实类别的随机变量，p(X) ∈ R^k，p_i(X) 表示给定 X 时模型对类别 i 的输出概率 [5]。\n\n另一种等价表述是：模型若其置信度与准确率相匹配，则为已校准——在 80% 置信度下做出的预测中有 80% 是正确的 [2]。现代神经网络常常过度自信（overconfident）[2]。\n\n校准的度量方法包括期望校准误差（ECE）和可靠性图（reliability diagrams）[2]。温度缩放（temperature scaling）——将 logits 除以在验证数据上调优的温度参数——是一种简单有效的修正方法 [2]。\n\n在预测区间语境下，校准模型被定义为对所有预测区间同时达到正确覆盖率、即呈现正确可靠性图的模型 [4]。校准对于社会经济决策很重要；例如在农业应用中，对降雨概率过度自信的预测可能造成重大危害 [4]。需要注意的是，概率模型可能具有较好的 CRPS 或 SSR 值，但仍未通过校准 [4]。",
+    "citations": [
+      {
+        "resource_id": 454,
+        "title": "arXiv 2612.05653v1 — Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression"
+      },
+      {
+        "resource_id": 32,
+        "title": "Advanced Model Evaluation"
+      },
+      {
+        "resource_id": 729,
+        "title": "arXiv 2612.03206v1 — DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring"
+      },
+      {
+        "resource_id": 544,
+        "title": "arXiv 2606.19642v1 — Rigorous uncertainty quantification of probabilistic AI weather forecasts with conformal prediction"
+      },
+      {
+        "resource_id": 454,
+        "title": "arXiv 2612.05653v1 — Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression"
+      }
+    ],
+    "evidence_score": 0.6815590858459473,
+    "latency_ms": 4480.6088999976055,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 53,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "Offline and online evaluation are both needed because they serve complementary roles and have different trade-offs [1].\n\n**Offline evaluation** uses held-out data. It is cheap and repeatable, but it is blind to the real-world distribution [1]. In the fixed sense used in the materials, offline refers to everything that happens once, before any request—such as profiling on Dcal, evolutionary search, materialisation, and validation on Dval. Its cost is paid once per (model, hardware) pair, measured in GPU-hours, and never appears on the decoding critical path; its product is a serialized artifact [2][3].\n\n**Online evaluation** (A/B tests, canary deployments) measures live behaviour. It is slower and riskier, but it is the final authority [1]. Online refers to everything per request: the PADR controller plus the narrowed draft and exact verification passes, which together with cache handling make up the wall-clock cost [3].\n\n**Why both:** The recommended practice is to use both—offline gates for regressions, and online evaluation for launch decisions [1]. This division of labour lets the cheap, repeatable offline checks catch regressions, while the slower, riskier but authoritative online measurements inform the actual launch decision [1].\n\nA relevant edge case from the materials: in some settings (e.g., streaming environments with a limited labelling budget) models must reliably assess their own performance online, and labelling decisions must be made immediately with no ability to store data [4]. This underscores that online assessment addresses conditions offline evaluation cannot replicate.",
+    "citations": [
+      {
+        "resource_id": 32,
+        "title": "Advanced Model Evaluation"
+      },
+      {
+        "resource_id": 695,
+        "title": "arXiv 2612.05672v1 — Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets"
+      },
+      {
+        "resource_id": 695,
+        "title": "arXiv 2612.05672v1 — Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets"
+      },
+      {
+        "resource_id": 463,
+        "title": "arXiv 2612.05567v1 — Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.6523000200589498,
+    "latency_ms": 4368.947800001479,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 54,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "LoRA reduces fine-tuning cost by freezing the pretrained weights and learning only a small low-rank correction instead of updating every parameter [2][3].\n\n**Mechanism (parameter reduction):** For each pretrained weight matrix W ∈ ℝ^(m×n), LoRA freezes W and learns a rank-k correction ΔW = BA, where B ∈ ℝ^(m×k) and A ∈ ℝ^(k×n) [2]. The adapter therefore uses k(m+n) trainable parameters instead of mn [2]. The provided example quantifies this: for a 4096 × 4096 layer with k = 8, the parameter count drops from 16,777,216 to 8 · 8192 = 65,536, i.e., just 0.39% [2].\n\n**Why this lowers cost:** Full fine-tuning updates all weights and requires heavy hardware, whereas LoRA freezes the base model and trains only small low-rank matrices, cutting memory and compute by orders of magnitude while matching full fine-tuning on many tasks [3]. The savings arise because updating every parameter is costly in both memory and compute, which LoRA avoids [2].\n\n**Where adapters are applied (a design choice affecting cost):** In one configuration, the embedding layer and LM head (tied in Llama 3.2 1B) are frozen, and LoRA adapters are applied only to the attention layers (q_proj, k_proj, v_proj, o_proj) and FFN projections (gate_proj, up_proj, down_proj) [1]. Another setup used rank 16 with lora_alpha 32, targeting only q_proj and v_proj [4].\n\n**Edge cases and limitations:**\n- LoRA is described as balancing quality against cost, with QLoRA preferred when resources are scarce and adapters making multitasking straightforward [5] — implying LoRA is not always the cost-optimal choice.\n- The rank k is a tunable trade-off: the 0.39% figure is specific to k = 8 on a 4096 × 4096 layer [2]; different ranks (e.g., rank 16 in [4]) yield different parameter counts.\n- Cost reduction is not solely attributable to LoRA in the cited setups: one configuration also used 4-bit quantization via BitsAndBytes to reduce memory usage, with compute dtype torch.bfloat16 [4], so memory savings there are partly from quantization, not LoRA alone.\n- The claim of \"matching full fine-tuning on many tasks\" [3] is qualified (\"many tasks\"), not universal.",
+    "citations": [
+      {
+        "resource_id": 896,
+        "title": "arXiv 2611.22308v1 — VRLLM: Turning LLMs into Powerful Tabular Classifiers"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 33,
+        "title": "LLM Fine-Tuning: Core Concepts"
+      },
+      {
+        "resource_id": 227,
+        "title": "arXiv 2611.29286v1 — LLM-Based Assistant for Dog Care Guidance"
+      },
+      {
+        "resource_id": 934,
+        "title": "arXiv 2611.17128v1 — Parameter-Efficient Conciseness Adaptation: Differentiable Length Control for Concise Clinical Reasoning in Smaller Language Models"
+      }
+    ],
+    "evidence_score": 0.6323526899019877,
+    "latency_ms": 5176.610499998787,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "LLM Fine-Tuning: Core Concepts"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 55,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 629,
+        "title": "arXiv 2611.34989v1 — ERA5-Derived Data and Resources for Generative Modeling of 2-m Air Temperature over South Asia"
+      },
+      {
+        "resource_id": 440,
+        "title": "arXiv 2610.20419v2 — Analyzing performance of Retrieval Augmented Generation models for Question Answering Tasks"
+      },
+      {
+        "resource_id": 428,
+        "title": "arXiv 2610.24990v1 — The World as Viewed by 136 Countries: An Open, Curated, Annotated, and Multilingual Dataset of 118 Million State Media Articles"
+      },
+      {
+        "resource_id": 370,
+        "title": "arXiv 2611.25075v1 — Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh"
+      },
+      {
+        "resource_id": 370,
+        "title": "arXiv 2611.25075v1 — Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh"
+      }
+    ],
+    "evidence_score": 0.46031423409779865,
+    "latency_ms": 3452.6321000012103,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 56,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 346,
+        "title": "OpenStax: Calculus Volume 1 (full text)"
+      },
+      {
+        "resource_id": 465,
+        "title": "arXiv 2612.05557v1 — Trading Width for Depth: Exact and Approximate Serialization of Shallow Neural Networks into Deep Narrow Networks, with an Extension to Convolutional Architectures"
+      },
+      {
+        "resource_id": 499,
+        "title": "arXiv 2612.05267v1 — Understanding Gradient Dynamics of Restricted Boltzmann Machines for Variational Inference"
+      },
+      {
+        "resource_id": 347,
+        "title": "OpenStax: Calculus Volume 3 (full text)"
+      },
+      {
+        "resource_id": 641,
+        "title": "arXiv 2612.00007v1 — Evaluating Mars 2.0 Across Past and Present Climates: Interpolation, Extrapolation, and Reanalysis"
+      }
+    ],
+    "evidence_score": 0.5574824611345927,
+    "latency_ms": 3422.988600003009,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 57,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 854,
+        "title": "arXiv 2611.33759v1 — Understanding Double Descent through Universal Compression"
+      },
+      {
+        "resource_id": 857,
+        "title": "arXiv 2611.33527v1 — Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction"
+      },
+      {
+        "resource_id": 854,
+        "title": "arXiv 2611.33759v1 — Understanding Double Descent through Universal Compression"
+      },
+      {
+        "resource_id": 857,
+        "title": "arXiv 2611.33527v1 — Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction"
+      },
+      {
+        "resource_id": 854,
+        "title": "arXiv 2611.33759v1 — Understanding Double Descent through Universal Compression"
+      }
+    ],
+    "evidence_score": 0.412103811899821,
+    "latency_ms": 3547.409200000402,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 58,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 59,
+        "title": "Stull, Practical Meteorology — Thermodynamics"
+      },
+      {
+        "resource_id": 346,
+        "title": "OpenStax: Calculus Volume 1 (full text)"
+      }
+    ],
+    "evidence_score": 0.45079638560612995,
+    "latency_ms": 3445.9597999957623,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 59,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      }
+    ],
+    "evidence_score": 0.548709511756897,
+    "latency_ms": 3363.0804999993416,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 60,
+    "mode": "baseline",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 385,
+        "title": "arXiv 2611.22406v3 — Projection of global daily CO2 emissions in 2026"
+      },
+      {
+        "resource_id": 895,
+        "title": "arXiv 2611.22504v1 — Efficient Self-Supervised Adaptation of 3D Abdominal Vision-Language Model for Institution-Specific HCC Classification via Full Fine-Tuning and PEFT"
+      },
+      {
+        "resource_id": 764,
+        "title": "arXiv 2612.00254v1 — What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses"
+      },
+      {
+        "resource_id": 755,
+        "title": "arXiv 2612.01210v1 — Multilingual Bulls & Cows: Large Language Models Play Worse Than a Simple Algorithmic Policy"
+      },
+      {
+        "resource_id": 391,
+        "title": "arXiv 2611.20114v1 — A plug-in energy-balance freezing module for transformer frost nowcasting without leaf-sensor inputs"
+      }
+    ],
+    "evidence_score": 0.4949428240458171,
+    "latency_ms": 3429.7051999965333,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  }
+]
