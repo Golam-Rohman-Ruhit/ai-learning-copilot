@@ -1,0 +1,187 @@
+[
+  {
+    "id": 1,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "大气中大部分天气现象发生在**对流层**（troposphere）[2]。\n\n对流层是大气的最底层，从地面向上延伸到大约 8–15 公里（赤道处更高，两极处更低）[2]。几乎所有的天气现象都发生在这一层[2]。",
+    "citations": [
+      {
+        "resource_id": 1,
+        "title": "Layers of the Atmosphere"
+      },
+      {
+        "resource_id": 1,
+        "title": "Layers of the Atmosphere"
+      },
+      {
+        "resource_id": 1,
+        "title": "Layers of the Atmosphere"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 6,
+        "title": "Atmospheric Physics: Radiation and Energy Balance"
+      }
+    ],
+    "evidence_score": 0.6536844770113627,
+    "latency_ms": 22841.103699996893,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Layers of the Atmosphere"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.3333333333333333
+  },
+  {
+    "id": 2,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "The average mean sea-level atmospheric pressure is about 1013 hectopascals (hPa) [1][2][4].",
+    "citations": [
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      },
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      }
+    ],
+    "evidence_score": 0.6057025591532389,
+    "latency_ms": 2545.926300001156,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 3,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "A barometer measures atmospheric pressure [1][4].",
+    "citations": [
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      },
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      },
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      },
+      {
+        "resource_id": 5,
+        "title": "Wind and Atmospheric Pressure"
+      },
+      {
+        "resource_id": 2,
+        "title": "Weather Observation: Instruments and Measurements"
+      }
+    ],
+    "evidence_score": 0.5748880306879679,
+    "latency_ms": 2521.1654999984603,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 4,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.",
+    "citations": [
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 4,
+        "title": "Humidity and Water Vapour"
+      },
+      {
+        "resource_id": 10,
+        "title": "Air Masses and Atmospheric Stability"
+      }
+    ],
+    "evidence_score": 0.7223178545633951,
+    "latency_ms": 2643.3795999982976,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 5,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "The Koppen climate group that includes deserts is **Group B – Dry**.\n\n- Group B covers arid and semi-arid regions where evaporation exceeds precipitation, and it includes both deserts and steppes [1].\n- The system groups climates into five main groups (A–E) based on temperature and precipitation patterns [1][3].\n- Each group is further subdivided using letter codes; for example, **BWh** stands for \"hot desert\" [4].\n\nSo, deserts fall under the Dry group (B), which is defined by having more evaporation than precipitation [1].",
+    "citations": [
+      {
+        "resource_id": 3,
+        "title": "Climate Zones of the Earth"
+      },
+      {
+        "resource_id": 3,
+        "title": "Climate Zones of the Earth"
+      },
+      {
+        "resource_id": 3,
+        "title": "Climate Zones of the Earth"
+      },
+      {
+        "resource_id": 3,
+        "title": "Climate Zones of the Earth"
+      },
+      {
+        "resource_id": 1,
+        "title": "Layers of the Atmosphere"
+      }
+    ],
+    "evidence_score": 0.48173852761586505,
+    "latency_ms": 3106.3653999990493,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Zones of the Earth"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  }
+]

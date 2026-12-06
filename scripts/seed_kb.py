@@ -48,6 +48,56 @@ def load_manifests() -> list[dict]:
     return entries
 
 
+def seed_entries(db: Session, store, entries: list[dict], existing_titles: set[str],
+                 report: SeedReport) -> SeedReport:
+    """Index manifest entries not already present. Idempotent; shared by the
+    CLI seed and the teacher batch-import endpoint."""
+    for entry in entries:
+        if entry["title"] in existing_titles:
+            continue
+        ok, errors, warnings = validate_tags(
+            entry["discipline"], entry["level"], entry["knowledge_points"]
+        )
+        if not ok:
+            print(f"[seed] SKIP {entry['title']}: {errors}")
+            report.n_skipped += 1
+            continue
+        for warning in warnings:
+            print(f"[seed] WARN {entry['title']}: {warning}")
+        text = parse_document(Path(entry["_path"]))
+        chunks = chunk_text(text)
+        resource = Resource(
+            title=entry["title"],
+            discipline=entry["discipline"],
+            level=entry["level"],
+            knowledge_points=entry["knowledge_points"],
+            resource_type=entry.get("resource_type", "document"),
+            source=entry.get("source", ""),
+            file_path=entry["file"],
+            status="approved",
+            chunk_count=len(chunks),
+            uploaded_by="seed",
+        )
+        db.add(resource)
+        db.flush()
+        store.add_chunks(
+            resource.id,
+            resource.title,
+            resource.discipline,
+            resource.level,
+            resource.knowledge_points,
+            "approved",
+            chunks,
+        )
+        report.n_resources += 1
+        report.n_chunks += len(chunks)
+        if entry.get("case"):
+            report.n_cases += 1
+        report.per_discipline_level[(entry["discipline"], entry["level"])] += 1
+        existing_titles.add(entry["title"])
+    return report
+
+
 def seed_kb(settings: Settings | None = None, reset: bool = False, embedding_fn=None) -> SeedReport:
     """Index all manifest entries not already seeded. Idempotent."""
     settings = settings or Settings()
@@ -62,49 +112,7 @@ def seed_kb(settings: Settings | None = None, reset: bool = False, embedding_fn=
                 db.delete(resource)
             db.commit()
         existing_titles = {r.title for r in db.execute(select(Resource)).scalars().all()}
-        for entry in load_manifests():
-            if entry["title"] in existing_titles:
-                continue
-            ok, errors, warnings = validate_tags(
-                entry["discipline"], entry["level"], entry["knowledge_points"]
-            )
-            if not ok:
-                print(f"[seed] SKIP {entry['title']}: {errors}")
-                report.n_skipped += 1
-                continue
-            for warning in warnings:
-                print(f"[seed] WARN {entry['title']}: {warning}")
-            text = parse_document(Path(entry["_path"]))
-            chunks = chunk_text(text)
-            resource = Resource(
-                title=entry["title"],
-                discipline=entry["discipline"],
-                level=entry["level"],
-                knowledge_points=entry["knowledge_points"],
-                resource_type=entry.get("resource_type", "document"),
-                source=entry.get("source", ""),
-                file_path=entry["file"],
-                status="approved",
-                chunk_count=len(chunks),
-                uploaded_by="seed",
-            )
-            db.add(resource)
-            db.flush()
-            store.add_chunks(
-                resource.id,
-                resource.title,
-                resource.discipline,
-                resource.level,
-                resource.knowledge_points,
-                "approved",
-                chunks,
-            )
-            report.n_resources += 1
-            report.n_chunks += len(chunks)
-            if entry.get("case"):
-                report.n_cases += 1
-            report.per_discipline_level[(entry["discipline"], entry["level"])] += 1
-            existing_titles.add(entry["title"])
+        seed_entries(db, store, load_manifests(), existing_titles, report)
         db.commit()
     engine.dispose()
     return report
