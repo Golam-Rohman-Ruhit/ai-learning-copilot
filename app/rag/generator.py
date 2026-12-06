@@ -17,6 +17,7 @@ class Citation:
     title: str
     chunk_index: int
     text_excerpt: str
+    page: int = 0
 
 
 @dataclass
@@ -77,6 +78,7 @@ def answer_question(
             title=h.metadata["title"],
             chunk_index=h.metadata["chunk_index"],
             text_excerpt=h.text[:EXCERPT_LENGTH],
+            page=h.metadata.get("page", 0),
         )
         for h in hits
     ]

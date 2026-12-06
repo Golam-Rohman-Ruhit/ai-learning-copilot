@@ -14,6 +14,11 @@ from tests.fakes import FakeEmbeddings
 def seeded(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
     monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
+    # Isolate from the heavy open-corpus manifests — seeding tests cover the
+    # sample corpus only (open-corpus merging is covered by
+    # test_load_manifests_includes_open_corpus).
+    monkeypatch.setattr("scripts.seed_kb.OPEN_CORPUS_DIR", tmp_path / "no_open_corpus")
+    monkeypatch.setattr("scripts.seed_kb.TEACHER_DIR", tmp_path / "no_teacher")
     settings = Settings()
     report = seed_kb(settings, embedding_fn=FakeEmbeddings())
     return tmp_path, settings, report

@@ -11,8 +11,15 @@ from app.api.deps import get_db
 from app.config import PROJECT_ROOT
 from app.db import crud
 from app.db.models import Resource
-from app.ingestion.chunker import chunk_text
-from app.ingestion.parsers import SUPPORTED_EXTENSIONS, IngestionError, parse_document
+from fastapi.responses import FileResponse
+
+from app.ingestion.chunker import chunk_with_pages
+from app.ingestion.parsers import (
+    SUPPORTED_EXTENSIONS,
+    IngestionError,
+    parse_document,
+    parse_document_with_pages,
+)
 from app.kb.auto_tag import suggest_tags
 from app.kb.tags import validate_tags
 from app.security import require_role
@@ -105,7 +112,7 @@ async def upload_resource(
         db.rollback()
         raise HTTPException(status_code=400, detail="Empty content")
     try:
-        parsed = parse_document(save_path)
+        parsed = parse_document_with_pages(save_path)
     except IngestionError as exc:
         save_path.unlink(missing_ok=True)
         db.rollback()
@@ -137,11 +144,13 @@ async def upload_resource(
     resource.knowledge_points = kps
 
     if auto_approve:
-        chunks = chunk_text(parsed)
+        chunk_pages = chunk_with_pages(parsed)
+        chunks = [chunk for chunk, _page in chunk_pages]
+        pages = [page for _chunk, page in chunk_pages]
         request.app.state.store.delete_resource(resource.id)
         request.app.state.store.add_chunks(
             resource.id, resource.title, resource.discipline, resource.level,
-            resource.knowledge_points, "approved", chunks,
+            resource.knowledge_points, "approved", chunks, pages=pages,
         )
         resource.status = "approved"
         resource.chunk_count = len(chunks)
@@ -151,6 +160,23 @@ async def upload_resource(
     )
     db.commit()
     return _resource_dict(resource)
+
+
+@router.get("/kb/resource/{resource_id}/file")
+def resource_file(
+    resource_id: int,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("student")),
+):
+    """Serve the readable source of an approved resource (page-exact reading)."""
+    resource = db.get(Resource, resource_id)
+    if resource is None or resource.status != "approved":
+        raise HTTPException(status_code=404, detail="Approved resource not found")
+    path = PROJECT_ROOT / resource.file_path
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Source file missing")
+    return FileResponse(path, media_type="application/octet-stream",
+                        filename=f"{resource.title[:60]}{path.suffix}")
 
 
 @router.post("/kb/reseed")
@@ -217,12 +243,15 @@ def edit_resource(
         resource.source = body.source
     if resource.status == "approved":
         try:
-            text = parse_document(PROJECT_ROOT / resource.file_path)
-            chunks = chunk_text(text)
+            text = parse_document_with_pages(PROJECT_ROOT / resource.file_path)
+            chunk_pages = chunk_with_pages(text)
+            chunks = [chunk for chunk, _page in chunk_pages]
+            pages = [page for _chunk, page in chunk_pages]
             request.app.state.store.delete_resource(resource_id)
             request.app.state.store.add_chunks(
                 resource.id, resource.title, resource.discipline,
                 resource.level, resource.knowledge_points, "approved", chunks,
+                pages=pages,
             )
             resource.chunk_count = len(chunks)
         except Exception as exc:  # noqa: BLE001 — revert tags on re-index failure
@@ -257,14 +286,17 @@ def review_resource(
         request.app.state.store.delete_resource(resource_id)
     else:  # approved
         try:
-            text = parse_document(PROJECT_ROOT / resource.file_path)
-            chunks = chunk_text(text)
+            text = parse_document_with_pages(PROJECT_ROOT / resource.file_path)
+            chunk_pages = chunk_with_pages(text)
+            chunks = [chunk for chunk, _page in chunk_pages]
+            pages = [page for _chunk, page in chunk_pages]
             # Re-index cleanly: delete first so stale/orphan chunks from a
             # previous approval never survive.
             request.app.state.store.delete_resource(resource_id)
             request.app.state.store.add_chunks(
                 resource.id, resource.title, resource.discipline,
                 resource.level, resource.knowledge_points, "approved", chunks,
+                pages=pages,
             )
             resource.chunk_count = len(chunks)
             db.commit()
