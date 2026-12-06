@@ -54,6 +54,7 @@ def ask(
             "title": c.title,
             "chunk_index": c.chunk_index,
             "text_excerpt": c.text_excerpt,
+            "page": c.page,
         }
         for c in result.citations
     ]

@@ -94,12 +94,16 @@ class VectorStore:
         kps: list[str],
         status: str,
         chunks: list[str],
+        pages: list[int | None] | None = None,
     ) -> int:
         """Index a resource's chunks. Returns the number of chunks added."""
         if not chunks:
             return 0
         if not kps:
             raise ValueError("kps must contain at least one knowledge point")
+        if pages is not None and len(pages) != len(chunks):
+            raise ValueError("pages must match chunks length")
+        page_list = list(pages) if pages is not None else [None] * len(chunks)
         batch_size = 5000  # chromadb caps a single add at 5461 embeddings
         for start in range(0, len(chunks), batch_size):
             batch = chunks[start:start + batch_size]
@@ -113,6 +117,7 @@ class VectorStore:
                     "kps": list(kps),
                     "status": status,
                     "chunk_index": start + i,
+                    "page": page_list[start + i] or 0,
                 }
                 for i in range(len(batch))
             ]

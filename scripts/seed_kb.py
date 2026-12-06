@@ -17,8 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from app.config import PROJECT_ROOT, Settings  # noqa: E402
 from app.db.models import Resource  # noqa: E402
 from app.db.session import build_engine, init_db  # noqa: E402
-from app.ingestion.chunker import chunk_text  # noqa: E402
-from app.ingestion.parsers import parse_document  # noqa: E402
+from app.ingestion.chunker import chunk_with_pages  # noqa: E402
+from app.ingestion.parsers import parse_document_with_pages  # noqa: E402
 from app.kb.tags import validate_tags  # noqa: E402
 from app.kb.vector_store import VectorStore  # noqa: E402
 
@@ -64,8 +64,10 @@ def seed_entries(db: Session, store, entries: list[dict], existing_titles: set[s
             continue
         for warning in warnings:
             print(f"[seed] WARN {entry['title']}: {warning}")
-        text = parse_document(Path(entry["_path"]))
-        chunks = chunk_text(text)
+        text = parse_document_with_pages(Path(entry["_path"]))
+        chunk_pages = chunk_with_pages(text)
+        chunks = [chunk for chunk, _page in chunk_pages]
+        pages = [page for _chunk, page in chunk_pages]
         resource = Resource(
             title=entry["title"],
             discipline=entry["discipline"],
@@ -88,6 +90,7 @@ def seed_entries(db: Session, store, entries: list[dict], existing_titles: set[s
             resource.knowledge_points,
             "approved",
             chunks,
+            pages=pages,
         )
         report.n_resources += 1
         report.n_chunks += len(chunks)

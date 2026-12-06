@@ -65,6 +65,15 @@ def test_answer_includes_citations_only_from_context():
     assert result.citations[0].text_excerpt == "first chunk"
 
 
+def test_citation_carries_page_number():
+    hits = [_hit("first chunk", rid=1, chunk_index=0)]
+    hits[0].metadata["page"] = 42
+    store = FakeStore(hits)
+    llm = FakeLLM()
+    result = answer_question(store, llm, "question", "meteorology-geoscience", "foundation")
+    assert result.citations[0].page == 42
+
+
 def test_evidence_score_is_mean_of_top3():
     hits = [_hit("a", score=0.9), _hit("b", score=0.8), _hit("c", score=0.7),
             _hit("d", score=0.6), _hit("e", score=0.5)]
