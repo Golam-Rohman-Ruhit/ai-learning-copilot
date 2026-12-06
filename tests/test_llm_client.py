@@ -1,4 +1,6 @@
 """Tests for the provider-abstracted LLM client with fallback and retries."""
+import json
+
 import httpx
 import pytest
 
@@ -130,6 +132,44 @@ def test_no_keys_raises_llm_error(clean_env):
     with pytest.raises(LLMError):
         generate_chat(USER_MSG, settings=clean_env, client=make_client(
             lambda r: httpx.Response(200, json={})))
+
+
+def test_transport_error_falls_back_to_direct_client(clean_env, monkeypatch):
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
+    from app.config import Settings
+
+    settings = Settings()
+
+    def proxy_handler(request):
+        raise httpx.ConnectError("SSL EOF")
+
+    def direct_handler(request):
+        return httpx.Response(200, json={"choices": [{"message": {"content": "direct ok"}}]})
+
+    proxied = httpx.Client(transport=httpx.MockTransport(proxy_handler))
+    direct = httpx.Client(transport=httpx.MockTransport(direct_handler))
+    result = generate_chat(USER_MSG, settings=settings, client=proxied, direct_client=direct)
+    assert result == "direct ok"
+
+
+def test_empty_content_retries_with_higher_max_tokens(clean_env, monkeypatch):
+    """Reasoning models can exhaust max_tokens on reasoning and return null content."""
+    monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
+    from app.config import Settings
+
+    settings = Settings()
+    seen = []
+
+    def handler(request):
+        payload = json.loads(request.read())
+        seen.append(payload["max_tokens"])
+        if payload["max_tokens"] <= 2048:
+            return httpx.Response(200, json={"choices": [{"message": {"content": None}}]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "answer"}}]})
+
+    result = generate_chat(USER_MSG, settings=settings, client=make_client(handler))
+    assert result == "answer"
+    assert seen == [2048, 4096]
 
 
 def test_prompt_includes_context_and_level():
