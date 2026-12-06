@@ -40,6 +40,20 @@ def test_add_chunks_empty_kps_raises(store):
         )
 
 
+def test_add_chunks_exceeding_chroma_batch_limit(store):
+    """chromadb caps a single add at 5461 embeddings — big books must be batched."""
+    chunks = ["alpha batch content"] * 6000
+    added = store.add_chunks(
+        resource_id=7, title="Huge Book", discipline="meteorology-geoscience",
+        level="foundation", kps=["atmosphere-basics"], status="approved",
+        chunks=chunks,
+    )
+    assert added == 6000
+    hits = store.search("alpha", discipline="meteorology-geoscience", k=3)
+    assert hits
+    assert all(h.metadata["resource_id"] == 7 for h in hits)
+
+
 def test_add_and_search_roundtrip(store):
     _add(store, 1, "T1", "meteorology-geoscience", "foundation", "approved",
          ["alpha pressure systems", "beta cloud types"])
