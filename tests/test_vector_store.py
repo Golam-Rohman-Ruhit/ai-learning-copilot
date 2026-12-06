@@ -7,7 +7,8 @@ from app.kb.vector_store import VectorStore
 class FakeEmbeddings:
     """Deterministic one-hot embeddings keyed on marker words."""
 
-    def name(self) -> str:
+    @classmethod
+    def name(cls) -> str:
         return "fake"
 
     def get_config(self) -> dict:

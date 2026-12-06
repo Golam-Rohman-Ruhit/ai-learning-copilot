@@ -18,7 +18,8 @@ class BgeM3EmbeddingFunction(EmbeddingFunction):
         self._device = device
         self._model = None
 
-    def name(self) -> str:
+    @classmethod
+    def name(cls) -> str:
         return "bge-m3"
 
     def get_config(self) -> dict:
