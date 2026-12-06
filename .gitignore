@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets — never commit
+.env
+
+# Runtime artifacts
+*.db
+*.sqlite3
+chroma_db/
+data/uploaded/
+logs/
+*.log
+
+# Superpowers workspace (git-ignored scratch)
+.superpowers/
+
+# IDE
+.idea/
