@@ -18,7 +18,7 @@ BUILTIN_DEFAULTS = {
     "embedding_device": "auto",
     "db_path": "data/app.db",
     "chroma_path": "chroma_db",
-    "abstain_threshold": 0.30,
+    "abstain_threshold": 0.40,
     "rec_weights": {"P": 0.4, "K": 0.4, "D": 0.2},
     "quiz_level_thresholds": {"advanced": 0.8, "intermediate": 0.5},
     "llm_api_key": "",
