@@ -1,0 +1,123 @@
+# Diagnostic quiz bank (v0.1 — for teacher review).
+# 15 questions: 8 information-engineering + 7 meteorology-geoscience.
+# correct_index is server-side only; never sent to students.
+- id: 1
+  text: "Which Python structure is used for key-value mapping?"
+  options: ["list", "dict", "tuple", "set"]
+  correct_index: 1
+  knowledge_point: python-basics
+  discipline: information-engineering
+  level: foundation
+  order: 1
+- id: 2
+  text: "What does `with open('f.txt') as f` guarantee?"
+  options: ["The file is closed afterwards, even on errors", "The file is read faster", "The file is encoded in UTF-8", "The file is opened in binary mode"]
+  correct_index: 0
+  knowledge_point: python-basics
+  discipline: information-engineering
+  level: foundation
+  order: 2
+- id: 3
+  text: "Which structure gives an average O(1) membership test?"
+  options: ["list", "string", "dict or set", "tuple"]
+  correct_index: 2
+  knowledge_point: data-structures
+  discipline: information-engineering
+  level: foundation
+  order: 3
+- id: 4
+  text: "What is overfitting?"
+  options: ["The model memorizes training data and generalizes poorly", "The model is too simple to learn", "The model trains too slowly", "The model predicts with perfect test accuracy"]
+  correct_index: 0
+  knowledge_point: intro-to-ai
+  discipline: information-engineering
+  level: foundation
+  order: 4
+- id: 5
+  text: "Supervised learning learns from..."
+  options: ["labeled input-output examples", "unlabeled data only", "environment rewards", "random noise"]
+  correct_index: 0
+  knowledge_point: intro-to-ai
+  discipline: information-engineering
+  level: foundation
+  order: 5
+- id: 6
+  text: "Which metric is best for imbalanced classification?"
+  options: ["accuracy", "F1 score", "R-squared", "mean absolute error"]
+  correct_index: 1
+  knowledge_point: machine-learning-basics
+  discipline: information-engineering
+  level: intermediate
+  order: 6
+- id: 7
+  text: "What does backpropagation compute?"
+  options: ["Gradients of the loss with respect to parameters", "The forward predictions", "The confusion matrix", "The learning rate"]
+  correct_index: 0
+  knowledge_point: neural-networks
+  discipline: information-engineering
+  level: intermediate
+  order: 7
+- id: 8
+  text: "In self-attention, query-key similarity produces..."
+  options: ["attention weights", "the token embeddings", "the vocabulary", "the loss value"]
+  correct_index: 0
+  knowledge_point: transformers
+  discipline: information-engineering
+  level: advanced
+  order: 8
+- id: 9
+  text: "In which atmospheric layer does most weather occur?"
+  options: ["troposphere", "stratosphere", "mesosphere", "thermosphere"]
+  correct_index: 0
+  knowledge_point: atmosphere-basics
+  discipline: meteorology-geoscience
+  level: foundation
+  order: 1
+- id: 10
+  text: "Mean sea-level pressure is about..."
+  options: ["1013 hPa", "500 hPa", "100 hPa", "10 hPa"]
+  correct_index: 0
+  knowledge_point: atmosphere-basics
+  discipline: meteorology-geoscience
+  level: foundation
+  order: 2
+- id: 11
+  text: "What does a barometer measure?"
+  options: ["atmospheric pressure", "wind speed", "humidity", "rainfall"]
+  correct_index: 0
+  knowledge_point: weather-observation
+  discipline: meteorology-geoscience
+  level: foundation
+  order: 3
+- id: 12
+  text: "Relative humidity rises when..."
+  options: ["temperature falls while moisture content stays constant", "temperature rises while moisture is constant", "pressure drops suddenly", "wind speed increases"]
+  correct_index: 0
+  knowledge_point: weather-observation
+  discipline: meteorology-geoscience
+  level: foundation
+  order: 4
+- id: 13
+  text: "Which Koppen climate group includes deserts?"
+  options: ["A", "B", "C", "E"]
+  correct_index: 1
+  knowledge_point: climate-zones
+  discipline: meteorology-geoscience
+  level: foundation
+  order: 5
+- id: 14
+  text: "In the Northern Hemisphere, air around a low-pressure centre circulates..."
+  options: ["counterclockwise", "clockwise", "in a straight line", "vertically only"]
+  correct_index: 0
+  knowledge_point: synoptic-patterns
+  discipline: meteorology-geoscience
+  level: intermediate
+  order: 6
+- id: 15
+  text: "The greenhouse effect warms the surface mainly by..."
+  options: ["absorbing and re-emitting infrared radiation", "reflecting all sunlight", "producing oxygen", "reducing cloud cover"]
+  correct_index: 0
+  knowledge_point: atmospheric-physics
+  discipline: meteorology-geoscience
+  level: intermediate
+  order: 7
