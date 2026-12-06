@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+streamlit
+sqlalchemy
+chromadb
+sentence-transformers
+httpx
+pydantic
+pydantic-settings
+pyyaml
+pytest
+pytest-cov
+python-multipart
+pymupdf
+python-docx
+python-pptx
+itsdangerous

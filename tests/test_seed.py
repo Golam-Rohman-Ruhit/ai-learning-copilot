@@ -1,0 +1,58 @@
+"""Tests for the knowledge-base seed script."""
+import pytest
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session
+
+from app.config import Settings
+from app.db.models import Resource
+from app.db.session import build_engine
+from scripts.seed_kb import seed_kb
+from tests.fakes import FakeEmbeddings
+
+
+@pytest.fixture
+def seeded(tmp_path, monkeypatch):
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
+    monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
+    settings = Settings()
+    report = seed_kb(settings, embedding_fn=FakeEmbeddings())
+    return tmp_path, settings, report
+
+
+def _resource_count(settings) -> int:
+    engine = build_engine(settings)
+    with Session(engine) as db:
+        return db.execute(select(func.count()).select_from(Resource)).scalar_one()
+
+
+def test_seed_counts(seeded):
+    tmp_path, settings, report = seeded
+    assert report.n_resources >= 30
+    assert report.n_cases >= 6
+    assert report.n_skipped == 0
+    for discipline in ("meteorology-geoscience", "information-engineering"):
+        for level in ("foundation", "intermediate", "advanced"):
+            assert report.per_discipline_level[(discipline, level)] >= 4
+    assert _resource_count(settings) == report.n_resources
+
+
+def test_seed_idempotent(seeded):
+    tmp_path, settings, report = seeded
+    report2 = seed_kb(settings, embedding_fn=FakeEmbeddings())
+    assert report2.n_resources == 0
+    assert _resource_count(settings) == report.n_resources
+
+
+def test_all_seeded_resources_approved(seeded):
+    tmp_path, settings, report = seeded
+    engine = build_engine(settings)
+    with Session(engine) as db:
+        statuses = set(db.execute(select(Resource.status)).scalars().all())
+        assert statuses == {"approved"}
+
+
+def test_seed_reset_clears_then_reseeds(seeded):
+    tmp_path, settings, report = seeded
+    report2 = seed_kb(settings, reset=True, embedding_fn=FakeEmbeddings())
+    assert report2.n_resources == report.n_resources
+    assert _resource_count(settings) == report.n_resources

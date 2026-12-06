@@ -1,0 +1,16 @@
+# AI Learning Copilot — default configuration (environment variables override).
+llm_provider: qwen
+llm_base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+llm_model: qwen-plus
+llm_fallback_providers: [glm, nvidia, gemini]
+embedding_device: auto
+db_path: data/app.db
+chroma_path: chroma_db
+abstain_threshold: 0.30
+rec_weights:
+  P: 0.4
+  K: 0.4
+  D: 0.2
+quiz_level_thresholds:
+  advanced: 0.8
+  intermediate: 0.5

@@ -1,0 +1,208 @@
+"""Teacher endpoints: resource upload, listing, review/approval."""
+from pathlib import Path
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from app.api.deps import get_db
+from app.config import PROJECT_ROOT
+from app.db import crud
+from app.db.models import Resource
+from app.ingestion.chunker import chunk_text
+from app.ingestion.parsers import SUPPORTED_EXTENSIONS, IngestionError, parse_document
+from app.kb.tags import validate_tags
+from app.security import require_role
+
+router = APIRouter(tags=["kb-admin"])
+
+
+def _resource_dict(r: Resource) -> dict:
+    return {
+        "id": r.id,
+        "title": r.title,
+        "discipline": r.discipline,
+        "level": r.level,
+        "knowledge_points": r.knowledge_points,
+        "resource_type": r.resource_type,
+        "source": r.source,
+        "status": r.status,
+        "review_note": r.review_note,
+        "chunk_count": r.chunk_count,
+        "uploaded_by": r.uploaded_by,
+    }
+
+
+@router.get("/resources")
+def list_resources(
+    discipline: str | None = None,
+    status: str | None = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    rows = crud.list_resources(db, status=status, discipline=discipline)
+    return [_resource_dict(r) for r in rows]
+
+
+@router.post("/resources/upload")
+async def upload_resource(
+    file: UploadFile = File(...),
+    title: str = Form(...),
+    discipline: str = Form(...),
+    level: str = Form(...),
+    knowledge_points: str = Form(...),
+    resource_type: str = Form("document"),
+    source: str = Form(""),
+    request: Request = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    kps = [kp.strip() for kp in knowledge_points.split(",") if kp.strip()]
+    if not kps:
+        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
+    ok, errors, warnings = validate_tags(discipline, level, kps)
+    if not ok:
+        raise HTTPException(status_code=400, detail="; ".join(errors))
+    suffix = Path(file.filename or "upload").suffix.lower()
+    if suffix not in SUPPORTED_EXTENSIONS:
+        raise HTTPException(status_code=400, detail=f"Unsupported file type '{suffix}'")
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Empty file")
+
+    resource = Resource(
+        title=title,
+        discipline=discipline,
+        level=level,
+        knowledge_points=kps,
+        resource_type=resource_type,
+        source=source,
+        status="pending",
+        uploaded_by=user["username"],
+    )
+    db.add(resource)
+    db.flush()
+    upload_dir = PROJECT_ROOT / "data" / "uploaded"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    save_path = upload_dir / f"{resource.id}{suffix}"
+    save_path.write_bytes(content)
+    try:
+        parse_document(save_path)
+    except IngestionError as exc:
+        save_path.unlink(missing_ok=True)
+        db.rollback()
+        raise HTTPException(status_code=400, detail=str(exc))
+    resource.file_path = str(save_path.relative_to(PROJECT_ROOT))
+    crud.add_activity_log(db, user["username"], "resource_upload", {"title": title})
+    db.commit()
+    return _resource_dict(resource)
+
+
+class ReviewRequest(BaseModel):
+    status: str
+    note: str | None = None
+
+
+class EditRequest(BaseModel):
+    title: str | None = None
+    discipline: str | None = None
+    level: str | None = None
+    knowledge_points: list[str] | None = None
+    resource_type: str | None = None
+    source: str | None = None
+
+
+@router.patch("/resources/{resource_id}")
+def edit_resource(
+    resource_id: int,
+    body: EditRequest,
+    request: Request = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    """Tag editing: update metadata; approved resources are re-indexed with new tags."""
+    resource = db.get(Resource, resource_id)
+    if resource is None:
+        raise HTTPException(status_code=404, detail="Resource not found")
+    discipline = body.discipline or resource.discipline
+    level = body.level or resource.level
+    kps = body.knowledge_points if body.knowledge_points is not None else resource.knowledge_points
+    if not kps:
+        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
+    ok, errors, _ = validate_tags(discipline, level, kps)
+    if not ok:
+        raise HTTPException(status_code=400, detail="; ".join(errors))
+    resource.discipline = discipline
+    resource.level = level
+    resource.knowledge_points = list(kps)
+    if body.title is not None:
+        resource.title = body.title
+    if body.resource_type is not None:
+        resource.resource_type = body.resource_type
+    if body.source is not None:
+        resource.source = body.source
+    if resource.status == "approved":
+        try:
+            text = parse_document(PROJECT_ROOT / resource.file_path)
+            chunks = chunk_text(text)
+            request.app.state.store.delete_resource(resource_id)
+            request.app.state.store.add_chunks(
+                resource.id, resource.title, resource.discipline,
+                resource.level, resource.knowledge_points, "approved", chunks,
+            )
+            resource.chunk_count = len(chunks)
+        except Exception as exc:  # noqa: BLE001 — revert tags on re-index failure
+            db.rollback()
+            raise HTTPException(status_code=500, detail=f"Re-indexing failed: {exc}")
+    crud.add_activity_log(
+        db, user["username"], "resource_edit",
+        {"resource_id": resource_id, "discipline": discipline, "level": level},
+    )
+    db.commit()
+    return _resource_dict(resource)
+
+
+@router.post("/resources/{resource_id}/review")
+def review_resource(
+    resource_id: int,
+    body: ReviewRequest,
+    request: Request = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    if body.status not in ("approved", "rejected"):
+        raise HTTPException(status_code=400, detail="status must be 'approved' or 'rejected'")
+    resource = db.get(Resource, resource_id)
+    if resource is None:
+        raise HTTPException(status_code=404, detail="Resource not found")
+    crud.set_resource_status(db, resource_id, body.status, note=body.note)
+    db.commit()
+    if body.status == "rejected":
+        # Remove any previously indexed chunks so a rejected resource is
+        # never retrieved or cited.
+        request.app.state.store.delete_resource(resource_id)
+    else:  # approved
+        try:
+            text = parse_document(PROJECT_ROOT / resource.file_path)
+            chunks = chunk_text(text)
+            # Re-index cleanly: delete first so stale/orphan chunks from a
+            # previous approval never survive.
+            request.app.state.store.delete_resource(resource_id)
+            request.app.state.store.add_chunks(
+                resource.id, resource.title, resource.discipline,
+                resource.level, resource.knowledge_points, "approved", chunks,
+            )
+            resource.chunk_count = len(chunks)
+            db.commit()
+        except Exception as exc:  # noqa: BLE001 — revert to pending on any indexing failure
+            crud.set_resource_status(
+                db, resource_id, "pending", note=f"indexing failed: {exc}"
+            )
+            db.commit()
+            raise HTTPException(status_code=500, detail=f"Indexing failed: {exc}")
+    crud.add_activity_log(
+        db, user["username"], "resource_review",
+        {"resource_id": resource_id, "status": body.status},
+    )
+    db.commit()
+    return _resource_dict(db.get(Resource, resource_id))

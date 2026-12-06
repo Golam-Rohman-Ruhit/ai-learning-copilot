@@ -1,0 +1,27 @@
+# Course knowledge-base tag dictionary — pilot disciplines (2 of 4 planned groups).
+# Adding a discipline here automatically extends the schema (4-group extension reserved).
+meteorology-geoscience:
+  foundation:
+    - atmosphere-basics
+    - weather-observation
+    - climate-zones
+  intermediate:
+    - atmospheric-physics
+    - synoptic-patterns
+    - numerical-prediction-basics
+  advanced:
+    - ensemble-forecasting
+    - radar-satellite-analysis
+information-engineering:
+  foundation:
+    - python-basics
+    - data-structures
+    - intro-to-ai
+  intermediate:
+    - machine-learning-basics
+    - neural-networks
+    - data-preprocessing
+  advanced:
+    - transformers
+    - rag-systems
+    - model-evaluation
