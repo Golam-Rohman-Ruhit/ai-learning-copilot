@@ -1,0 +1,240 @@
+"""API tests — the Experiment C functional test suite (10+ cases)."""
+import pytest
+from fastapi.testclient import TestClient
+
+from app.config import Settings
+from tests.fakes import FakeEmbeddings
+
+
+class FakeLLM:
+    def __init__(self, answer="Answer citing [1]."):
+        self.answer = answer
+        self.calls = []
+
+    def __call__(self, messages):
+        self.calls.append(messages)
+        return self.answer
+
+
+@pytest.fixture
+def app(tmp_path, monkeypatch):
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
+    monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
+    monkeypatch.setenv("SECRET_KEY", "test-secret")
+    settings = Settings()
+    from app.main import create_app
+
+    return create_app(settings=settings, store=None, embedding_fn=FakeEmbeddings(), llm=FakeLLM())
+
+
+@pytest.fixture
+def client(app):
+    with TestClient(app) as c:
+        yield c
+
+
+def login(client, username):
+    response = client.post("/auth/login", json={"username": username})
+    assert response.status_code == 200
+    return response.json()["token"]
+
+
+def student_headers(client, name="stu1"):
+    return {"Authorization": f"Bearer {login(client, name)}"}
+
+
+def teacher_headers(client, name="teacher_ann"):
+    return {"Authorization": f"Bearer {login(client, name)}"}
+
+
+def upload(client, headers, content=b"alpha weather systems explained", title="T1", **extra):
+    data = {
+        "title": title,
+        "discipline": extra.get("discipline", "meteorology-geoscience"),
+        "level": extra.get("level", "foundation"),
+        "knowledge_points": extra.get("knowledge_points", "atmosphere-basics"),
+        "resource_type": extra.get("resource_type", "lecture"),
+        "source": extra.get("source", "teacher"),
+    }
+    return client.post(
+        "/resources/upload",
+        headers=headers,
+        files={"file": ("notes.txt", content, "text/plain")},
+        data=data,
+    )
+
+
+def test_login_creates_student(client):
+    token = login(client, "stu1")
+    assert token
+    response = client.get("/profile", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 404  # no profile yet, but authenticated
+
+
+def test_login_teacher_role(client):
+    token = login(client, "teacher_ann")
+    response = client.get("/logs", headers={"Authorization": f"Bearer {token}"})
+    assert response.status_code == 200  # teacher role granted
+
+
+def test_upload_requires_teacher(client):
+    response = upload(client, student_headers(client))
+    assert response.status_code == 403
+
+
+def test_upload_invalid_tags_rejected(client):
+    response = upload(client, teacher_headers(client), discipline="chemistry")
+    assert response.status_code == 400
+
+
+def test_upload_empty_kps_rejected(client):
+    response = upload(client, teacher_headers(client), knowledge_points=" , ")
+    assert response.status_code == 400
+
+
+def test_upload_pending_not_searchable_then_approved_searchable(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Weather Notes")
+    assert up.status_code == 200
+    resource_id = up.json()["id"]
+    assert up.json()["status"] == "pending"
+
+    ask = client.get(
+        "/qa/ask",
+        params={"question": "alpha question", "discipline": "meteorology-geoscience"},
+        headers=student_headers(client),
+    )
+    assert ask.status_code == 200
+    assert ask.json()["abstained"] is True  # pending resource not in store
+
+    review = client.post(
+        f"/resources/{resource_id}/review",
+        json={"status": "approved", "note": "ok"},
+        headers=headers,
+    )
+    assert review.status_code == 200
+    assert review.json()["status"] == "approved"
+
+    ask2 = client.get(
+        "/qa/ask",
+        params={"question": "alpha question", "discipline": "meteorology-geoscience"},
+        headers=student_headers(client),
+    )
+    assert ask2.status_code == 200
+    body = ask2.json()
+    assert body["abstained"] is False
+    assert body["citations"], "approved resource must be cited"
+
+
+def test_qa_abstains_no_kb(client):
+    response = client.get(
+        "/qa/ask",
+        params={"question": "anything", "discipline": "meteorology-geoscience"},
+        headers=student_headers(client),
+    )
+    assert response.status_code == 200
+    assert response.json()["abstained"] is True
+
+
+def test_quiz_submit_updates_profile(client):
+    headers = student_headers(client)
+    questions = client.get(
+        "/quiz/questions", params={"discipline": "information-engineering"}, headers=headers
+    ).json()
+    assert questions
+    from app.profile.quiz import _load_full_questions
+
+    full = [q for q in _load_full_questions() if q["discipline"] == "information-engineering"]
+    answers = [
+        {"question_id": q["id"], "selected_index": q["correct_index"]} for q in full
+    ]
+    response = client.post(
+        "/quiz/submit",
+        json={"discipline": "information-engineering", "goals": ["learn AI"], "answers": answers},
+        headers=headers,
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["level"] == "advanced"
+    assert body["score"] == pytest.approx(1.0)
+
+    profile = client.get("/profile", headers=headers)
+    assert profile.status_code == 200
+    assert profile.json()["level"] == "advanced"
+    assert profile.json()["discipline"] == "information-engineering"
+
+
+def test_recommendations_ranked(client):
+    headers = teacher_headers(client)
+    for title, kp in [
+        ("Weather Basics", "atmosphere-basics,weather-observation"),
+        ("Advanced Radar", "radar-satellite-analysis"),
+    ]:
+        up = upload(client, headers, title=title, knowledge_points=kp,
+                   level="foundation" if title == "Weather Basics" else "advanced")
+        assert up.status_code == 200
+        client.post(
+            f"/resources/{up.json()['id']}/review",
+            json={"status": "approved"}, headers=headers,
+        )
+    student = student_headers(client, "stu2")
+    client.post(
+        "/quiz/submit",
+        json={
+            "discipline": "meteorology-geoscience",
+            "goals": ["pass"],
+            "answers": [],  # no answers -> foundation + no weak points
+        },
+        headers=student,
+    )
+    recs = client.get("/recommendations", headers=student)
+    assert recs.status_code == 200
+    body = recs.json()
+    assert body
+    scores = [r["score"] for r in body]
+    assert scores == sorted(scores, reverse=True)
+    assert all("breakdown" in r for r in body)
+
+
+def test_task_complete_idempotent(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Task Resource")
+    rid = up.json()["id"]
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    student = student_headers(client, "stu3")
+    first = client.post("/tasks/complete", json={"resource_id": rid}, headers=student)
+    assert first.status_code == 200
+    assert first.json()["recorded"] is True
+    second = client.post("/tasks/complete", json={"resource_id": rid}, headers=student)
+    assert second.status_code == 200
+    assert second.json()["recorded"] is False
+
+
+def test_logs_teacher_only(client):
+    assert client.get("/logs", headers=student_headers(client)).status_code == 403
+    assert client.get("/logs", headers=teacher_headers(client)).status_code == 200
+
+
+def test_bad_token_401(client):
+    response = client.get("/profile", headers={"Authorization": "Bearer garbage"})
+    assert response.status_code == 401
+
+
+def test_review_reject_never_indexed(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Rejected Notes")
+    rid = up.json()["id"]
+    review = client.post(f"/resources/{rid}/review", json={"status": "rejected", "note": "wrong tags"}, headers=headers)
+    assert review.status_code == 200
+    ask = client.get(
+        "/qa/ask",
+        params={"question": "alpha question", "discipline": "meteorology-geoscience"},
+        headers=student_headers(client),
+    )
+    assert ask.json()["abstained"] is True
+
+
+def test_unauthenticated_401(client):
+    assert client.get("/profile").status_code == 401
+    assert client.get("/recommendations").status_code == 401
+    assert client.get("/logs").status_code == 401

@@ -180,6 +180,16 @@ def test_list_resources_filters(db):
     assert len(crud.list_resources(db, status="approved", discipline="meteorology-geoscience")) == 1
 
 
+def test_get_profile(db):
+    assert crud.get_profile(db, "nobody") is None
+    crud.upsert_profile(db, "alice", discipline="meteorology-geoscience", level="foundation",
+                        weak_points=["atmosphere-basics"], goals=[], quiz_score=0.5)
+    db.commit()
+    profile = crud.get_profile(db, "alice")
+    assert profile is not None
+    assert profile.discipline == "meteorology-geoscience"
+
+
 def test_build_engine_creates_db(tmp_path, monkeypatch):
     from app.config import Settings
     from app.db.session import build_engine, init_db

@@ -19,6 +19,7 @@ BUILTIN_DEFAULTS = {
     "rec_weights": {"P": 0.4, "K": 0.4, "D": 0.2},
     "quiz_level_thresholds": {"advanced": 0.8, "intermediate": 0.5},
     "llm_api_key": "",
+    "secret_key": "dev-secret-change-in-production",
 }
 
 
@@ -59,6 +60,9 @@ class Settings(BaseSettings):
     glm_api_key: str = Field(default="", validation_alias="GLM_API_KEY")
     nvidia_api_key: str = Field(default="", validation_alias="NVIDIA_API_KEY")
     gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
+    secret_key: str = Field(
+        default=DEFAULT_VALUES["secret_key"], validation_alias="SECRET_KEY"
+    )
 
     @property
     def has_llm_key(self) -> bool:

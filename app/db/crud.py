@@ -51,6 +51,12 @@ def upsert_profile(
     return profile
 
 
+def get_profile(db: Session, username: str) -> LearnerProfile | None:
+    return db.execute(
+        select(LearnerProfile).where(LearnerProfile.username == username)
+    ).scalar_one_or_none()
+
+
 def add_task_record(db: Session, username: str, resource_id: int, kind: str = "resource") -> bool:
     """Idempotently record task completion. Returns True if a new record was inserted."""
     exists = db.execute(

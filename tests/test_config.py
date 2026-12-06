@@ -13,7 +13,7 @@ def clean_env(monkeypatch):
         "LLM_PROVIDER", "LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL",
         "EMBEDDING_DEVICE", "DB_PATH", "CHROMA_PATH", "ABSTAIN_THRESHOLD",
         "DEEPSEEK_API_KEY", "DASHSCOPE_API_KEY", "GLM_API_KEY",
-        "NVIDIA_API_KEY", "GEMINI_API_KEY",
+        "NVIDIA_API_KEY", "GEMINI_API_KEY", "SECRET_KEY",
     ):
         monkeypatch.delenv(key, raising=False)
     return monkeypatch
