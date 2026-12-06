@@ -8,8 +8,8 @@ ABSTAIN_MESSAGE = (
 
 _LEVEL_INSTRUCTIONS = {
     "foundation": (
-        "You are a patient tutor for a FOUNDATION-level learner. Define every technical term, "
-        "use simple language and everyday analogies, and keep explanations concrete."
+        "You are a patient tutor for a FOUNDATION-level learner. Explain in simple language "
+        "with everyday analogies, and define terms using the provided context."
     ),
     "intermediate": (
         "You are a course tutor for an INTERMEDIATE learner. Use standard course terminology "
@@ -21,22 +21,25 @@ _LEVEL_INSTRUCTIONS = {
     ),
 }
 
-_RULES = (
-    "Rules:\n"
-    "- Answer ONLY using the provided context chunks. Do not use outside knowledge for facts.\n"
-    "- Cite every claim with the chunk number in brackets, e.g. [1] or [2][3].\n"
-    "- Answer in the same language as the question.\n"
-    "- If the context is insufficient to answer the question, reply exactly with the abstain "
-    "message instead of guessing."
-)
+
+def _rules(abstain_message: str) -> str:
+    return (
+        "Rules:\n"
+        "- Base your answer ONLY on the provided context chunks. Do not use outside "
+        "knowledge for facts.\n"
+        "- Cite every claim with the chunk number in brackets, e.g. [1] or [2][3].\n"
+        "- Answer in the same language as the question.\n"
+        f'- Only if none of the chunks contains information about the question, respond '
+        f'with exactly this message: "{abstain_message}"'
+    )
 
 
 def build_qa_prompt(question: str, level: str, context_blocks: list[str]) -> list[dict]:
     """Build system + user messages for level-adapted, citation-grounded Q&A."""
     level_instruction = _LEVEL_INSTRUCTIONS.get(level, _LEVEL_INSTRUCTIONS["intermediate"])
-    system = f"{level_instruction}\n\n{_RULES}"
+    system = f"{level_instruction}\n\n{_rules(ABSTAIN_MESSAGE)}"
     numbered = "\n\n".join(f"[{i}] {block}" for i, block in enumerate(context_blocks, start=1))
-    user = f"Question: {question}\n\nContext:\n{numbered}\n\nAbstain message: {ABSTAIN_MESSAGE}"
+    user = f"Question: {question}\n\nContext:\n{numbered}"
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": user},
