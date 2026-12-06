@@ -11,7 +11,7 @@ from app.api.deps import get_db
 from app.config import PROJECT_ROOT
 from app.db import crud
 from app.db.models import Resource
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
 from app.ingestion.chunker import chunk_with_pages
 from app.ingestion.parsers import (
@@ -177,6 +177,34 @@ def resource_file(
         raise HTTPException(status_code=404, detail="Source file missing")
     return FileResponse(path, media_type="application/octet-stream",
                         filename=f"{resource.title[:60]}{path.suffix}")
+
+
+@router.get("/kb/resource/{resource_id}/page/{page}/image")
+def resource_page_image(
+    resource_id: int,
+    page: int,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("student")),
+):
+    """Render an approved resource's PDF page as a PNG preview."""
+    resource = db.get(Resource, resource_id)
+    if resource is None or resource.status != "approved":
+        raise HTTPException(status_code=404, detail="Approved resource not found")
+    path = PROJECT_ROOT / resource.file_path
+    if path.suffix.lower() != ".pdf" or not path.exists():
+        raise HTTPException(status_code=404, detail="Preview available for PDF sources only")
+    try:
+        import pymupdf
+
+        doc = pymupdf.open(path)
+        if page < 1 or page > len(doc):
+            raise HTTPException(status_code=404, detail=f"Page {page} out of range")
+        pixmap = doc[page - 1].get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5))
+        return Response(content=pixmap.tobytes("png"), media_type="image/png")
+    except HTTPException:
+        raise
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=500, detail=f"Preview failed: {exc}")
 
 
 @router.post("/kb/reseed")

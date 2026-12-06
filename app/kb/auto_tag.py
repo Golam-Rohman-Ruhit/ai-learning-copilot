@@ -18,6 +18,11 @@ KEYWORD_MAP = {
         "data", "transformer", "attention", "training", "gradient",
         "embedding", "retrieval", "programming", "deep learning",
     ],
+    "mathematics": [
+        "theorem", "equation", "calculus", "derivative", "integral", "algebra",
+        "matrix", "vector space", "probability", "statistics", "function",
+        "proof", "geometry", "linear algebra", "differential equation",
+    ],
 }
 ADVANCED_KEYWORDS = [
     "transformer", "attention", "ensemble", "vorticity", "data assimilation",

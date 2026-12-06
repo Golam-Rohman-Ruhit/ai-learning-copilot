@@ -25,3 +25,16 @@ information-engineering:
     - transformers
     - rag-systems
     - model-evaluation
+mathematics:
+  foundation:
+    - algebra-basics
+    - precalculus
+    - statistics-basics
+  intermediate:
+    - calculus
+    - linear-algebra
+    - probability
+  advanced:
+    - real-analysis
+    - numerical-methods
+    - optimization
