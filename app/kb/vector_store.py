@@ -84,6 +84,8 @@ class VectorStore:
         """Index a resource's chunks. Returns the number of chunks added."""
         if not chunks:
             return 0
+        if not kps:
+            raise ValueError("kps must contain at least one knowledge point")
         ids = [f"r{resource_id}-c{i}" for i in range(len(chunks))]
         metadatas = [
             {

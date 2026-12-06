@@ -42,10 +42,18 @@ def _add(store, resource_id, title, discipline, level, status, texts):
         title=title,
         discipline=discipline,
         level=level,
-        kps=[],
+        kps=["atmosphere-basics"],
         status=status,
         chunks=texts,
     )
+
+
+def test_add_chunks_empty_kps_raises(store):
+    with pytest.raises(ValueError):
+        store.add_chunks(
+            resource_id=1, title="T", discipline="meteorology-geoscience",
+            level="foundation", kps=[], status="approved", chunks=["alpha text"],
+        )
 
 
 def test_add_and_search_roundtrip(store):
