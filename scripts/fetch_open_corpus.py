@@ -43,6 +43,22 @@ FIXED_SOURCES = [
      "advanced", ["neural-networks", "transformers"], "textbook",
      "Simon J.D. Prince — udlbook.github.io (CC BY-NC-ND 4.0)",
      "https://udlbook.github.io/udlbook/UDL.pdf"),
+    ("islr", "An Introduction to Statistical Learning (full text)", "information-engineering",
+     "intermediate", ["machine-learning-basics"], "textbook",
+     "James, Witten, Hastie, Tibshirani — statlearning.com (free official PDF)",
+     "https://www.statlearning.com/s/ISLR-Seventh-Printing.pdf"),
+    ("esl", "The Elements of Statistical Learning (full text)", "information-engineering",
+     "advanced", ["machine-learning-basics", "model-evaluation"], "textbook",
+     "Hastie, Tibshirani, Friedman — hastie.su.domains (free official PDF)",
+     "https://hastie.su.domains/Papers/ESLII.pdf"),
+    ("slp3", "Speech and Language Processing, 3rd ed. draft (full text)",
+     "information-engineering", "advanced", ["transformers", "rag-systems"], "textbook",
+     "Jurafsky & Martin — web.stanford.edu (free author-provided draft)",
+     "https://web.stanford.edu/~jurafsky/slp3/ed3book_jan72025.pdf"),
+    ("fpp3", "Forecasting: Principles and Practice, 3rd ed. (full text)",
+     "meteorology-geoscience", "intermediate", ["numerical-prediction-basics"], "textbook",
+     "Hyndman & Athanasopoulos — otexts.com/fpp3 (free official PDF)",
+     "https://otexts.com/fpp3/fpp3.pdf"),
 ]
 
 ARXIV_PAPERS = [
