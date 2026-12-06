@@ -13,6 +13,7 @@ from app.db import crud
 from app.db.models import Resource
 from app.ingestion.chunker import chunk_text
 from app.ingestion.parsers import SUPPORTED_EXTENSIONS, IngestionError, parse_document
+from app.kb.auto_tag import suggest_tags
 from app.kb.tags import validate_tags
 from app.security import require_role
 from scripts.seed_kb import SeedReport, load_manifests, seed_entries
@@ -49,32 +50,38 @@ def list_resources(
 
 @router.post("/resources/upload")
 async def upload_resource(
-    file: UploadFile = File(...),
+    file: UploadFile | None = File(None),
     title: str = Form(...),
-    discipline: str = Form(...),
-    level: str = Form(...),
-    knowledge_points: str = Form(...),
+    text: str = Form(""),
+    discipline: str = Form(""),
+    level: str = Form(""),
+    knowledge_points: str = Form(""),
     resource_type: str = Form("document"),
     source: str = Form(""),
+    auto_tag: bool = Form(False),
+    auto_approve: bool = Form(False),
     request: Request = None,
     db: Session = Depends(get_db),
     user: dict = Depends(require_role("teacher")),
 ):
-    kps = [kp.strip() for kp in knowledge_points.split(",") if kp.strip()]
-    if not kps:
-        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
-    ok, errors, warnings = validate_tags(discipline, level, kps)
-    if not ok:
-        raise HTTPException(status_code=400, detail="; ".join(errors))
-    suffix = Path(file.filename or "upload").suffix.lower()
-    if suffix not in SUPPORTED_EXTENSIONS:
-        raise HTTPException(status_code=400, detail=f"Unsupported file type '{suffix}'")
+    """Give it ANY document — a file OR pasted text. With auto_tag the system
+    suggests discipline/level/KPs from the content; with auto_approve it chunks
+    + indexes immediately."""
+    if file is None and not text.strip():
+        raise HTTPException(status_code=400, detail="Provide a file or text to upload")
+
+    if file is not None:
+        suffix = Path(file.filename or "upload").suffix.lower()
+        if suffix not in SUPPORTED_EXTENSIONS:
+            raise HTTPException(status_code=400, detail=f"Unsupported file type '{suffix}'")
+    else:
+        suffix = ".txt"
 
     resource = Resource(
         title=title,
         discipline=discipline,
         level=level,
-        knowledge_points=kps,
+        knowledge_points=[],
         resource_type=resource_type,
         source=source,
         status="pending",
@@ -85,23 +92,63 @@ async def upload_resource(
     upload_dir = PROJECT_ROOT / "data" / "uploaded"
     upload_dir.mkdir(parents=True, exist_ok=True)
     save_path = upload_dir / f"{resource.id}{suffix}"
-    # Stream to disk in 1 MB chunks — multi-GB uploads never enter RAM.
-    CHUNK_BYTES = 1024 * 1024
-    with save_path.open("wb") as out:
-        while chunk := await file.read(CHUNK_BYTES):
-            out.write(chunk)
+    if file is not None:
+        # Stream to disk in 1 MB chunks — multi-GB uploads never enter RAM.
+        CHUNK_BYTES = 1024 * 1024
+        with save_path.open("wb") as out:
+            while chunk := await file.read(CHUNK_BYTES):
+                out.write(chunk)
+    else:
+        save_path.write_text(text, encoding="utf-8")
     if save_path.stat().st_size == 0:
         save_path.unlink(missing_ok=True)
         db.rollback()
-        raise HTTPException(status_code=400, detail="Empty file")
+        raise HTTPException(status_code=400, detail="Empty content")
     try:
-        parse_document(save_path)
+        parsed = parse_document(save_path)
     except IngestionError as exc:
         save_path.unlink(missing_ok=True)
         db.rollback()
         raise HTTPException(status_code=400, detail=str(exc))
     resource.file_path = str(save_path.relative_to(PROJECT_ROOT))
-    crud.add_activity_log(db, user["username"], "resource_upload", {"title": title})
+
+    kps = [kp.strip() for kp in knowledge_points.split(",") if kp.strip()]
+    if auto_tag and not kps:
+        suggestion = suggest_tags(parsed, request.app.state.store)
+        if suggestion["discipline"] is None:
+            save_path.unlink(missing_ok=True)
+            db.rollback()
+            raise HTTPException(
+                status_code=400,
+                detail="Could not auto-tag this document — please set tags manually.",
+            )
+        discipline = suggestion["discipline"]
+        level = suggestion["level"]
+        kps = suggestion["knowledge_points"]
+    if not kps:
+        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
+    ok, errors, _ = validate_tags(discipline, level, kps)
+    if not ok:
+        save_path.unlink(missing_ok=True)
+        db.rollback()
+        raise HTTPException(status_code=400, detail="; ".join(errors))
+    resource.discipline = discipline
+    resource.level = level
+    resource.knowledge_points = kps
+
+    if auto_approve:
+        chunks = chunk_text(parsed)
+        request.app.state.store.delete_resource(resource.id)
+        request.app.state.store.add_chunks(
+            resource.id, resource.title, resource.discipline, resource.level,
+            resource.knowledge_points, "approved", chunks,
+        )
+        resource.status = "approved"
+        resource.chunk_count = len(chunks)
+    crud.add_activity_log(
+        db, user["username"], "resource_upload",
+        {"title": title, "auto_tag": auto_tag, "auto_approve": auto_approve},
+    )
     db.commit()
     return _resource_dict(resource)
 
