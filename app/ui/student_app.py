@@ -43,12 +43,12 @@ def render_ask():
     st.header("Ask a question")
     question = st.text_area("Your question", placeholder="e.g. Why does wind blow?")
     discipline = st.selectbox("Discipline", DISCIPLINES, key="ask_discipline")
-    col1, col2 = st.columns(2)
-    with col1:
-        level = st.selectbox("Level", LEVELS, key="ask_level")
-    with col2:
-        mode = st.selectbox("Mode", ["filtered", "baseline"], key="ask_mode",
-                            help="filtered = discipline/level tag-constrained RAG; baseline = plain vector RAG")
+    mode = st.selectbox(
+        "Mode", ["filtered", "baseline"], key="ask_mode",
+        help="filtered = discipline-constrained, level/weak-point ranked RAG; "
+             "baseline = plain vector RAG",
+    )
+    st.caption("Level adaptation is automatic — your profile level shapes the explanation.")
     if st.button("Ask", type="primary") and question.strip():
         with st.spinner("Thinking..."):
             with get_api() as api:
@@ -56,7 +56,6 @@ def render_ask():
                     response = api.get("/qa/ask", params={
                         "question": question,
                         "discipline": discipline,
-                        "level": level,
                         "mode": mode,
                     })
                     response.raise_for_status()

@@ -125,7 +125,7 @@ def test_kp_filter_merges_plain_hits_to_avoid_false_abstention():
     assert result.abstained is False
     assert result.evidence_score == pytest.approx((0.1 + 0.8) / 2)
     assert len(result.citations) == 2
-    assert result.citations[1].text_excerpt == "strong plain hit"
+    assert result.citations[0].text_excerpt == "strong plain hit"
 
 
 def test_kp_matched_hits_rank_first():
@@ -139,3 +139,18 @@ def test_kp_matched_hits_rank_first():
     )
     assert result.citations[0].text_excerpt == "kp matched"
     assert len(result.citations) == 3
+
+
+def test_level_filter_merges_discipline_wide_hits():
+    """An advanced student asking a basic question must still reach basic chunks."""
+    class LevelStore:
+        def search(self, query, discipline=None, level=None, kps=None, k=5, approved_only=True):
+            if level == "advanced":
+                return [_hit("advanced chunk", score=0.5, rid=1)]
+            return [_hit("foundation chunk with the answer", score=0.8, rid=2)]
+
+    llm = FakeLLM()
+    result = answer_question(LevelStore(), llm, "q", "meteorology-geoscience", "advanced")
+    assert result.abstained is False
+    assert result.evidence_score == pytest.approx((0.8 + 0.5) / 2)
+    assert result.citations[0].text_excerpt == "foundation chunk with the answer"
