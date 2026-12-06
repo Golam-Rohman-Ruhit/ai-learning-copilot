@@ -100,20 +100,23 @@ class VectorStore:
             return 0
         if not kps:
             raise ValueError("kps must contain at least one knowledge point")
-        ids = [f"r{resource_id}-c{i}" for i in range(len(chunks))]
-        metadatas = [
-            {
-                "resource_id": resource_id,
-                "title": title,
-                "discipline": discipline,
-                "level": level,
-                "kps": list(kps),
-                "status": status,
-                "chunk_index": i,
-            }
-            for i in range(len(chunks))
-        ]
-        self._collection.add(ids=ids, documents=chunks, metadatas=metadatas)
+        batch_size = 5000  # chromadb caps a single add at 5461 embeddings
+        for start in range(0, len(chunks), batch_size):
+            batch = chunks[start:start + batch_size]
+            ids = [f"r{resource_id}-c{start + i}" for i in range(len(batch))]
+            metadatas = [
+                {
+                    "resource_id": resource_id,
+                    "title": title,
+                    "discipline": discipline,
+                    "level": level,
+                    "kps": list(kps),
+                    "status": status,
+                    "chunk_index": start + i,
+                }
+                for i in range(len(batch))
+            ]
+            self._collection.add(ids=ids, documents=batch, metadatas=metadatas)
         return len(chunks)
 
     def search(
