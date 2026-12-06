@@ -253,3 +253,111 @@ def test_unauthenticated_401(client):
     assert client.get("/profile").status_code == 401
     assert client.get("/recommendations").status_code == 401
     assert client.get("/logs").status_code == 401
+
+
+def test_reject_after_approve_stops_serving_chunks(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Rejectable")
+    rid = up.json()["id"]
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    student = student_headers(client, "stu5")
+    ask = client.get(
+        "/qa/ask", params={"question": "alpha", "discipline": "meteorology-geoscience"},
+        headers=student,
+    )
+    assert ask.json()["abstained"] is False
+    client.post(f"/resources/{rid}/review", json={"status": "rejected", "note": "bad"}, headers=headers)
+    ask2 = client.get(
+        "/qa/ask", params={"question": "alpha", "discipline": "meteorology-geoscience"},
+        headers=student,
+    )
+    assert ask2.json()["abstained"] is True
+
+
+def test_reapprove_does_not_duplicate_chunks(client, app):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Twice Approved")
+    rid = up.json()["id"]
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    client.post(f"/resources/{rid}/review", json={"status": "rejected"}, headers=headers)
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    assert app.state.store.count() == 1  # one chunk, indexed once
+
+
+def test_cross_discipline_question_answered_for_profiled_student(client):
+    headers = teacher_headers(client)
+    up = upload(
+        client, headers, title="Code Notes",
+        discipline="information-engineering", level="foundation",
+        knowledge_points="python-basics",
+    )
+    rid = up.json()["id"]
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    student = student_headers(client, "stu7")
+    client.post(
+        "/quiz/submit",
+        json={"discipline": "meteorology-geoscience", "goals": [], "answers": []},
+        headers=student,
+    )
+    ask = client.get(
+        "/qa/ask", params={"question": "alpha question", "discipline": "information-engineering"},
+        headers=student,
+    )
+    assert ask.json()["abstained"] is False
+
+
+def test_teacher_cannot_use_student_endpoints(client):
+    headers = teacher_headers(client)
+    assert client.get("/profile", headers=headers).status_code == 403
+    assert client.get("/recommendations", headers=headers).status_code == 403
+    assert client.get("/tasks", headers=headers).status_code == 403
+    assert client.post("/tasks/complete", json={"resource_id": 1}, headers=headers).status_code == 403
+    assert client.get(
+        "/qa/ask", params={"question": "q", "discipline": "meteorology-geoscience"},
+        headers=headers,
+    ).status_code == 403
+    assert client.get(
+        "/quiz/questions", params={"discipline": "information-engineering"},
+        headers=headers,
+    ).status_code == 403
+    assert client.post(
+        "/quiz/submit", json={"discipline": "information-engineering", "answers": []},
+        headers=headers,
+    ).status_code == 403
+
+
+def test_edit_tags_reindexes(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Tag Editable")
+    rid = up.json()["id"]
+    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+    edit = client.patch(
+        f"/resources/{rid}",
+        json={"discipline": "information-engineering", "level": "foundation",
+              "knowledge_points": ["python-basics"]},
+        headers=headers,
+    )
+    assert edit.status_code == 200
+    student = student_headers(client, "stu8")
+    ask_new = client.get(
+        "/qa/ask", params={"question": "alpha", "discipline": "information-engineering"},
+        headers=student,
+    )
+    assert ask_new.json()["abstained"] is False
+    ask_old = client.get(
+        "/qa/ask", params={"question": "alpha", "discipline": "meteorology-geoscience"},
+        headers=student,
+    )
+    assert ask_old.json()["abstained"] is True  # old metadata gone
+
+
+def test_edit_invalid_tags_rejected(client):
+    headers = teacher_headers(client)
+    up = upload(client, headers, title="Edit Invalid")
+    rid = up.json()["id"]
+    edit = client.patch(
+        f"/resources/{rid}",
+        json={"discipline": "chemistry"},
+        headers=headers,
+    )
+    assert edit.status_code == 400

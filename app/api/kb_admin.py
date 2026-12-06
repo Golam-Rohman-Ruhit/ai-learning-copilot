@@ -103,6 +103,65 @@ class ReviewRequest(BaseModel):
     note: str | None = None
 
 
+class EditRequest(BaseModel):
+    title: str | None = None
+    discipline: str | None = None
+    level: str | None = None
+    knowledge_points: list[str] | None = None
+    resource_type: str | None = None
+    source: str | None = None
+
+
+@router.patch("/resources/{resource_id}")
+def edit_resource(
+    resource_id: int,
+    body: EditRequest,
+    request: Request = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    """Tag editing: update metadata; approved resources are re-indexed with new tags."""
+    resource = db.get(Resource, resource_id)
+    if resource is None:
+        raise HTTPException(status_code=404, detail="Resource not found")
+    discipline = body.discipline or resource.discipline
+    level = body.level or resource.level
+    kps = body.knowledge_points if body.knowledge_points is not None else resource.knowledge_points
+    if not kps:
+        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
+    ok, errors, _ = validate_tags(discipline, level, kps)
+    if not ok:
+        raise HTTPException(status_code=400, detail="; ".join(errors))
+    resource.discipline = discipline
+    resource.level = level
+    resource.knowledge_points = list(kps)
+    if body.title is not None:
+        resource.title = body.title
+    if body.resource_type is not None:
+        resource.resource_type = body.resource_type
+    if body.source is not None:
+        resource.source = body.source
+    if resource.status == "approved":
+        try:
+            text = parse_document(PROJECT_ROOT / resource.file_path)
+            chunks = chunk_text(text)
+            request.app.state.store.delete_resource(resource_id)
+            request.app.state.store.add_chunks(
+                resource.id, resource.title, resource.discipline,
+                resource.level, resource.knowledge_points, "approved", chunks,
+            )
+            resource.chunk_count = len(chunks)
+        except Exception as exc:  # noqa: BLE001 — revert tags on re-index failure
+            db.rollback()
+            raise HTTPException(status_code=500, detail=f"Re-indexing failed: {exc}")
+    crud.add_activity_log(
+        db, user["username"], "resource_edit",
+        {"resource_id": resource_id, "discipline": discipline, "level": level},
+    )
+    db.commit()
+    return _resource_dict(resource)
+
+
 @router.post("/resources/{resource_id}/review")
 def review_resource(
     resource_id: int,
@@ -118,10 +177,17 @@ def review_resource(
         raise HTTPException(status_code=404, detail="Resource not found")
     crud.set_resource_status(db, resource_id, body.status, note=body.note)
     db.commit()
-    if body.status == "approved":
+    if body.status == "rejected":
+        # Remove any previously indexed chunks so a rejected resource is
+        # never retrieved or cited.
+        request.app.state.store.delete_resource(resource_id)
+    else:  # approved
         try:
             text = parse_document(PROJECT_ROOT / resource.file_path)
             chunks = chunk_text(text)
+            # Re-index cleanly: delete first so stale/orphan chunks from a
+            # previous approval never survive.
+            request.app.state.store.delete_resource(resource_id)
             request.app.state.store.add_chunks(
                 resource.id, resource.title, resource.discipline,
                 resource.level, resource.knowledge_points, "approved", chunks,

@@ -96,10 +96,20 @@ def run_direct(settings, llm, testset: list[dict]) -> list[dict]:
 def run_rag(settings, llm, store, title_to_id, testset: list[dict], mode: str) -> list[dict]:
     rows = []
     for item in testset:
-        result = answer_question(
-            store, llm, item["question"], item["discipline"], item["level"], mode=mode,
-            settings=settings,
-        )
+        try:
+            result = answer_question(
+                store, llm, item["question"], item["discipline"], item["level"], mode=mode,
+                settings=settings,
+            )
+        except Exception as exc:  # noqa: BLE001 — retain failures, keep the run alive
+            rows.append({
+                "id": item["id"], "mode": mode, "abstained": False,
+                "answer": f"ERROR: {exc}", "citations": [], "evidence_score": None,
+                "latency_ms": None, "judged": "ERROR", "answerable": item["answerable"],
+                "gold_resources": item["gold_resources"], "recall_at_5": None,
+                "citation_accuracy": None,
+            })
+            continue
         cited_ids = [c.resource_id for c in result.citations]
         rows.append({
             "id": item["id"], "mode": mode, "abstained": result.abstained,
@@ -126,6 +136,9 @@ def run_rag(settings, llm, store, title_to_id, testset: list[dict], mode: str) -
                 if item["answerable"] and result.citations else None
             ),
         })
+        if len(rows) % 10 == 0:
+            partial = RESULTS_DIR / f"expA_{mode}.partial.json"
+            partial.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
     return rows
 
 

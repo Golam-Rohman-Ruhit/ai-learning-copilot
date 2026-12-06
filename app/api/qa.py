@@ -4,8 +4,9 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import get_db
 from app.db import crud
+from app.llm.client import LLMError
 from app.rag.generator import answer_question
-from app.security import get_current_user
+from app.security import require_role
 
 router = APIRouter(tags=["qa"])
 
@@ -18,7 +19,7 @@ def ask(
     mode: str = "filtered",
     request: Request = None,
     db: Session = Depends(get_db),
-    user: dict = Depends(get_current_user),
+    user: dict = Depends(require_role("student")),
 ):
     if not question.strip():
         raise HTTPException(status_code=400, detail="question is required")
@@ -26,16 +27,27 @@ def ask(
         mode = "filtered"
     profile = crud.get_profile(db, user["username"])
     effective_level = level or (profile.level if profile else "foundation")
-    result = answer_question(
-        request.app.state.store,
-        request.app.state.llm,
-        question,
-        discipline,
-        effective_level,
-        kps=profile.weak_points if profile else None,
-        mode=mode,
-        settings=request.app.state.settings,
+    # Weak-point filtering only applies when the question matches the profile's
+    # discipline — otherwise cross-discipline questions would wrongly abstain.
+    effective_kps = (
+        profile.weak_points if profile and profile.discipline == discipline else None
     )
+    try:
+        result = answer_question(
+            request.app.state.store,
+            request.app.state.llm,
+            question,
+            discipline,
+            effective_level,
+            kps=effective_kps,
+            mode=mode,
+            settings=request.app.state.settings,
+        )
+    except LLMError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"The assistant is not configured correctly: {exc}",
+        )
     citations = [
         {
             "resource_id": c.resource_id,

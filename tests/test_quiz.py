@@ -107,6 +107,22 @@ def test_weak_points_lowest_when_all_above_threshold():
     assert profile.weak_points == ["weather-observation"]
 
 
+def test_duplicate_answers_counted_once():
+    from app.profile.quiz import _load_full_questions
+
+    first = [q for q in _load_full_questions()
+             if q["discipline"] == "information-engineering"][0]
+    answers = [
+        {"question_id": first["id"], "selected_index": first["correct_index"]},
+        {"question_id": first["id"], "selected_index": first["correct_index"]},
+        {"question_id": first["id"], "selected_index": first["correct_index"]},
+    ]
+    result = score_quiz("information-engineering", answers)
+    total = len(get_quiz_questions("information-engineering"))
+    assert result.score == pytest.approx(1 / total)
+    assert result.per_kp_correct[first["knowledge_point"]] == 1
+
+
 def test_empty_quiz_returns_foundation():
     qr = QuizResult(score=0.0, per_kp_correct={}, per_kp_total={})
     profile = build_profile("alice", "meteorology-geoscience", ["pass"], qr)

@@ -21,6 +21,9 @@ logs/
 data/teacher_materials/*
 !data/teacher_materials/README.md
 
+# Auto-generated signing secret
+data/secret.key
+
 # Superpowers workspace (git-ignored scratch)
 .superpowers/
 

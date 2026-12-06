@@ -9,13 +9,13 @@ from app.db import crud
 from app.db.models import Resource, TaskRecord
 from app.profile.quiz import build_profile, get_quiz_questions, score_quiz
 from app.profile.recommender import recommend, update_profile_after_task
-from app.security import get_current_user
+from app.security import require_role
 
 router = APIRouter(tags=["quiz-profile"])
 
 
 @router.get("/quiz/questions")
-def questions(discipline: str, user: dict = Depends(get_current_user)):
+def questions(discipline: str, user: dict = Depends(require_role("student"))):
     return get_quiz_questions(discipline)
 
 
@@ -30,7 +30,7 @@ def submit(
     body: QuizSubmitRequest,
     request: Request = None,
     db: Session = Depends(get_db),
-    user: dict = Depends(get_current_user),
+    user: dict = Depends(require_role("student")),
 ):
     result = score_quiz(body.discipline, body.answers)
     profile = build_profile(
@@ -52,7 +52,7 @@ def submit(
 
 
 @router.get("/profile")
-def profile(db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+def profile(db: Session = Depends(get_db), user: dict = Depends(require_role("student"))):
     p = crud.get_profile(db, user["username"])
     if p is None:
         raise HTTPException(status_code=404, detail="No profile yet — take the diagnostic quiz first")
@@ -70,7 +70,7 @@ def profile(db: Session = Depends(get_db), user: dict = Depends(get_current_user
 def recommendations(
     request: Request = None,
     db: Session = Depends(get_db),
-    user: dict = Depends(get_current_user),
+    user: dict = Depends(require_role("student")),
 ):
     p = crud.get_profile(db, user["username"])
     if p is None:
@@ -92,7 +92,7 @@ def recommendations(
 
 
 @router.get("/tasks")
-def my_tasks(db: Session = Depends(get_db), user: dict = Depends(get_current_user)):
+def my_tasks(db: Session = Depends(get_db), user: dict = Depends(require_role("student"))):
     rows = db.execute(
         select(TaskRecord)
         .where(TaskRecord.username == user["username"])
@@ -119,7 +119,7 @@ class TaskCompleteRequest(BaseModel):
 def complete_task(
     body: TaskCompleteRequest,
     db: Session = Depends(get_db),
-    user: dict = Depends(get_current_user),
+    user: dict = Depends(require_role("student")),
 ):
     resource = db.get(Resource, body.resource_id)
     if resource is None or resource.status != "approved":

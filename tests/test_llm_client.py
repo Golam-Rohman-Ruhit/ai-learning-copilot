@@ -17,7 +17,7 @@ def clean_env(monkeypatch):
     monkeypatch.setattr("app.llm.client.sleep", lambda s: None)
     from app.config import Settings
 
-    return Settings()
+    return Settings(_env_file=None)
 
 
 def make_client(handler):
@@ -44,7 +44,7 @@ def test_generate_chat_success(clean_env, monkeypatch):
     monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
     from app.config import Settings
 
-    settings = Settings()
+    settings = Settings(_env_file=None)
 
     def handler(request):
         assert request.url.path.endswith("/chat/completions")
@@ -59,7 +59,7 @@ def test_retries_on_429(clean_env, monkeypatch):
     monkeypatch.setenv("DASHSCOPE_API_KEY", "sk-qwen")
     from app.config import Settings
 
-    settings = Settings()
+    settings = Settings(_env_file=None)
     attempts = {"n": 0}
 
     def handler(request):
@@ -76,7 +76,7 @@ def test_llm_error_on_401(clean_env, monkeypatch):
     monkeypatch.setenv("DASHSCOPE_API_KEY", "bad-key")
     from app.config import Settings
 
-    settings = Settings()
+    settings = Settings(_env_file=None)
 
     def handler(request):
         return httpx.Response(401, json={"error": "invalid key"})
@@ -92,7 +92,7 @@ def test_fallback_to_glm_when_qwen_down(clean_env, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "sk-gem")
     from app.config import Settings
 
-    settings = Settings()
+    settings = Settings(_env_file=None)
     hosts = []
 
     def handler(request):
@@ -112,7 +112,7 @@ def test_provider_without_key_is_skipped(clean_env, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "sk-gem")
     from app.config import Settings
 
-    settings = Settings()
+    settings = Settings(_env_file=None)
     hosts = []
 
     def handler(request):

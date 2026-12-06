@@ -62,5 +62,9 @@
   {"id": 61, "question": "Describe the plot of the novel Dream of the Red Chamber.", "discipline": "meteorology-geoscience", "level": "advanced", "answerable": false, "gold_resources": [], "gold_answer": ""},
   {"id": 62, "question": "What is the GDP of Mongolia in 2025?", "discipline": "information-engineering", "level": "foundation", "answerable": false, "gold_resources": [], "gold_answer": ""},
   {"id": 63, "question": "How does diesel engine fuel injection timing work?", "discipline": "meteorology-geoscience", "level": "intermediate", "answerable": false, "gold_resources": [], "gold_answer": ""},
-  {"id": 64, "question": "What is the optimal strategy for the game of Go?", "discipline": "information-engineering", "level": "advanced", "answerable": false, "gold_resources": [], "gold_answer": ""}
+  {"id": 64, "question": "What is the optimal strategy for the game of Go?", "discipline": "information-engineering", "level": "advanced", "answerable": false, "gold_resources": [], "gold_answer": ""},
+  {"id": 65, "question": "相对湿度是如何定义的？", "discipline": "meteorology-geoscience", "level": "foundation", "answerable": true, "gold_resources": ["Humidity and Water Vapour"], "gold_answer": "实际水汽压与饱和水汽压之比，以百分比表示。"},
+  {"id": 66, "question": "什么是过拟合？", "discipline": "information-engineering", "level": "foundation", "answerable": true, "gold_resources": ["Introduction to Artificial Intelligence"], "gold_answer": "模型记住了训练数据，但对未见过的数据泛化能力差。"},
+  {"id": 67, "question": "为什么雷达反射率与粒子直径的六次方成正比？", "discipline": "meteorology-geoscience", "level": "advanced", "answerable": true, "gold_resources": ["Radar Meteorology"], "gold_answer": "在瑞利散射区域，后向散射与直径的六次方成正比（雷达方程）。"},
+  {"id": 68, "question": "监督学习和无监督学习有什么区别？", "discipline": "information-engineering", "level": "foundation", "answerable": true, "gold_resources": ["Introduction to Artificial Intelligence"], "gold_answer": "监督学习使用带标签的样本；无监督学习在没有标签的数据中发现结构。"}
 ]

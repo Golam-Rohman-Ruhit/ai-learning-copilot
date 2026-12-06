@@ -7,6 +7,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
+# Marker value meaning "no secret configured" — never used for actual signing.
+DEV_DEFAULT_SECRET = "dev-secret-change-in-production"
+
 BUILTIN_DEFAULTS = {
     "llm_provider": "qwen",
     "llm_base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
@@ -19,7 +22,7 @@ BUILTIN_DEFAULTS = {
     "rec_weights": {"P": 0.4, "K": 0.4, "D": 0.2},
     "quiz_level_thresholds": {"advanced": 0.8, "intermediate": 0.5},
     "llm_api_key": "",
-    "secret_key": "dev-secret-change-in-production",
+    "secret_key": DEV_DEFAULT_SECRET,
 }
 
 

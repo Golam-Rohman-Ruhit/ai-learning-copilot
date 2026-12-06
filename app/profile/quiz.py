@@ -49,10 +49,13 @@ def score_quiz(discipline: str, answers: list[dict]) -> QuizResult:
     for q in questions:
         kp = q["knowledge_point"]
         per_kp_total[kp] = per_kp_total.get(kp, 0) + 1
+    seen: set[int] = set()
     for answer in answers:
-        q = by_id.get(answer.get("question_id"))
-        if q is None:
+        qid = answer.get("question_id")
+        q = by_id.get(qid)
+        if q is None or qid in seen:
             continue
+        seen.add(qid)
         if answer.get("selected_index") == q["correct_index"]:
             n_correct += 1
             kp = q["knowledge_point"]

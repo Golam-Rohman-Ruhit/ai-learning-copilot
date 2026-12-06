@@ -131,6 +131,24 @@ def render_review():
                     _review_action(resource["id"], "rejected", note)
 
 
+def _save_edit(resource_id: int, title: str, discipline: str, level: str, kps: list[str]):
+    with get_api() as api:
+        try:
+            response = api.patch(
+                f"/resources/{resource_id}",
+                json={"title": title, "discipline": discipline, "level": level,
+                      "knowledge_points": kps},
+            )
+        except httpx.HTTPError as exc:
+            st.error(f"Backend error: {exc}")
+            return
+    if response.status_code != 200:
+        st.error(f"{response.status_code}: {response.json().get('detail')}")
+        return
+    st.toast("Tags updated — re-indexed.")
+    st.rerun()
+
+
 def render_resources():
     st.header("All resources")
     discipline = st.selectbox("Filter by discipline", ["(all)"] + DISCIPLINES, key="res_discipline")
@@ -147,7 +165,32 @@ def render_resources():
         except httpx.HTTPError as exc:
             st.error(f"Backend error: {exc}")
             return
-    st.dataframe(response.json(), use_container_width=True)
+    resources = response.json()
+    st.dataframe(resources, use_container_width=True)
+    st.subheader("Tag editing")
+    selected_title = st.selectbox("Resource to edit", [r["title"] for r in resources])
+    if selected_title:
+        resource = next(r for r in resources if r["title"] == selected_title)
+        with st.expander(f"Edit tags — {resource['title']} (id {resource['id']})"):
+            new_title = st.text_input("Title", value=resource["title"], key=f"edit_title_{resource['id']}")
+            new_discipline = st.selectbox(
+                "Discipline", DISCIPLINES,
+                index=DISCIPLINES.index(resource["discipline"]) if resource["discipline"] in DISCIPLINES else 0,
+                key=f"edit_disc_{resource['id']}",
+            )
+            new_level = st.selectbox(
+                "Level", LEVELS,
+                index=LEVELS.index(resource["level"]) if resource["level"] in LEVELS else 0,
+                key=f"edit_level_{resource['id']}",
+            )
+            allowed_kps = TAG_DICT.get(new_discipline, {}).get(new_level, [])
+            new_kps = st.multiselect(
+                "Knowledge points", options=allowed_kps,
+                default=[kp for kp in resource["knowledge_points"] if kp in allowed_kps],
+                key=f"edit_kps_{resource['id']}",
+            )
+            if st.button("Save changes", key=f"save_{resource['id']}", type="primary"):
+                _save_edit(resource["id"], new_title, new_discipline, new_level, new_kps)
 
 
 def render_logs():
