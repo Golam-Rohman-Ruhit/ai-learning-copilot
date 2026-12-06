@@ -33,3 +33,7 @@ data/open_corpus/*
 
 # IDE
 .idea/
+
+# Tunnel credentials (secrets)
+.cloudflared/
+cloudflared.exe
