@@ -23,8 +23,6 @@ BUILTIN_DEFAULTS = {
     "quiz_level_thresholds": {"advanced": 0.8, "intermediate": 0.5},
     "llm_api_key": "",
     "secret_key": DEV_DEFAULT_SECRET,
-    "rate_limit_per_minute": 30,
-    "teacher_access_code": "",
 }
 
 
@@ -67,12 +65,6 @@ class Settings(BaseSettings):
     gemini_api_key: str = Field(default="", validation_alias="GEMINI_API_KEY")
     secret_key: str = Field(
         default=DEFAULT_VALUES["secret_key"], validation_alias="SECRET_KEY"
-    )
-    rate_limit_per_minute: int = Field(
-        default=DEFAULT_VALUES["rate_limit_per_minute"], validation_alias="RATE_LIMIT_PER_MINUTE"
-    )
-    teacher_access_code: str = Field(
-        default=DEFAULT_VALUES["teacher_access_code"], validation_alias="TEACHER_ACCESS_CODE"
     )
 
     @property

@@ -24,10 +24,6 @@ data/teacher_materials/*
 # Auto-generated signing secret
 data/secret.key
 
-# Downloaded open-license corpus (large PDFs stay local; manifest is committed)
-data/open_corpus/*
-!data/open_corpus/manifest.json
-
 # Superpowers workspace (git-ignored scratch)
 .superpowers/
 

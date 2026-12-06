@@ -1,4 +1,0 @@
-# Hide Streamlit's own cloud "Deploy" button — this project runs locally;
-# teacher resource upload lives inside the app's sidebar, not in this menu.
-[client]
-toolbarMode = "viewer"
