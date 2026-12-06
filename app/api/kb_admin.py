@@ -5,6 +5,8 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from sqlalchemy import select
+
 from app.api.deps import get_db
 from app.config import PROJECT_ROOT
 from app.db import crud
@@ -13,6 +15,7 @@ from app.ingestion.chunker import chunk_text
 from app.ingestion.parsers import SUPPORTED_EXTENSIONS, IngestionError, parse_document
 from app.kb.tags import validate_tags
 from app.security import require_role
+from scripts.seed_kb import SeedReport, load_manifests, seed_entries
 
 router = APIRouter(tags=["kb-admin"])
 
@@ -66,9 +69,6 @@ async def upload_resource(
     suffix = Path(file.filename or "upload").suffix.lower()
     if suffix not in SUPPORTED_EXTENSIONS:
         raise HTTPException(status_code=400, detail=f"Unsupported file type '{suffix}'")
-    content = await file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="Empty file")
 
     resource = Resource(
         title=title,
@@ -85,7 +85,15 @@ async def upload_resource(
     upload_dir = PROJECT_ROOT / "data" / "uploaded"
     upload_dir.mkdir(parents=True, exist_ok=True)
     save_path = upload_dir / f"{resource.id}{suffix}"
-    save_path.write_bytes(content)
+    # Stream to disk in 1 MB chunks — multi-GB uploads never enter RAM.
+    CHUNK_BYTES = 1024 * 1024
+    with save_path.open("wb") as out:
+        while chunk := await file.read(CHUNK_BYTES):
+            out.write(chunk)
+    if save_path.stat().st_size == 0:
+        save_path.unlink(missing_ok=True)
+        db.rollback()
+        raise HTTPException(status_code=400, detail="Empty file")
     try:
         parse_document(save_path)
     except IngestionError as exc:
@@ -96,6 +104,25 @@ async def upload_resource(
     crud.add_activity_log(db, user["username"], "resource_upload", {"title": title})
     db.commit()
     return _resource_dict(resource)
+
+
+@router.post("/kb/reseed")
+def reseed(
+    request: Request = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    """One-click batch import: index everything in the seed/open-corpus/teacher
+    manifests that is not already in the KB. Idempotent."""
+    existing_titles = {r.title for r in db.execute(select(Resource)).scalars().all()}
+    report = seed_entries(db, request.app.state.store, load_manifests(), existing_titles, SeedReport())
+    db.commit()
+    return {
+        "n_resources": report.n_resources,
+        "n_cases": report.n_cases,
+        "n_chunks": report.n_chunks,
+        "n_skipped": report.n_skipped,
+    }
 
 
 class ReviewRequest(BaseModel):

@@ -84,6 +84,32 @@ def render_upload():
         st.success(f"Uploaded — status **pending** (resource id {response.json()['id']})")
 
 
+def render_batch_import():
+    st.header("Batch import (books & papers)")
+    st.caption(
+        "Drop files + a manifest.json into `data/teacher_materials/` (or add open "
+        "corpus entries), then click below. New resources are indexed automatically; "
+        "existing titles are skipped (idempotent)."
+    )
+    if st.button("Import all batch materials", type="primary"):
+        with st.spinner("Parsing, chunking and embedding (GPU-accelerated)..."):
+            with get_api() as api:
+                try:
+                    response = api.post("/kb/reseed")
+                except httpx.HTTPError as exc:
+                    st.error(f"Backend error: {exc}")
+                    return
+        if response.status_code != 200:
+            st.error(f"{response.status_code}: {response.json().get('detail')}")
+            return
+        body = response.json()
+        st.success(
+            f"Imported {body['n_resources']} resources "
+            f"({body['n_cases']} case tasks, {body['n_chunks']} chunks), "
+            f"skipped {body['n_skipped']} invalid entries."
+        )
+
+
 def _review_action(resource_id: int, status: str, note: str):
     with get_api() as api:
         try:
@@ -222,13 +248,14 @@ def main():
         return
     with st.sidebar:
         st.markdown(f"👤 **{st.session_state.get('username')}** (teacher)")
-        page = st.radio("Go to", ["Upload", "Review queue", "All resources", "Logs"])
+        page = st.radio("Go to", ["Upload", "Batch import", "Review queue", "All resources", "Logs"])
         if st.button("Log out"):
             for key in ("token", "username"):
                 st.session_state.pop(key, None)
             st.rerun()
     pages = {
         "Upload": render_upload,
+        "Batch import": render_batch_import,
         "Review queue": render_review,
         "All resources": render_resources,
         "Logs": render_logs,

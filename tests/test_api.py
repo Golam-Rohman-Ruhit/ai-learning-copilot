@@ -249,6 +249,45 @@ def test_review_reject_never_indexed(client):
     assert ask.json()["abstained"] is True
 
 
+def test_upload_streams_large_file(client):
+    """Large uploads (>1GB supported) must stream to disk, not blow up RAM."""
+    headers = teacher_headers(client)
+    content = b"alpha streamed content " * 50000  # ~1.1 MB
+    response = client.post(
+        "/resources/upload",
+        headers=headers,
+        files={"file": ("big_notes.txt", content, "text/plain")},
+        data={
+            "title": "Big Streamed File", "discipline": "meteorology-geoscience",
+            "level": "foundation", "knowledge_points": "atmosphere-basics",
+            "resource_type": "lecture", "source": "test",
+        },
+    )
+    assert response.status_code == 200
+    import os
+
+    saved = os.path.join(os.path.dirname(os.path.abspath("app")), "data", "uploaded",
+                         f"{response.json()['id']}.txt")
+    assert os.path.exists(saved)
+    assert os.path.getsize(saved) == len(content)
+
+
+def test_batch_reseed_endpoint(client):
+    headers = teacher_headers(client)
+    response = client.post("/kb/reseed", headers=headers)
+    assert response.status_code == 200
+    body = response.json()
+    assert body["n_resources"] >= 30
+    second = client.post("/kb/reseed", headers=headers)
+    assert second.status_code == 200
+    assert second.json()["n_resources"] == 0  # idempotent
+
+
+def test_batch_reseed_teacher_only(client):
+    response = client.post("/kb/reseed", headers=student_headers(client, "stu9"))
+    assert response.status_code == 403
+
+
 def test_unauthenticated_401(client):
     assert client.get("/profile").status_code == 401
     assert client.get("/recommendations").status_code == 401
