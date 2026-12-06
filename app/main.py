@@ -8,6 +8,7 @@ from app.api import auth, kb_admin, logs, qa, quiz_profile
 from app.config import Settings
 from app.db.session import build_engine, init_db
 from app.kb.vector_store import VectorStore
+from app.ratelimit import SlidingWindowLimiter, make_rate_limit_middleware
 from app.security import make_serializer
 
 
@@ -36,6 +37,9 @@ def create_app(
     app.state.store = store
     app.state.llm = llm
     app.state.serializer = make_serializer(settings)
+
+    limiter = SlidingWindowLimiter(max_requests=settings.rate_limit_per_minute)
+    app.middleware("http")(make_rate_limit_middleware(limiter))
 
     app.include_router(auth.router)
     app.include_router(qa.router)
