@@ -36,6 +36,14 @@ class SeedReport:
     per_discipline_level: Counter = field(default_factory=Counter)
 
 
+def _project_relative_path(path: Path) -> str:
+    """Store paths the download endpoint can resolve: relative to PROJECT_ROOT."""
+    try:
+        return str(path.relative_to(PROJECT_ROOT))
+    except ValueError:
+        return str(path)
+
+
 def open_corpus_dir() -> Path:
     """Corpus location — CORPUS_DIR env can point at any large drive."""
     configured = Settings().corpus_dir
@@ -86,7 +94,7 @@ def seed_entries(db: Session, store, entries: list[dict], existing_titles: set[s
             knowledge_points=entry["knowledge_points"],
             resource_type=entry.get("resource_type", "document"),
             source=entry.get("source", ""),
-            file_path=entry["file"],
+            file_path=_project_relative_path(file_path),
             status="approved",
             chunk_count=len(chunks),
             uploaded_by="seed",

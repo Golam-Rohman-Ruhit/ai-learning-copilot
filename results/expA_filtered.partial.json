@@ -1478,5 +1478,733 @@
     ],
     "recall_at_5": 0.0,
     "citation_accuracy": 0.0
+  },
+  {
+    "id": 41,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "The provided materials give a clear reason for this practice. Chunk [2] states: \"Fit scalers on the training set only, then apply to validation and test — otherwise the test data leaks into training.\" \n\nIn short, scalers (such as standardization or min-max scalers) compute statistics like mean, standard deviation, or min/max values. If you fit those statistics using validation or test data, those values become part of the training signal, allowing test information to indirectly influence the model. This causes data leakage, resulting in artificially inflated performance metrics and unreliable evaluation of how the model will generalize to truly unseen data. The correct workflow is to fit the scaler once on the training set, then apply that same transformation to validation and test sets, ensuring that no future or external data contaminates the training process.",
+    "citations": [
+      {
+        "resource_id": 289,
+        "title": "arXiv 2612.06223v1 — Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning"
+      },
+      {
+        "resource_id": 26,
+        "title": "Data Preprocessing"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 402,
+        "title": "arXiv 2610.34585v1 — Large Language Models: A Plain-Language Overview for Engineers"
+      }
+    ],
+    "evidence_score": 0.6273449460665385,
+    "latency_ms": 9913.106099999823,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 42,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "Data leakage occurs when information from the test set or future data influences the training process [1]. The course materials explain that this “inflates evaluation scores and produces models that fail in production” [1][2]. Typical examples include scaling features using statistics computed from the entire dataset before splitting, imputing missing values with full-dataset summaries, or incorporating features unavailable at prediction time (such as the label of a neighboring future record) [1].\n\nIn clinical and temporal prediction contexts, leakage can also arise when models inadvertently access information recorded after the prediction window, or when proxy variables encode downstream clinical decisions, particularly in note-based models [3][4]. Such leakage undermines methodological rigor by producing overly optimistic performance estimates that do not reflect genuine generalization [4].\n\nAll content above is drawn exclusively from the provided course chunks [1]–[4].",
+    "citations": [
+      {
+        "resource_id": 26,
+        "title": "Data Preprocessing"
+      },
+      {
+        "resource_id": 26,
+        "title": "Data Preprocessing"
+      },
+      {
+        "resource_id": 1016,
+        "title": "arXiv 2611.18626v1 — Interpretability-Guided Auditing for Clinical Language Models for Discharge Prediction"
+      },
+      {
+        "resource_id": 858,
+        "title": "arXiv 2611.35032v1 — ADD-Net+: A Leakage-Free and Explainable Deep Learning Framework for Alzheimer's Disease Staging from MRI"
+      },
+      {
+        "resource_id": 914,
+        "title": "arXiv 2611.19109v1 — ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection"
+      }
+    ],
+    "evidence_score": 0.6320511102676392,
+    "latency_ms": 13675.626800000828,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 43,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "Precision = TP / (TP + FP) [5]  \nRecall = TP / (TP + FN) [5]",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 267,
+        "title": "arXiv 2610.36991v4 — SpectRAG: Weighted Chunk Graphs for Token-Budgeted Context Selection in Multi-Hop Retrieval-Augmented Generation"
+      },
+      {
+        "resource_id": 914,
+        "title": "arXiv 2611.19109v1 — ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection"
+      },
+      {
+        "resource_id": 27,
+        "title": "Classification versus Regression"
+      }
+    ],
+    "evidence_score": 0.6720549464225769,
+    "latency_ms": 11342.314100000294,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 44,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "Based on the course materials, accuracy becomes a poor metric in the following situations:\n\n- **When classes are imbalanced**: As stated in [2], *\"Raw accuracy is an adequate figure of merit only when classes are balanced and all errors cost the same. When positive examples are rare, true negatives dominate overall accuracy,\"* making accuracy misleading as a measure of performance on the class of interest.  \n- **When the cost of errors is unequal**: [2] also notes that accuracy assumes all errors carry the same weight; when false negatives and false positives have different consequences, accuracy alone is insufficient.  \n- **When high accuracy masks failure on the positive/rare class**: [3] explains that *\"or every case would achieve 99% accuracy, but it would not be effective at detecting actual cancer cases. Therefore, accuracy alone is not always a reliable indicator of model performance.\"* This commonly arises in medical or rare‑event detection settings where the positive class is scarce and a model can appear highly accurate while missing virtually all relevant cases.\n\nThese limitations are why the materials recommend supplementing accuracy with precision and recall (defined in [3]) to obtain a more nuanced view of model performance.",
+    "citations": [
+      {
+        "resource_id": 325,
+        "title": "arXiv 2612.05828v1 — Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 901,
+        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
+      },
+      {
+        "resource_id": 406,
+        "title": "arXiv 2610.33849v1 — Ranking Is Not Deciding: Benchmark Shortcuts and Operating-Point Collapse in Query-Time RAG Poisoning Defenses"
+      },
+      {
+        "resource_id": 944,
+        "title": "arXiv 2611.02248v1 — Metamorphic Testing for Evaluating Robustness of Sentiment Analysis Models"
+      }
+    ],
+    "evidence_score": 0.6248041788736979,
+    "latency_ms": 13702.576399999998,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 45,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "K-fold cross-validation offers several advantages over a single holdout split, based on the course materials:\n\n- **More efficient use of data**: A single holdout trains on one portion (e.g., 80%) and tests on the remainder (e.g., 20%), leaving the other data unused for that iteration. k‑fold CV repeats the process k times so that every example is used for both training and evaluation exactly once [1][4].  \n- **Variance reduction**: By averaging the validation loss over k folds, the test‑error estimate is more stable and less variable than a single holdout estimate, which depends heavily on the particular train/test split [1].  \n- **Reduced bias and more reliable error estimation**: The validation‑set (single holdout) approach can lead to overestimates of the test error. k‑fold CV averages errors across multiple splits, giving a nearly unbiased estimate of the error for a model trained on (1 − 1/k)n examples and serving as the standard against which alternatives are judged [2][4].  \n- **Better representation of model performance**: Because all data points eventually serve as the held‑out test set, the estimate is more representative of how the model will perform on unseen data, which is especially important for smaller datasets [1][4].\n\n[1] it. For small datasets use stratified splits so class proportions are preserved.  \n[2] ct  \n[3] e every fold trains on only a fraction (𝐾−1)/𝐾of the dataset...  \n[4] idation  \n[5] ally 𝐾= 5 or 𝐾= 10",
+    "citations": [
+      {
+        "resource_id": 28,
+        "title": "Model Evaluation Basics"
+      },
+      {
+        "resource_id": 40,
+        "title": "An Introduction to Statistical Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 822,
+        "title": "arXiv 2612.00586v1 — Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.627005418141683,
+    "latency_ms": 24027.78919999946,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Model Evaluation Basics"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 46,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "In the provided context, query, key, and value are defined as follows:\n\n- **Query** ([1]): \"what am I looking for\"; [2] further describes it as part of \"who looks.\"  \n- **Key** ([1]): \"what do I contain\"; [2] describes it as part of \"who is found.\"  \n- **Value** ([1]): \"the content itself\"; [2] calls it \"what content is passed on\"; [4] treats the value as the element combined via a weighted sum.\n\nThe attention weights are derived from query‑key similarity using a scaled dot product, as stated in [1]: *\"Attention weights come from query-key similarity (scaled dot product), and the output is a weighted sum of values.\"* [1] gives the computation: `Attention(Q, K, V) = softmax(QKᵀ / √dₖ) V`. [4] formalizes this as attention pooling: given a query `q` and a set of key–value pairs `(kᵢ, vᵢ)`, the output is `∑ α(q, kᵢ)vᵢ`, where the weights `α(q, kᵢ)` are non‑negative and sum to 1, depending on the similarity between `q` and each `kᵢ`.",
+    "citations": [
+      {
+        "resource_id": 29,
+        "title": "Transformers and Attention"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 806,
+        "title": "arXiv 2612.04311v1 — Grab, Drop, Glue: Formalizing Deep Learning's Data Flows"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 907,
+        "title": "arXiv 2611.20150v1 — Symmetry Fingerprinting with Geometric Learnable Invariants Transformers"
+      }
+    ],
+    "evidence_score": 0.6441277464230856,
+    "latency_ms": 47072.33009999982,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 47,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "A decoder uses masked (causal) self-attention to enforce autoregressive next‑token prediction: each position may only attend to itself and previous tokens, not future ones. As chunk [1] explains, “unmasked self‑attention lets every position read its own target under next‑token prediction”—if applied without masking in a decoder, future tokens would be visible, breaking the sequential generation assumption. In contrast, bidirectional encoders use unmasked self‑attention and are trained with Masked Language Modeling (MLM) [1], allowing full context because their pre‑training objective does not require a strict left‑to‑right order.\n\nThe mask is applied in the self‑attention sublayer of every DecoderBlock. Chunk [2] shows the forward pass: `X = X + self.self_attention(Y, Y, Y, mask)`, where the `mask` (a causal mask) blocks attention to future positions. This contrasts with cross‑attention, which, as chunk [5] notes, uses no causal mask because the entire encoded source `H_{enc}` is available before decoding begins; queries from the decoder attend freely to all encoder keys and values.\n\n**Edge cases & limitations:**  \n- During training with teacher forcing, the decoder may receive ground‑truth previous tokens, partially masking the need for strict causality, but the mask is still applied to maintain architectural consistency.  \n- In inference (autoregressive generation), the causal mask must be dynamically updated as new tokens are produced; an incorrect or missing mask would allow “looking ahead” and produce degenerate outputs.  \n- The lower‑triangular mask assumes a fixed token order and does not account for dynamic dependencies or re‑ordering, which is a limitation if the task requires non‑sequential reasoning.  \n- Cross‑attention’s unmasked nature (chunk [5]) means the decoder can fully leverage the encoder’s representation, but it also means the decoder’s self‑attention remains the sole mechanism enforcing generation order.\n\nIn summary, masked self‑attention is the mechanism that translates the decoder’s next‑token prediction objective into a structural constraint, directly contrasted with the unmasked, MLM‑trained encoder pathway [1][2][5].",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 29,
+        "title": "Transformers and Attention"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.6288622816403707,
+    "latency_ms": 52138.244900000245,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.5
+  },
+  {
+    "id": 48,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "RAG reduces hallucination primarily by grounding the model's generation in retrieved external evidence rather than relying solely on its internal parametric knowledge. As stated in [1], \"RAG architectures was shown to reduce hallucinations and improve performance by grounding model responses in retrieved evidence.\" Similarly, [4] explains that by \"explicitly grounding its responses\" on \"verifiable, external context,\" RAG \"effectively expands the model’s factual scope beyond its original training boundary and significantly mitigates the risk of extrinsic hallucination.\" This works because the model conditions its output on retrieved passages, which provide factual anchors and restrict generation to information supported by the source material.\n\n**Edge cases and limitations noted in the context:** \n- [1] emphasizes that RAG's effectiveness \"depends critically on the quality of the retrievals\"; poor or irrelevant retrievals can fail to ground the response, potentially allowing hallucinations to persist.\n- [5] reports that even with RAG, some claims remain unsupported: 0.5–0.8% for four evaluated methods, and 5.8% for self-reflective RAG among twelve clinical variants, with 80.6–95.5% of answers fully supported. This shows RAG significantly reduces but does not entirely eliminate hallucination, and performance varies by implementation and retrieval quality.\n\n[1][4][5]",
+    "citations": [
+      {
+        "resource_id": 235,
+        "title": "arXiv 2611.20261v1 — Estimating Outpatient Visit Prices from Hospital Price Transparency Data using Large Language Models"
+      },
+      {
+        "resource_id": 30,
+        "title": "Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "resource_id": 750,
+        "title": "arXiv 2612.01543v1 — Towards LLM-KG Symbiosis for Reducing Factual Hallucinations"
+      },
+      {
+        "resource_id": 440,
+        "title": "arXiv 2610.20419v2 — Analyzing performance of Retrieval Augmented Generation models for Question Answering Tasks"
+      },
+      {
+        "resource_id": 226,
+        "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health"
+      }
+    ],
+    "evidence_score": 0.6276698311169943,
+    "latency_ms": 18817.39860000016,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 49,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "Two retrieval improvements beyond plain vector search, as described in the course materials, are:\n\n1. **Hybrid retrieval with cross‑encoder reranking** – [2] introduces two‑stage approaches such as AT‑RAFT, which first retrieves using a dual encoder (often combining keyword‑based and vector‑based signals), then reranks the candidate results with a cross‑encoder to improve relevance and recall. IIKM similarly combines BM25 with vector retrieval and applies a second round of ranking. This moves beyond plain vector search by explicitly integrating lexical match quality and fine‑grained relevance scoring.\n\n2. **Query‑time interleaving of retrieval and reasoning** – [4] describes strategies such as IRCoT and Self‑Ask, which dynamically interleave retrieval with reasoning steps during generation rather than performing a single upfront search. Self‑RAG and Corrective RAG further critique retrieved evidence, request additional passages, or self‑correct based on evidence quality. These methods transform retrieval from a static, one‑off operation into an interactive, reasoning‑aware process.\n\n**Edge cases and limitations noted in the context:**  \nHybrid two‑stage retrieval adds pipeline complexity and computational overhead [2][5]; query‑time strategies can increase latency if many retrieval iterations are triggered, though adaptive retrieval ([5]) mitigates this by selectively expanding only when evidence coverage is insufficient, improving F1 and coverage without proportional cost. The effectiveness of both approaches depends on the quality of underlying retrievers and domain‑specific embedding models [3][4].",
+    "citations": [
+      {
+        "resource_id": 30,
+        "title": "Retrieval-Augmented Generation (RAG)"
+      },
+      {
+        "resource_id": 404,
+        "title": "arXiv 2610.34294v1 — Factual Yet One-Sided: Stance Poisoning and Evidence Balancing in Retrieval-Augmented Generation"
+      },
+      {
+        "resource_id": 229,
+        "title": "arXiv 2611.26398v1 — Democratizing Cross-Project Knowledge for Transforming Water Governance and Climate Resilience: an Agentic AI Ecosystem"
+      },
+      {
+        "resource_id": 226,
+        "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health"
+      },
+      {
+        "resource_id": 444,
+        "title": "arXiv 2610.16440v1 — ARMED: Adaptive Retrieval-Augmented Medication Recommendation"
+      }
+    ],
+    "evidence_score": 0.607257346312205,
+    "latency_ms": 40245.9058000004,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 50,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "Based on the provided context, a well-structured prompt should clearly communicate the model's role, the task, the relevant context, any constraints, and the expected output format. Chunk [4] explicitly states: \"A good prompt should make clear what the model should do, what information it should use, and what the desired output should look like. A useful general structure is **Role Task Context Constraints Output format**.\" It further emphasizes Prompting Rule 1: \"the role\" — giving clear instructions about what role the LLM should adopt.\n\nAdditional structural insights from the materials include:\n- Chunk [1] notes that prompts can be designed to \"return responses in a specified format\" using a \"specialised two-part prompt\" to ensure strict output formatting and minimise ambiguity.\n- Chunk [2] observes that for simple questions, a short instruction may suffice, but more complex tasks generally benefit from more explicit instructions, and that prompting is usually an iterative process: if the first answer is unsatisfactory, the prompt can be refined by adding missing context, clarifying the task, changing constraints, or specifying the desired output more precisely.\n- Chunk [5] describes a complete prompt for in-context reasoning as consisting of \"the task instruction, the in-context examples, and a query,\" where the examples provide input-output demonstrations.\n\nEdge cases and limitations, as suggested by the context, include the need to tailor prompt complexity to the task: simple factual queries may require minimal structure, while academic or reasoning-intensive prompts (as categorized in chunk [3]) may need layered complexity. Over-specifying or misaligning the role/task/constraints can lead to suboptimal or off-target outputs. The iterative refinement loop noted in chunk [2] means that initial prompt structures often require adjustment based on LLM responses, and the general Role-Task-Context-Constraints-Output framework, while useful, may need adaptation to specific LLM behaviors, domains, and precision requirements.",
+    "citations": [
+      {
+        "resource_id": 231,
+        "title": "arXiv 2611.24049v1 — A Hybrid RAG Framework for Deceptive Review Detection: Integrating RoBERTa-LoRA, FAISS-Based Retrieval, and LLM Reasoning"
+      },
+      {
+        "resource_id": 443,
+        "title": "arXiv 2610.37684v1 — An Introduction to Large Language Models for Scientists and Professionals"
+      },
+      {
+        "resource_id": 959,
+        "title": "arXiv 2610.27034v1 — Fluent but Fallible: Benchmarking Hallucination and Factual Reliability in Large Language Models"
+      },
+      {
+        "resource_id": 443,
+        "title": "arXiv 2610.37684v1 — An Introduction to Large Language Models for Scientists and Professionals"
+      },
+      {
+        "resource_id": 712,
+        "title": "arXiv 2612.04878v1 — A Knowledge-Base-Grounded Framework for Task-Agnostic Semantic Communication via In-Context LLM Decoding"
+      }
+    ],
+    "evidence_score": 0.6461003621419271,
+    "latency_ms": 17484.776500000407,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ],
+    "recall_at_5": 0.0,
+    "citation_accuracy": 0.0
+  },
+  {
+    "id": 51,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 932,
+        "title": "arXiv 2611.23106v1 — Natural Language Programming: Rethinking Language, Memory, and Cognition in the Era of Generative AI"
+      },
+      {
+        "resource_id": 264,
+        "title": "arXiv 2610.39671v1 — Incentivizing Self-Learning in Large Language Models via Reinforcement Learning"
+      },
+      {
+        "resource_id": 31,
+        "title": "Large Language Model Prompting"
+      },
+      {
+        "resource_id": 218,
+        "title": "arXiv 2611.36826v1 — More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation"
+      },
+      {
+        "resource_id": 932,
+        "title": "arXiv 2611.23106v1 — Natural Language Programming: Rethinking Language, Memory, and Cognition in the Era of Generative AI"
+      }
+    ],
+    "evidence_score": 0.6019509037335714,
+    "latency_ms": 16115.11419999988,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 52,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "Calibration in model evaluation refers to the alignment between a classification model's predicted probabilities and the true, empirical probabilities observed in the data. Formally, as defined in [1] and [4], a model is calibrated if for every predicted probability `q` and class `i`, the conditional probability that the true label is `i` given that the model assigned probability `q` to `i` equals `q`:\n\n`P(Y = i | p_i(X) = q) = q,  ∀q ∈ [0,1], i ∈ [k]`\n\nPractically, this means that if a model assigns a confidence of 80% to a prediction, approximately 80% of such predictions should be correct [2]. This intuition is often summarized as: \"a model is calibrated if its confidence matches its accuracy.\"\n\nCalibration is commonly assessed using reliability diagrams and the expected calibration error (ECE) [2]. ECE quantifies the discrepancy between confidence and accuracy by partitioning predictions into bins and computing the weighted average difference between average confidence and accuracy within each bin. For uncertainty calibration in scientific or regression settings, calibration error is defined as the average absolute deviation between empirical and nominal coverage across quantiles, which penalizes both under- and over-coverage [5].\n\nModern neural networks are often overconfident, meaning",
+    "citations": [
+      {
+        "resource_id": 454,
+        "title": "arXiv 2612.05653v1 — Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression"
+      },
+      {
+        "resource_id": 32,
+        "title": "Advanced Model Evaluation"
+      },
+      {
+        "resource_id": 729,
+        "title": "arXiv 2612.03206v1 — DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring"
+      },
+      {
+        "resource_id": 454,
+        "title": "arXiv 2612.05653v1 — Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression"
+      },
+      {
+        "resource_id": 325,
+        "title": "arXiv 2612.05828v1 — Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows"
+      }
+    ],
+    "evidence_score": 0.6815590858459473,
+    "latency_ms": 23076.037099999667,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 53,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "According to the course material [1], offline and online evaluation are both",
+    "citations": [
+      {
+        "resource_id": 32,
+        "title": "Advanced Model Evaluation"
+      },
+      {
+        "resource_id": 695,
+        "title": "arXiv 2612.05672v1 — Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets"
+      },
+      {
+        "resource_id": 695,
+        "title": "arXiv 2612.05672v1 — Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets"
+      },
+      {
+        "resource_id": 463,
+        "title": "arXiv 2612.05567v1 — Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      }
+    ],
+    "evidence_score": 0.6523000200589498,
+    "latency_ms": 80680.59039999935,
+    "judged": "INCORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.25
+  },
+  {
+    "id": 54,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "LoRA reduces fine-tuning cost by freezing the original model weights and training only small low-rank correction matrices that are injected into specific layers. As chunk [2] explains, instead of updating all $m \\times n$ parameters of a weight matrix, LoRA learns a correction $\\Delta W = BA$, where $B \\in \\mathbb{R}^{m \\times k}$ and $A \\in \\mathbb{R}^{k \\times n}$. This reduces the number of trainable parameters from $mn$ to $k(m+n)$. For example, in a $4096 \\times 4096$ layer with $k=8$, the parameter count drops from $16,777,216$ to $8 \\times 8192 = 65,536$, which is just $0.39\\%$ of the original. Chunk [3] adds that this approach “freezes the base model and trains small low-rank matrices injected into attention layers, cutting memory and compute by orders of magnitude while matching full fine-tuning on many tasks.” Furthermore, chunk [1] notes that LoRA adapters are applied selectively to attention layers ($q_{proj}, k_{proj}, v_{proj}, o_{proj}$) and FFN projections, focusing the overhead where it matters most. Chunk [4] confirms that when combined with techniques like 4-bit quantization and $\\texttt{torch.bfloat16}$ compute types, this setup yields “minimal computational overhead.”",
+    "citations": [
+      {
+        "resource_id": 896,
+        "title": "arXiv 2611.22308v1 — VRLLM: Turning LLMs into Powerful Tabular Classifiers"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 33,
+        "title": "LLM Fine-Tuning: Core Concepts"
+      },
+      {
+        "resource_id": 227,
+        "title": "arXiv 2611.29286v1 — LLM-Based Assistant for Dog Care Guidance"
+      },
+      {
+        "resource_id": 934,
+        "title": "arXiv 2611.17128v1 — Parameter-Efficient Conciseness Adaptation: Differentiable Length Control for Concise Clinical Reasoning in Smaller Language Models"
+      }
+    ],
+    "evidence_score": 0.6323526899019877,
+    "latency_ms": 22879.539000000477,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "LLM Fine-Tuning: Core Concepts"
+    ],
+    "recall_at_5": 1.0,
+    "citation_accuracy": 0.2
+  },
+  {
+    "id": 55,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 629,
+        "title": "arXiv 2611.34989v1 — ERA5-Derived Data and Resources for Generative Modeling of 2-m Air Temperature over South Asia"
+      },
+      {
+        "resource_id": 370,
+        "title": "arXiv 2611.25075v1 — Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh"
+      },
+      {
+        "resource_id": 581,
+        "title": "arXiv 2601.21913v2 — Rapid estimation of global sea surface temperatures from sparse streaming in situ observations"
+      },
+      {
+        "resource_id": 370,
+        "title": "arXiv 2611.25075v1 — Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh"
+      },
+      {
+        "resource_id": 76,
+        "title": "Acquisition and  Construction of Knowledge  Graph"
+      }
+    ],
+    "evidence_score": 0.45126142104466754,
+    "latency_ms": 11480.848899999728,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 56,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 465,
+        "title": "arXiv 2612.05557v1 — Trading Width for Depth: Exact and Approximate Serialization of Shallow Neural Networks into Deep Narrow Networks, with an Extension to Convolutional Architectures"
+      },
+      {
+        "resource_id": 499,
+        "title": "arXiv 2612.05267v1 — Understanding Gradient Dynamics of Restricted Boltzmann Machines for Variational Inference"
+      },
+      {
+        "resource_id": 857,
+        "title": "arXiv 2611.33527v1 — Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction"
+      },
+      {
+        "resource_id": 499,
+        "title": "arXiv 2612.05267v1 — Understanding Gradient Dynamics of Restricted Boltzmann Machines for Variational Inference"
+      },
+      {
+        "resource_id": 909,
+        "title": "arXiv 2611.23321v1 — Error Analysis of Deep Learning"
+      }
+    ],
+    "evidence_score": 0.5482161243756613,
+    "latency_ms": 15348.577800000385,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 57,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 581,
+        "title": "arXiv 2601.21913v2 — Rapid estimation of global sea surface temperatures from sparse streaming in situ observations"
+      },
+      {
+        "resource_id": 76,
+        "title": "Acquisition and  Construction of Knowledge  Graph"
+      },
+      {
+        "resource_id": 76,
+        "title": "Acquisition and  Construction of Knowledge  Graph"
+      },
+      {
+        "resource_id": 680,
+        "title": "arXiv 2609.25953v1 — Analysis of trade-offs in urban heat mitigation using a Bayesian Optimization framework for an urban canopy layer model"
+      },
+      {
+        "resource_id": 54,
+        "title": "Skilful Precipitation Nowcasting using Deep Generative Models of Radar"
+      }
+    ],
+    "evidence_score": 0.4019886652628581,
+    "latency_ms": 9195.594799999526,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 58,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 38,
+        "title": "Dive into Deep Learning (full text)"
+      },
+      {
+        "resource_id": 854,
+        "title": "arXiv 2611.33759v1 — Understanding Double Descent through Universal Compression"
+      },
+      {
+        "resource_id": 472,
+        "title": "arXiv 2612.05476v1 — The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization"
+      }
+    ],
+    "evidence_score": 0.4487442374229431,
+    "latency_ms": 9406.43160000036,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 59,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 57,
+        "title": "Stull, Practical Meteorology — Atmosphere Basics"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      },
+      {
+        "resource_id": 60,
+        "title": "Stull, Practical Meteorology — Water Vapour"
+      }
+    ],
+    "evidence_score": 0.548709511756897,
+    "latency_ms": 10170.02120000052,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 60,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "citations": [
+      {
+        "resource_id": 895,
+        "title": "arXiv 2611.22504v1 — Efficient Self-Supervised Adaptation of 3D Abdominal Vision-Language Model for Institution-Specific HCC Classification via Full Fine-Tuning and PEFT"
+      },
+      {
+        "resource_id": 764,
+        "title": "arXiv 2612.00254v1 — What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses"
+      },
+      {
+        "resource_id": 755,
+        "title": "arXiv 2612.01210v1 — Multilingual Bulls & Cows: Large Language Models Play Worse Than a Simple Algorithmic Policy"
+      },
+      {
+        "resource_id": 289,
+        "title": "arXiv 2612.06223v1 — Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning"
+      },
+      {
+        "resource_id": 252,
+        "title": "arXiv 2611.05596v1 — RAGCompass: Generalizable Retriever Routing via Reranking"
+      }
+    ],
+    "evidence_score": 0.4890930652618408,
+    "latency_ms": 11650.89369999987,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
   }
 ]

@@ -22,7 +22,7 @@ from app.ingestion.parsers import (
 )
 from app.kb.auto_tag import suggest_tags
 from app.kb.tags import validate_tags
-from app.security import require_role
+from app.security import get_current_user, require_role
 from scripts.seed_kb import SeedReport, load_manifests, seed_entries
 
 from app.storage_budget import budget_bytes, check_budget, storage_message
@@ -198,7 +198,7 @@ async def upload_resource(
 def resource_file(
     resource_id: int,
     db: Session = Depends(get_db),
-    user: dict = Depends(require_role("student")),
+    user: dict = Depends(get_current_user),
 ):
     """Serve the readable source of an approved resource (page-exact reading)."""
     resource = db.get(Resource, resource_id)
@@ -216,7 +216,7 @@ def resource_page_image(
     resource_id: int,
     page: int,
     db: Session = Depends(get_db),
-    user: dict = Depends(require_role("student")),
+    user: dict = Depends(get_current_user),
 ):
     """Render an approved resource's PDF page as a PNG preview."""
     resource = db.get(Resource, resource_id)
