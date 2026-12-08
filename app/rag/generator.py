@@ -56,7 +56,7 @@ def answer_question(
     discipline: str,
     level: str,
     kps: list[str] | None = None,
-    k: int = 5,
+    k: int = 10,  # wide context: on a 200k-chunk corpus the right passage often ranks 5-15
     mode: str = "filtered",
     settings: Settings | None = None,
 ) -> QAResult:
