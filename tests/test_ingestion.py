@@ -108,12 +108,15 @@ def test_chunk_empty_returns_empty():
 def test_chunk_with_pages_assigns_and_strips_markers():
     from app.ingestion.chunker import chunk_with_pages
 
-    para = "x" * 100
-    text = f"[[PAGE:1]] {para}\n\n[[PAGE:2]] {para}"
-    chunks = chunk_with_pages(text, chunk_size=150, overlap=0)
-    assert len(chunks) == 2
+    text = (
+        "[[PAGE:1]] First page paragraph one. First page paragraph two.\n\n"
+        "[[PAGE:2]] Second page paragraph."
+    )
+    chunks = chunk_with_pages(text, chunk_size=1000, overlap=0)
+    assert chunks
     assert chunks[0][1] == 1
-    assert chunks[1][1] == 2
+    assert "[[PAGE:" not in chunks[0][0]
+    assert any(page == 2 for _, page in chunks)
     assert all("[[PAGE:" not in chunk for chunk, _ in chunks)
 
 

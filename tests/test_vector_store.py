@@ -32,6 +32,18 @@ def _add(store, resource_id, title, discipline, level, status, texts):
     )
 
 
+def test_add_chunks_records_pages(store):
+    store.add_chunks(
+        resource_id=8, title="Paged", discipline="meteorology-geoscience",
+        level="foundation", kps=["atmosphere-basics"], status="approved",
+        chunks=["alpha first page", "alpha second page"], pages=[1, 2],
+    )
+    hits = store.search("alpha", discipline="meteorology-geoscience", k=5)
+    pages = {h.metadata.get("page", 0) for h in hits}
+    assert 2 in pages  # the paged chunk carries its page
+    assert 1 in pages
+
+
 def test_add_chunks_empty_kps_raises(store):
     with pytest.raises(ValueError):
         store.add_chunks(

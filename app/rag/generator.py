@@ -1,5 +1,4 @@
 """RAG answer generation with citations, evidence gating, and abstention."""
-import re
 import time
 from dataclasses import dataclass
 from typing import Callable
@@ -10,9 +9,6 @@ from app.llm.prompts import ABSTAIN_MESSAGE, build_qa_prompt
 from app.rag.retrieval import retrieve
 
 EXCERPT_LENGTH = 120
-LEVEL_MATCH_BOOST = 0.10
-_ABSTAIN_EN_PREFIX = ABSTAIN_MESSAGE.splitlines()[0][:60]
-_CITE_MARKER = re.compile(r"\[(\d+)\]")
 
 
 @dataclass
@@ -22,21 +18,6 @@ class Citation:
     chunk_index: int
     text_excerpt: str
     page: int = 0
-
-
-def _is_abstain_answer(answer: str) -> bool:
-    """Model-generated abstentions: the LLM echoed the abstain message."""
-    return answer.strip().startswith(_ABSTAIN_EN_PREFIX)
-
-
-def _referenced_chunks(answer: str) -> list[int]:
-    """Chunk numbers referenced as [n] in the answer, deduplicated in order."""
-    seen: list[int] = []
-    for match in _CITE_MARKER.findall(answer):
-        number = int(match)
-        if number not in seen:
-            seen.append(number)
-    return seen
 
 
 @dataclass
@@ -66,15 +47,12 @@ def answer_question(
     hits = retrieve(store, question, discipline, level, kps=kps, k=k, mode=mode)
     if mode == "filtered":
         # Discipline is a HARD filter; level and weak-point KPs rank first via the
-        # constrained query, but discipline-wide hits fill in — otherwise a basic
-        # question would wrongly abstain for an advanced student. Level-matched
-        # chunks get a boost so supplements cannot crowd them out of the top-k.
+        # constrained query, but discipline-wide hits fill in and everything is
+        # score-sorted — otherwise a basic question would wrongly abstain for an
+        # advanced student just because the answer sits in foundation materials.
         plain_hits = retrieve(store, question, discipline, level=None, kps=None, k=k, mode=mode)
         seen_ids = {h.chunk_id for h in hits}
         merged = hits + [h for h in plain_hits if h.chunk_id not in seen_ids]
-        for h in merged:
-            if h.metadata.get("level") == level:
-                h.score += LEVEL_MATCH_BOOST
         merged.sort(key=lambda h: h.score, reverse=True)
         hits = merged[:k]
     if not hits:
@@ -94,15 +72,6 @@ def answer_question(
     messages = build_qa_prompt(question, level, [h.text for h in hits])
     answer = llm(messages)
     latency_ms = (time.perf_counter() - start) * 1000  # full response time incl. generation
-    if _is_abstain_answer(answer):
-        return QAResult(
-            text=ABSTAIN_MESSAGE, citations=[], abstained=True,
-            evidence_score=evidence_score, mode=mode, latency_ms=latency_ms,
-        )
-    cited_indices = _referenced_chunks(answer)
-    cited_hits = [hits[i - 1] for i in cited_indices if 1 <= i <= len(hits)]
-    if not cited_hits:
-        cited_hits = [hits[0]]
     citations = [
         Citation(
             resource_id=h.metadata["resource_id"],
@@ -111,7 +80,7 @@ def answer_question(
             text_excerpt=h.text[:EXCERPT_LENGTH],
             page=h.metadata.get("page", 0),
         )
-        for h in cited_hits
+        for h in hits
     ]
     return QAResult(
         text=answer, citations=citations, abstained=False,
