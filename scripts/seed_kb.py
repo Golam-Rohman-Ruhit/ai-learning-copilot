@@ -70,7 +70,12 @@ def seed_entries(db: Session, store, entries: list[dict], existing_titles: set[s
             continue
         for warning in warnings:
             print(f"[seed] WARN {entry['title']}: {warning}")
-        text = parse_document_with_pages(Path(entry["_path"]))
+        file_path = Path(entry["_path"])
+        if not file_path.exists():
+            print(f"[seed] SKIP {entry['title']}: file missing ({entry['file']})")
+            report.n_skipped += 1
+            continue
+        text = parse_document_with_pages(file_path)
         chunk_pages = chunk_with_pages(text)
         chunks = [chunk for chunk, _page in chunk_pages]
         pages = [page for _chunk, page in chunk_pages]
