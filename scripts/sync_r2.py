@@ -25,6 +25,11 @@ SYNC_DIRS = [PROJECT_ROOT / "data" / "open_corpus", PROJECT_ROOT / "data" / "see
 def _s3(settings: Settings):
     if not settings.r2_access_key_id or not settings.r2_secret_access_key:
         sys.exit("R2 credentials missing — set R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY in .env")
+    # R2 is directly reachable; a flaky local proxy (Clash) drops large PUTs.
+    import os
+
+    for key in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
+        os.environ.pop(key, None)
     return boto3.client(
         "s3",
         endpoint_url=ENDPOINT.format(account=settings.r2_account_id),
