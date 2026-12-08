@@ -8,7 +8,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.config import PROJECT_ROOT  # noqa: E402
-from scripts.eval_qa import effective_abstained  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
 REPORT_PATH = PROJECT_ROOT / "docs" / "evaluation" / "evaluation-report.md"
@@ -17,8 +16,7 @@ MODES = ("direct", "baseline_rag", "filtered_rag")
 
 def load(mode: str) -> list[dict]:
     with (RESULTS / f"expA_{mode}.json").open(encoding="utf-8") as fh:
-        data = json.load(fh)
-    return [{**r, "abstained": effective_abstained(r)} for r in data]
+        return json.load(fh)
 
 
 def _mean(values) -> float:
@@ -38,8 +36,8 @@ def expa_rows() -> list[str]:
         judged = [r for r in answerable if r["judged"] in ("CORRECT", "INCORRECT")]
         correct = sum(1 for r in judged if r["judged"] == "CORRECT")
         abstained = sum(1 for r in answerable if r["abstained"])
-        recall = [r["recall_at_5"] for r in answerable if r.get("recall_at_5") is not None]
-        cited = [r["citation_accuracy"] for r in answerable if r.get("citation_accuracy") is not None]
+        recall = [r["recall_at_5"] for r in answerable if r["recall_at_5"] is not None]
+        cited = [r["citation_accuracy"] for r in answerable if r["citation_accuracy"] is not None]
         latencies = [r["latency_ms"] for r in data if not r["abstained"] and r["latency_ms"]]
         correctness = f"{correct}/{len(judged)} ({correct / len(judged):.1%})" if judged else "n/a"
         recall_s = f"{_mean(recall):.3f} ± {_sd(recall):.3f}" if recall else "n/a"
@@ -70,36 +68,6 @@ def expa_failures() -> list[str]:
         lines.append(f"- {mode}:")
         for r in failures[:5]:
             lines.append(f"  - Q{r['id']}: {texts.get(r['id'], '?')[:80]}…")
-    return lines
-
-
-def expa2_model_rows() -> list[str] | None:
-    """Experiment A2 (model ablation): filtered RAG across different LLMs."""
-    model_files = [
-        ("DeepSeek (deepseek-chat)", "expA_filtered_rag.json"),
-        ("NVIDIA (nemotron-3.5-lightning)", "expA_filtered_rag_nvidia.json"),
-        ("Gemini (gemini-2.5-flash)", "expA_filtered_rag_gemini.json"),
-    ]
-    present = [(name, f) for name, f in model_files if (RESULTS / f).exists()]
-    if len(present) < 2:
-        return None
-    lines = ["", "## Experiment A2 — model ablation (same filtered RAG, different LLMs)", "",
-             "| Model | Correctness | Abstained | Recall@5 | Citation acc | Latency (ms) |",
-             "|-------|-------------|-----------|----------|--------------|--------------|"]
-    for name, filename in present:
-        data = load(filename[len("expA_"):-len(".json")])
-        answerable = [r for r in data if r["answerable"]]
-        judged = [r for r in answerable if r["judged"] in ("CORRECT", "INCORRECT")]
-        correct = sum(1 for r in judged if r["judged"] == "CORRECT")
-        abstained = sum(1 for r in answerable if r["abstained"])
-        recall = [r["recall_at_5"] for r in answerable if r.get("recall_at_5") is not None]
-        cited = [r["citation_accuracy"] for r in answerable if r.get("citation_accuracy") is not None]
-        latencies = [r["latency_ms"] for r in data if not r["abstained"] and r["latency_ms"]]
-        lines.append(
-            f"| {name} | {correct}/{len(judged)} ({correct / len(judged):.1%}) "
-            f"| {abstained}/{len(answerable)} | {_mean(recall):.3f} | {_mean(cited):.3f} "
-            f"| {_mean(latencies):.0f} |"
-        )
     return lines
 
 
@@ -145,7 +113,6 @@ def main() -> None:
         "",
         *expa_rows(),
         *expa_failures(),
-        *(expa2_model_rows() or []),
         "",
         "## Experiment B — discipline-only vs profile-weighted recommendation",
         "",
