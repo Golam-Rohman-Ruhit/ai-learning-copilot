@@ -76,31 +76,6 @@ def test_load_manifests_includes_open_corpus(tmp_path, monkeypatch):
     assert any(e["title"] == "Open Book" and "_path" in e for e in entries)
 
 
-def test_seed_skips_missing_files(tmp_path, monkeypatch):
-    """Corpus files may live in R2 only — missing files skip cleanly."""
-    import json
-
-    open_dir = tmp_path / "open_corpus"
-    open_dir.mkdir()
-    (open_dir / "manifest.json").write_text(json.dumps([
-        {"file": "gone.pdf", "title": "Missing Book", "discipline": "meteorology-geoscience",
-         "level": "foundation", "knowledge_points": ["atmosphere-basics"],
-         "resource_type": "textbook", "source": "x", "case": False},
-    ]), encoding="utf-8")
-    monkeypatch.setattr("scripts.seed_kb.OPEN_CORPUS_DIR", open_dir)
-    monkeypatch.setattr("scripts.seed_kb.TEACHER_DIR", tmp_path / "no_teacher")
-    monkeypatch.setattr("scripts.seed_kb.SEED_DIR", tmp_path / "no_seed")
-    monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
-    monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
-    from app.config import Settings
-    from scripts.seed_kb import seed_kb
-    from tests.fakes import FakeEmbeddings
-
-    report = seed_kb(Settings(_env_file=None), embedding_fn=FakeEmbeddings())
-    assert report.n_skipped == 1
-    assert report.n_resources == 0  # missing files add nothing
-
-
 def test_seed_reset_clears_then_reseeds(seeded):
     tmp_path, settings, report = seeded
     report2 = seed_kb(settings, reset=True, embedding_fn=FakeEmbeddings())

@@ -77,18 +77,6 @@ def render_ask():
                         f"**[{i}] {citation['title']}** — chunk {citation['chunk_index']}{page_text}"
                     )
                     st.caption(citation["text_excerpt"])
-                    if page and st.toggle(
-                        f"Preview page {page}", key=f"prev_{citation['resource_id']}_{i}"
-                    ):
-                        with get_api() as api:
-                            try:
-                                preview = api.get(
-                                    f"/kb/resource/{citation['resource_id']}/page/{page}/image"
-                                )
-                                preview.raise_for_status()
-                                st.image(preview.content, caption=f"{citation['title']} — p. {page}")
-                            except httpx.HTTPError:
-                                st.caption("Preview unavailable for this source.")
                     if st.button(
                         f"Read source page {page}" if page else "Read source",
                         key=f"src_{citation['resource_id']}_{i}",
