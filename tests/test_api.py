@@ -272,6 +272,76 @@ def test_upload_streams_large_file(client):
     assert os.path.getsize(saved) == len(content)
 
 
+def test_upload_auto_tag_suggests_metadata(client):
+    """Teacher gives ANY file with no tags — the system suggests discipline/level/KPs."""
+    headers = teacher_headers(client)
+    content = b"alpha The atmosphere and weather: air pressure, wind, clouds, humidity, precipitation."
+    response = client.post(
+        "/resources/upload",
+        headers=headers,
+        files={"file": ("auto.txt", content, "text/plain")},
+        data={"title": "Auto Tagged Doc", "auto_tag": "true"},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "pending"
+    assert body["discipline"] in ("meteorology-geoscience", "information-engineering")
+    assert body["knowledge_points"]
+
+
+def test_upload_auto_tag_and_index_now(client):
+    """One-click path: auto-tag + index immediately (approved, searchable at once)."""
+    headers = teacher_headers(client)
+    content = b"alpha The atmosphere and weather: air pressure, wind, clouds, humidity, precipitation."
+    response = client.post(
+        "/resources/upload",
+        headers=headers,
+        files={"file": ("fast.txt", content, "text/plain")},
+        data={"title": "Fast Indexed Doc", "auto_tag": "true", "auto_approve": "true"},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "approved"
+    assert body["chunk_count"] >= 1
+    ask = client.get(
+        "/qa/ask", params={"question": "alpha weather", "discipline": body["discipline"]},
+        headers=student_headers(client, "stu_fast"),
+    )
+    assert ask.json()["abstained"] is False
+
+
+def test_upload_text_direct_paste(client):
+    """Teacher can type/paste ANY text — no file needed; same pipeline."""
+    headers = teacher_headers(client)
+    text = "alpha The atmosphere and weather systems: air pressure, wind and clouds. " * 5
+    response = client.post(
+        "/resources/upload",
+        headers=headers,
+        data={
+            "title": "Pasted Text Doc", "text": text,
+            "auto_tag": "true", "auto_approve": "true",
+        },
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["status"] == "approved"
+    assert body["chunk_count"] >= 1
+    ask = client.get(
+        "/qa/ask", params={"question": "alpha weather", "discipline": body["discipline"]},
+        headers=student_headers(client, "stu_paste"),
+    )
+    assert ask.json()["abstained"] is False
+
+
+def test_upload_without_file_or_text_rejected(client):
+    response = client.post(
+        "/resources/upload",
+        headers=teacher_headers(client),
+        data={"title": "Nothing"},
+    )
+    assert response.status_code == 400
+
+
 def test_batch_reseed_endpoint(client):
     headers = teacher_headers(client)
     response = client.post("/kb/reseed", headers=headers)
