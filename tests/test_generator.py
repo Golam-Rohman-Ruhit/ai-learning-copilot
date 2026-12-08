@@ -134,6 +134,40 @@ def test_citations_fallback_when_no_markers():
     assert [c.resource_id for c in result.citations] == [1]
 
 
+def test_short_question_abstention_triggers_query_expansion_retry():
+    """Short questions embed poorly; on model abstention, expand and retry once."""
+    from app.llm.prompts import ABSTAIN_MESSAGE
+
+    queries = []
+
+    class ExpandingStore:
+        def search(self, query, discipline=None, level=None, kps=None, k=10, approved_only=True):
+            queries.append(query)
+            if "relies on ice crystals" in query:
+                return [_hit("the Bergeron process relies on ice crystals", score=0.7, rid=1)]
+            return [_hit("noise", score=0.5, rid=2)]
+
+    class ExpandingLLM:
+        def __init__(self):
+            self.generations = 0
+
+        def __call__(self, messages):
+            content = str(messages)
+            if "Rewrite" in content:
+                return "the Bergeron process relies on ice crystals"
+            self.generations += 1
+            if self.generations == 1:
+                return ABSTAIN_MESSAGE.splitlines()[0]
+            return "The Bergeron process relies on ice crystals [1]."
+
+    result = answer_question(ExpandingStore(), ExpandingLLM(),
+                             "What is the Bergeron process?",
+                             "meteorology-geoscience", "foundation")
+    assert result.abstained is False
+    assert result.citations and result.citations[0].resource_id == 1
+    assert any("relies on ice crystals" in q for q in queries)
+
+
 def test_keyword_chunk_at_tail_of_candidates_is_promoted():
     """The exact-match chunk may rank beyond k — widen candidates, then boost."""
     class DeepStore:
