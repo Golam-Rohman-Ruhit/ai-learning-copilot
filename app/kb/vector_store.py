@@ -40,6 +40,10 @@ class BgeM3EmbeddingFunction(EmbeddingFunction):
 
     def _load(self):
         if self._model is None:
+            import os
+
+            # hf-mirror.com is the reliable route when huggingface.co is blocked
+            os.environ.setdefault("HF_ENDPOINT", "https://hf-mirror.com")
             from sentence_transformers import SentenceTransformer
 
             self._model = SentenceTransformer("BAAI/bge-m3", device=self._resolve_device())
