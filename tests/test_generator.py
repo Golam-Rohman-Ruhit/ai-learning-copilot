@@ -134,6 +134,21 @@ def test_citations_fallback_when_no_markers():
     assert [c.resource_id for c in result.citations] == [1]
 
 
+def test_keyword_chunk_at_tail_of_candidates_is_promoted():
+    """The exact-match chunk may rank beyond k — widen candidates, then boost."""
+    class DeepStore:
+        def search(self, query, discipline=None, level=None, kps=None, k=10, approved_only=True):
+            noise = [_hit(f"noise {i}", score=0.43, rid=100 + i) for i in range(9)]
+            keyword = _hit("the Bergeron process relies on ice crystals", score=0.42, rid=1)
+            return noise + [keyword]
+
+    llm = FakeLLM()
+    result = answer_question(DeepStore(), llm, "What is the Bergeron process?",
+                             "meteorology-geoscience", "foundation")
+    context = llm.calls[0][1]["content"]
+    assert "[1] the Bergeron process relies" in context  # promoted to the top
+
+
 def test_keyword_boost_promotes_exact_match():
     """On a noisy corpus the chunk containing the question's key term must win."""
     class NoiseStore:

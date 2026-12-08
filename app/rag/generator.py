@@ -76,7 +76,9 @@ def answer_question(
         # constrained query, but discipline-wide hits fill in — otherwise a basic
         # question would wrongly abstain for an advanced student. Level-matched
         # chunks get a boost so supplements cannot crowd them out of the top-k.
-        plain_hits = retrieve(store, question, discipline, level=None, kps=None, k=k, mode=mode)
+        plain_hits = retrieve(
+            store, question, discipline, level=None, kps=None, k=max(k * 2, 20), mode=mode
+        )
         seen_ids = {h.chunk_id for h in hits}
         merged = hits + [h for h in plain_hits if h.chunk_id not in seen_ids]
         terms = [
