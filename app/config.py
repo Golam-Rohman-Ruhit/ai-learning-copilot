@@ -30,6 +30,7 @@ BUILTIN_DEFAULTS = {
     "ollama_model": "qwen2.5:7b",
     "cloudflare_account_id": "",
     "cloudflare_model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "corpus_dir": "",
 }
 
 
@@ -93,6 +94,7 @@ class Settings(BaseSettings):
     cloudflare_api_token: str = Field(
         default="", validation_alias="CLOUDFLARE_API_TOKEN"
     )
+    corpus_dir: str = Field(default=DEFAULT_VALUES["corpus_dir"], validation_alias="CORPUS_DIR")
 
     @property
     def has_llm_key(self) -> bool:

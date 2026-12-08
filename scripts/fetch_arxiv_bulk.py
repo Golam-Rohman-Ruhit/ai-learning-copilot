@@ -43,6 +43,9 @@ QUERIES = [
     ("llm", 'all:"large language model" AND cat:cs.CL', "information-engineering", ["transformers"]),
     ("dl", 'all:"deep learning" AND cat:cs.LG', "information-engineering", ["neural-networks"]),
     ("nlp", 'all:"natural language processing" AND cat:cs.CL', "information-engineering", ["transformers"]),
+    ("math-na", 'cat:math.NA', "mathematics", ["numerical-methods"]),
+    ("math-pr", 'all:"probability" AND cat:math.PR', "mathematics", ["probability"]),
+    ("math-ca", 'all:"calculus" AND cat:math.CA', "mathematics", ["calculus"]),
 ]
 
 _LOCK = threading.Lock()

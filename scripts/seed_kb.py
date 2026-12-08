@@ -36,10 +36,16 @@ class SeedReport:
     per_discipline_level: Counter = field(default_factory=Counter)
 
 
+def open_corpus_dir() -> Path:
+    """Corpus location — CORPUS_DIR env can point at any large drive."""
+    configured = Settings().corpus_dir
+    return Path(configured) if configured else OPEN_CORPUS_DIR
+
+
 def load_manifests() -> list[dict]:
     """Merge manifest entries from the seed corpus and teacher materials."""
     entries: list[dict] = []
-    for directory in (SEED_DIR, TEACHER_DIR, OPEN_CORPUS_DIR):
+    for directory in (SEED_DIR, TEACHER_DIR, open_corpus_dir()):
         manifest = directory / "manifest.json"
         if not manifest.exists():
             continue
