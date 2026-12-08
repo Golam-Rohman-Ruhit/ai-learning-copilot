@@ -30,9 +30,9 @@ def get_api() -> httpx.Client:
 
 def render_login():
     st.title("🧑‍🏫 AI Learning Copilot — Teacher")
-    st.caption("Teacher accounts: usernames must start with `teacher_` (e.g. teacher_ann).")
-    username = st.text_input("Username", placeholder="teacher_ann")
-    access_code = st.text_input("Access code", type="password")
+    st.caption("Teachers: enter any name plus the teacher password.")
+    username = st.text_input("Username", placeholder="e.g. Teacher Rahim")
+    access_code = st.text_input("Teacher password", type="password")
     if st.button("Enter", type="primary") and username.strip():
         with get_api() as api:
             try:
@@ -46,7 +46,7 @@ def render_login():
                 return
         body = response.json()
         if body["role"] != "teacher":
-            st.error("This is not a teacher account — username must start with teacher_")
+            st.error("Wrong teacher password — you are logged in as a student only.")
             return
         st.session_state["token"] = body["token"]
         st.session_state["username"] = body["username"]
