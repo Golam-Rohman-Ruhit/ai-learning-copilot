@@ -147,8 +147,8 @@ def summarize(rows: list[dict], mode: str) -> str:
     judged = [r for r in answerable if r["judged"] in ("CORRECT", "INCORRECT")]
     correct = sum(1 for r in judged if r["judged"] == "CORRECT")
     abstained = sum(1 for r in answerable if r["abstained"])
-    recalled = [r["recall_at_5"] for r in answerable if r["recall_at_5"] is not None]
-    cited = [r["citation_accuracy"] for r in answerable if r["citation_accuracy"] is not None]
+    recalled = [r["recall_at_5"] for r in answerable if r.get("recall_at_5") is not None]
+    cited = [r["citation_accuracy"] for r in answerable if r.get("citation_accuracy") is not None]
     latencies = [r["latency_ms"] for r in rows if not r["abstained"]]
     unanswerable_ok = sum(
         1 for r in rows if not r["answerable"] and r["abstained"]

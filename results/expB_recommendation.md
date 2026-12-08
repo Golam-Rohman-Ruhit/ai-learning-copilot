@@ -1,0 +1,33 @@
+# Experiment B report — recommendation
+
+12 simulated learner profiles (not real students), teacher-labeled relevance.
+
+## discipline_only — mean Precision@5: 0.150
+- sim_mf1 (meteorology-geoscience/foundation): P@5 = 0.40 | top5: ['Layers of the Atmosphere', 'Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Wind and Atmospheric Pressure']
+- sim_mf2 (meteorology-geoscience/foundation): P@5 = 0.60 | top5: ['Layers of the Atmosphere', 'Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Wind and Atmospheric Pressure']
+- sim_mi1 (meteorology-geoscience/intermediate): P@5 = 0.00 | top5: ['Layers of the Atmosphere', 'Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Wind and Atmospheric Pressure']
+- sim_mi2 (meteorology-geoscience/intermediate): P@5 = 0.00 | top5: ['Layers of the Atmosphere', 'Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Wind and Atmospheric Pressure']
+- sim_ma1 (meteorology-geoscience/advanced): P@5 = 0.00 | top5: ['Layers of the Atmosphere', 'Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Wind and Atmospheric Pressure']
+- sim_ma2 (meteorology-geoscience/advanced): P@5 = 0.00 | top5: ['Layers of the Atmosphere', 'Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Wind and Atmospheric Pressure']
+- sim_if1 (information-engineering/foundation): P@5 = 0.40 | top5: ['Python Basics', 'Data Structures in Python', 'Introduction to Artificial Intelligence', 'Python Data Processing Basics', 'Git and Version Control Basics']
+- sim_if2 (information-engineering/foundation): P@5 = 0.40 | top5: ['Python Basics', 'Data Structures in Python', 'Introduction to Artificial Intelligence', 'Python Data Processing Basics', 'Git and Version Control Basics']
+- sim_ii1 (information-engineering/intermediate): P@5 = 0.00 | top5: ['Python Basics', 'Data Structures in Python', 'Introduction to Artificial Intelligence', 'Python Data Processing Basics', 'Git and Version Control Basics']
+- sim_ii2 (information-engineering/intermediate): P@5 = 0.00 | top5: ['Python Basics', 'Data Structures in Python', 'Introduction to Artificial Intelligence', 'Python Data Processing Basics', 'Git and Version Control Basics']
+- sim_ia1 (information-engineering/advanced): P@5 = 0.00 | top5: ['Python Basics', 'Data Structures in Python', 'Introduction to Artificial Intelligence', 'Python Data Processing Basics', 'Git and Version Control Basics']
+- sim_ia2 (information-engineering/advanced): P@5 = 0.00 | top5: ['Python Basics', 'Data Structures in Python', 'Introduction to Artificial Intelligence', 'Python Data Processing Basics', 'Git and Version Control Basics']
+
+## weighted — mean Precision@5: 0.533
+- sim_mf1 (meteorology-geoscience/foundation): P@5 = 0.40 | top5: ['Layers of the Atmosphere', 'Wind and Atmospheric Pressure', 'Stull, Practical Meteorology — Atmosphere Basics', 'Stull, Practical Meteorology — Atmospheric Forces and Winds', 'Acquisition and  Construction of Knowledge  Graph']
+- sim_mf2 (meteorology-geoscience/foundation): P@5 = 0.80 | top5: ['Weather Observation: Instruments and Measurements', 'Climate Zones of the Earth', 'Humidity and Water Vapour', 'Case Task: Humidity and Dew Point Computation', 'Stull, Practical Meteorology — Water Vapour']
+- sim_mi1 (meteorology-geoscience/intermediate): P@5 = 0.60 | top5: ['Synoptic Patterns: Fronts, Cyclones, and Anticyclones', 'Air Masses and Atmospheric Stability', 'Case Task: Interpret a Surface Weather Map', 'Stull, Practical Meteorology — Atmospheric Stability', 'Stull, Practical Meteorology — General Circulation']
+- sim_mi2 (meteorology-geoscience/intermediate): P@5 = 0.60 | top5: ['Atmospheric Physics: Radiation and Energy Balance', 'Numerical Weather Prediction: The Basics', 'Clouds and Precipitation Physics', 'Stull, Practical Meteorology — Solar and Infrared Radiation', 'Stull, Practical Meteorology — Thermodynamics']
+- sim_ma1 (meteorology-geoscience/advanced): P@5 = 0.60 | top5: ['Radar Meteorology', 'Satellite Remote Sensing of the Atmosphere', 'Case Task: Radar Analysis of a Severe Storm', 'Skilful Precipitation Nowcasting using Deep Generative Models of Radar', 'MetNet: A Neural Weather Model for Precipitation Forecasting']
+- sim_ma2 (meteorology-geoscience/advanced): P@5 = 0.40 | top5: ['Ensemble Forecasting', 'Climate Models', 'Stull, Practical Meteorology — Tropical Cyclones', 'Stull, Practical Meteorology — Ensemble Forecasting', 'Case: Read an Ensemble Spaghetti Plot']
+- sim_if1 (information-engineering/foundation): P@5 = 0.60 | top5: ['Python Basics', 'Python Data Processing Basics', 'Git and Version Control Basics', 'Data Visualization Basics', 'Case Task: Parse a Weather Data File']
+- sim_if2 (information-engineering/foundation): P@5 = 0.40 | top5: ['Data Structures in Python', 'Introduction to Artificial Intelligence', 'Acquisition and  Construction of Knowledge  Graph', 'Case: Choose the Right Data Structure', 'Case: Implement a Stack and a Queue']
+- sim_ii1 (information-engineering/intermediate): P@5 = 0.20 | top5: ['Neural Networks: An Introduction', 'Dive into Deep Learning (full text)', 'Mathematics for Machine Learning (full text)', 'Deep Residual Learning for Image Recognition', 'Adam: A Method for Stochastic Optimization']
+- sim_ii2 (information-engineering/intermediate): P@5 = 0.60 | top5: ['Machine Learning Basics', 'Data Preprocessing', 'Classification versus Regression', 'Case Task: Build a k-NN Weather Classifier', 'Dive into Deep Learning (full text)']
+- sim_ia1 (information-engineering/advanced): P@5 = 0.60 | top5: ['Retrieval-Augmented Generation (RAG)', 'Large Language Model Prompting', 'Case Task: Build a Mini RAG System over Course Notes', 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks', 'Chain-of-Thought Prompting Elicits Reasoning in Large Language Models']
+- sim_ia2 (information-engineering/advanced): P@5 = 0.60 | top5: ['Transformers and Attention', 'Advanced Model Evaluation', 'LLM Fine-Tuning: Core Concepts', 'Attention Is All You Need', 'BERT: Pre-training of Deep Bidirectional Transformers']
+
+Initial weights S = 0.4P + 0.4K + 0.2D are teacher-review values, not validated optimal parameters.

@@ -35,6 +35,19 @@ def test_run_rag_captures_llm_errors(monkeypatch):
     assert "ERROR" in rows[0]["answer"]
 
 
+def test_summarize_handles_direct_mode_rows():
+    """Direct-LLM rows have no recall/citation fields — summarize must tolerate."""
+    from scripts.eval_qa import summarize
+
+    rows = [
+        {"id": 1, "answerable": True, "judged": "CORRECT", "abstained": False,
+         "latency_ms": 100.0, "citations": [], "answer": "x"},
+    ]
+    report = summarize(rows, "direct")
+    assert "Correctness (judged): 1/1" in report
+    assert "Recall@5: n/a" in report
+
+
 def test_run_rag_abstain_row_not_judged(monkeypatch):
     monkeypatch.setenv("ABSTAIN_THRESHOLD", "0.95")
     rows = run_rag(Settings(), BoomLLM(), OKStore(), {"T": 1}, [_item()], "filtered")
