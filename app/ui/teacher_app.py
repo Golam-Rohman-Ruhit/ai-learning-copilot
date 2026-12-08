@@ -30,23 +30,19 @@ def get_api() -> httpx.Client:
 
 def render_login():
     st.title("🧑‍🏫 AI Learning Copilot — Teacher")
-    st.caption("Teachers: enter any name plus the teacher password.")
-    username = st.text_input("Username", placeholder="e.g. Teacher Rahim")
-    access_code = st.text_input("Teacher password", type="password")
+    st.caption("Teacher accounts: usernames must start with `teacher_` (e.g. teacher_ann).")
+    username = st.text_input("Username", placeholder="teacher_ann")
     if st.button("Enter", type="primary") and username.strip():
         with get_api() as api:
             try:
-                response = api.post(
-                    "/auth/login",
-                    json={"username": username.strip(), "access_code": access_code},
-                )
+                response = api.post("/auth/login", json={"username": username.strip()})
                 response.raise_for_status()
             except httpx.HTTPError as exc:
                 st.error(f"Cannot reach the backend at {API_BASE}: {exc}")
                 return
         body = response.json()
         if body["role"] != "teacher":
-            st.error("Wrong teacher password — you are logged in as a student only.")
+            st.error("This is not a teacher account — username must start with teacher_")
             return
         st.session_state["token"] = body["token"]
         st.session_state["username"] = body["username"]
@@ -54,76 +50,42 @@ def render_login():
 
 
 def render_upload():
-    st.header("Give it anything — file or pasted text")
+    st.header("Upload a resource")
     file = st.file_uploader(
-        "Drop a file (PDF / DOCX / PPTX / MD / TXT)",
+        "File (PDF / DOCX / PPTX / MD / TXT)",
         type=["pdf", "docx", "pptx", "md", "txt"],
     )
-    pasted = st.text_area(
-        "…or type/paste text directly",
-        placeholder="Paste any text here — the system will parse, chunk, index and tag it.",
-        height=140,
-    )
     title = st.text_input("Title")
-    smart = st.toggle("Smart upload — auto-detect tags from the content", value=True)
-    index_now = st.toggle("Index immediately (skip review queue)", value=True)
-    if not smart:
-        discipline = st.selectbox("Discipline", DISCIPLINES, key="up_discipline")
-        level = st.selectbox("Level", LEVELS, key="up_level")
-        allowed_kps = TAG_DICT.get(discipline, {}).get(level, [])
-        kps = st.multiselect("Knowledge points", options=allowed_kps)
-        resource_type = st.selectbox("Resource type", RESOURCE_TYPES)
-        source = st.text_input("Source (author, course, license)", "")
-    can_submit = (file is not None or pasted.strip()) and title.strip()
-    if st.button("Process & upload", type="primary", disabled=not can_submit):
-        files = None
-        if file is not None:
-            files = {"file": (file.name, file.getvalue(), file.type or "text/plain")}
+    discipline = st.selectbox("Discipline", DISCIPLINES, key="up_discipline")
+    level = st.selectbox("Level", LEVELS, key="up_level")
+    allowed_kps = TAG_DICT.get(discipline, {}).get(level, [])
+    kps = st.multiselect("Knowledge points", options=allowed_kps)
+    resource_type = st.selectbox("Resource type", RESOURCE_TYPES)
+    source = st.text_input("Source (author, course, license)", "")
+    if st.button("Upload", type="primary") and file is not None and title.strip():
+        files = {"file": (file.name, file.getvalue(), file.type or "text/plain")}
         data = {
             "title": title,
-            "text": pasted,
-            "auto_tag": "true" if smart else "false",
-            "auto_approve": "true" if index_now else "false",
+            "discipline": discipline,
+            "level": level,
+            "knowledge_points": ",".join(kps),
+            "resource_type": resource_type,
+            "source": source,
         }
-        if not smart:
-            data.update({
-                "discipline": discipline,
-                "level": level,
-                "knowledge_points": ",".join(kps),
-                "resource_type": resource_type,
-                "source": source,
-            })
-        with st.spinner("Parsing → chunking → vector indexing → tagging…"):
-            with get_api() as api:
-                try:
-                    response = api.post("/resources/upload", files=files, data=data)
-                except httpx.HTTPError as exc:
-                    st.error(f"Backend error: {exc}")
-                    return
+        with get_api() as api:
+            try:
+                response = api.post("/resources/upload", files=files, data=data)
+            except httpx.HTTPError as exc:
+                st.error(f"Backend error: {exc}")
+                return
         if response.status_code != 200:
             st.error(f"{response.status_code}: {response.json().get('detail')}")
             return
-        body = response.json()
-        st.success(
-            f"Done — status **{body['status']}**, {body['chunk_count']} chunks indexed. "
-            f"Tags: {body['discipline']} / {body['level']} / "
-            f"{', '.join(body['knowledge_points'])}"
-        )
+        st.success(f"Uploaded — status **pending** (resource id {response.json()['id']})")
 
 
 def render_batch_import():
     st.header("Batch import (books & papers)")
-    with get_api() as api:
-        try:
-            meter = api.get("/kb/storage").json()
-        except httpx.HTTPError:
-            meter = None
-    if meter:
-        percent = 100.0 * meter["used_bytes"] / meter["budget_bytes"]
-        st.progress(min(percent / 100.0, 1.0))
-        st.caption(meter["message"])
-        if percent >= 90:
-            st.error("⚠️ Hard 9.5 GB limit approaching — importing is blocked.")
     st.caption(
         "Drop files + a manifest.json into `data/teacher_materials/` (or add open "
         "corpus entries), then click below. New resources are indexed automatically; "

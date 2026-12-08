@@ -16,16 +16,12 @@ class FakeLLM:
         return self.answer
 
 
-TEACHER_CODE = "test-code"
-
-
 @pytest.fixture
 def app(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
     monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
     monkeypatch.setenv("SECRET_KEY", "test-secret")
-    monkeypatch.setenv("TEACHER_ACCESS_CODE", TEACHER_CODE)
-    settings = Settings(_env_file=None)  # hermetic — never reads the real .env
+    settings = Settings()
     from app.main import create_app
 
     return create_app(settings=settings, store=None, embedding_fn=FakeEmbeddings(), llm=FakeLLM())
@@ -37,8 +33,8 @@ def client(app):
         yield c
 
 
-def login(client, username, access_code=""):
-    response = client.post("/auth/login", json={"username": username, "access_code": access_code})
+def login(client, username):
+    response = client.post("/auth/login", json={"username": username})
     assert response.status_code == 200
     return response.json()["token"]
 
@@ -47,9 +43,8 @@ def student_headers(client, name="stu1"):
     return {"Authorization": f"Bearer {login(client, name)}"}
 
 
-def teacher_headers(client, name="Teacher Rahim"):
-    """Any username works for teachers — the access code is the gate."""
-    return {"Authorization": f"Bearer {login(client, name, access_code=TEACHER_CODE)}"}
+def teacher_headers(client, name="teacher_ann"):
+    return {"Authorization": f"Bearer {login(client, name)}"}
 
 
 def upload(client, headers, content=b"alpha weather systems explained", title="T1", **extra):
@@ -77,9 +72,9 @@ def test_login_creates_student(client):
 
 
 def test_login_teacher_role(client):
-    token = login(client, "Teacher Rahim", access_code=TEACHER_CODE)
+    token = login(client, "teacher_ann")
     response = client.get("/logs", headers={"Authorization": f"Bearer {token}"})
-    assert response.status_code == 200  # teacher role granted by the code
+    assert response.status_code == 200  # teacher role granted
 
 
 def test_upload_requires_teacher(client):
@@ -275,160 +270,6 @@ def test_upload_streams_large_file(client):
                          f"{response.json()['id']}.txt")
     assert os.path.exists(saved)
     assert os.path.getsize(saved) == len(content)
-
-
-def test_upload_auto_tag_suggests_metadata(client):
-    """Teacher gives ANY file with no tags — the system suggests discipline/level/KPs."""
-    headers = teacher_headers(client)
-    content = b"alpha The atmosphere and weather: air pressure, wind, clouds, humidity, precipitation."
-    response = client.post(
-        "/resources/upload",
-        headers=headers,
-        files={"file": ("auto.txt", content, "text/plain")},
-        data={"title": "Auto Tagged Doc", "auto_tag": "true"},
-    )
-    assert response.status_code == 200
-    body = response.json()
-    assert body["status"] == "pending"
-    assert body["discipline"] in ("meteorology-geoscience", "information-engineering")
-    assert body["knowledge_points"]
-
-
-def test_upload_auto_tag_and_index_now(client):
-    """One-click path: auto-tag + index immediately (approved, searchable at once)."""
-    headers = teacher_headers(client)
-    content = b"alpha The atmosphere and weather: air pressure, wind, clouds, humidity, precipitation."
-    response = client.post(
-        "/resources/upload",
-        headers=headers,
-        files={"file": ("fast.txt", content, "text/plain")},
-        data={"title": "Fast Indexed Doc", "auto_tag": "true", "auto_approve": "true"},
-    )
-    assert response.status_code == 200
-    body = response.json()
-    assert body["status"] == "approved"
-    assert body["chunk_count"] >= 1
-    ask = client.get(
-        "/qa/ask", params={"question": "alpha weather", "discipline": body["discipline"]},
-        headers=student_headers(client, "stu_fast"),
-    )
-    assert ask.json()["abstained"] is False
-
-
-def test_upload_text_direct_paste(client):
-    """Teacher can type/paste ANY text — no file needed; same pipeline."""
-    headers = teacher_headers(client)
-    text = "alpha The atmosphere and weather systems: air pressure, wind and clouds. " * 5
-    response = client.post(
-        "/resources/upload",
-        headers=headers,
-        data={
-            "title": "Pasted Text Doc", "text": text,
-            "auto_tag": "true", "auto_approve": "true",
-        },
-    )
-    assert response.status_code == 200
-    body = response.json()
-    assert body["status"] == "approved"
-    assert body["chunk_count"] >= 1
-    ask = client.get(
-        "/qa/ask", params={"question": "alpha weather", "discipline": body["discipline"]},
-        headers=student_headers(client, "stu_paste"),
-    )
-    assert ask.json()["abstained"] is False
-
-
-def test_upload_without_file_or_text_rejected(client):
-    response = client.post(
-        "/resources/upload",
-        headers=teacher_headers(client),
-        data={"title": "Nothing"},
-    )
-    assert response.status_code == 400
-
-
-def test_qa_citations_include_pages_and_source_file(client):
-    """Citations must carry the PDF page so students can read the source."""
-    import io
-
-    import pymupdf
-
-    pdf_buf = io.BytesIO()
-    doc = pymupdf.open()
-    for text in ("alpha First page about weather.", "alpha Second page about clouds."):
-        page = doc.new_page()
-        page.insert_text((72, 72), text)
-    doc.save(pdf_buf)
-    doc.close()
-
-    headers = teacher_headers(client)
-    up = client.post(
-        "/resources/upload",
-        headers=headers,
-        files={"file": ("pages.pdf", pdf_buf.getvalue(), "application/pdf")},
-        data={"title": "Paged Doc", "knowledge_points": "atmosphere-basics",
-              "discipline": "meteorology-geoscience", "level": "foundation",
-              "auto_approve": "true"},
-    )
-    assert up.status_code == 200
-    rid = up.json()["id"]
-    ask = client.get(
-        "/qa/ask", params={"question": "alpha clouds", "discipline": "meteorology-geoscience"},
-        headers=student_headers(client, "stu_pages"),
-    )
-    body = ask.json()
-    assert body["abstained"] is False
-    assert any(c.get("page", 0) >= 1 for c in body["citations"])
-
-    source = client.get(f"/kb/resource/{rid}/file", headers=student_headers(client, "stu_pages"))
-    assert source.status_code == 200
-    assert source.content  # readable source bytes
-
-
-def test_page_preview_renders_png(client):
-    """Students see the actual book page as an image preview."""
-    import io
-
-    import pymupdf
-
-    pdf_buf = io.BytesIO()
-    doc = pymupdf.open()
-    for text in ("alpha First page.", "alpha Second page."):
-        page = doc.new_page()
-        page.insert_text((72, 72), text)
-    doc.save(pdf_buf)
-    doc.close()
-
-    headers = teacher_headers(client)
-    up = client.post(
-        "/resources/upload",
-        headers=headers,
-        files={"file": ("preview.pdf", pdf_buf.getvalue(), "application/pdf")},
-        data={"title": "Preview Doc", "knowledge_points": "atmosphere-basics",
-              "discipline": "meteorology-geoscience", "level": "foundation",
-              "auto_approve": "true"},
-    )
-    assert up.status_code == 200
-    rid = up.json()["id"]
-    preview = client.get(
-        f"/kb/resource/{rid}/page/2/image",
-        headers=student_headers(client, "stu_prev"),
-    )
-    assert preview.status_code == 200
-    assert preview.content[:4] == b"\x89PNG"
-    missing = client.get(f"/kb/resource/{rid}/page/99/image", headers=student_headers(client, "stu_prev"))
-    assert missing.status_code == 404
-
-
-def test_source_file_student_only_and_approved_only(client):
-    headers = teacher_headers(client)
-    up = upload(client, headers, title="Pending Source")
-    rid = up.json()["id"]
-    student = student_headers(client, "stu_src")
-    assert client.get(f"/kb/resource/{rid}/file", headers=student).status_code == 404
-    assert client.get(f"/kb/resource/{rid}/file").status_code == 401
-    client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
-    assert client.get(f"/kb/resource/{rid}/file", headers=student).status_code == 200
 
 
 def test_batch_reseed_endpoint(client):

@@ -11,48 +11,13 @@ from app.api.deps import get_db
 from app.config import PROJECT_ROOT
 from app.db import crud
 from app.db.models import Resource
-from fastapi.responses import FileResponse, Response
-
-from app.ingestion.chunker import chunk_with_pages
-from app.ingestion.parsers import (
-    SUPPORTED_EXTENSIONS,
-    IngestionError,
-    parse_document,
-    parse_document_with_pages,
-)
-from app.kb.auto_tag import suggest_tags
+from app.ingestion.chunker import chunk_text
+from app.ingestion.parsers import SUPPORTED_EXTENSIONS, IngestionError, parse_document
 from app.kb.tags import validate_tags
 from app.security import require_role
 from scripts.seed_kb import SeedReport, load_manifests, seed_entries
 
-from app.storage_budget import budget_bytes, check_budget, storage_message
-
 router = APIRouter(tags=["kb-admin"])
-
-
-def _dir_bytes(path: Path) -> int:
-    if not path.exists():
-        return 0
-    return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
-
-
-def _used_bytes() -> int:
-    return _dir_bytes(PROJECT_ROOT / "data") + _dir_bytes(PROJECT_ROOT / "chroma_db")
-
-
-@router.get("/kb/storage")
-def storage(
-    request: Request = None,
-    db: Session = Depends(get_db),
-    user: dict = Depends(require_role("teacher")),
-):
-    """Live storage meter against the hard budget (9.5 GB) with reminder."""
-    used = _used_bytes()
-    return {
-        "used_bytes": used,
-        "budget_bytes": int(budget_bytes(request.app.state.settings)),
-        "message": storage_message(used, request.app.state.settings),
-    }
 
 
 def _resource_dict(r: Resource) -> dict:
@@ -84,38 +49,32 @@ def list_resources(
 
 @router.post("/resources/upload")
 async def upload_resource(
-    file: UploadFile | None = File(None),
+    file: UploadFile = File(...),
     title: str = Form(...),
-    text: str = Form(""),
-    discipline: str = Form(""),
-    level: str = Form(""),
-    knowledge_points: str = Form(""),
+    discipline: str = Form(...),
+    level: str = Form(...),
+    knowledge_points: str = Form(...),
     resource_type: str = Form("document"),
     source: str = Form(""),
-    auto_tag: bool = Form(False),
-    auto_approve: bool = Form(False),
     request: Request = None,
     db: Session = Depends(get_db),
     user: dict = Depends(require_role("teacher")),
 ):
-    """Give it ANY document — a file OR pasted text. With auto_tag the system
-    suggests discipline/level/KPs from the content; with auto_approve it chunks
-    + indexes immediately."""
-    if file is None and not text.strip():
-        raise HTTPException(status_code=400, detail="Provide a file or text to upload")
-
-    if file is not None:
-        suffix = Path(file.filename or "upload").suffix.lower()
-        if suffix not in SUPPORTED_EXTENSIONS:
-            raise HTTPException(status_code=400, detail=f"Unsupported file type '{suffix}'")
-    else:
-        suffix = ".txt"
+    kps = [kp.strip() for kp in knowledge_points.split(",") if kp.strip()]
+    if not kps:
+        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
+    ok, errors, warnings = validate_tags(discipline, level, kps)
+    if not ok:
+        raise HTTPException(status_code=400, detail="; ".join(errors))
+    suffix = Path(file.filename or "upload").suffix.lower()
+    if suffix not in SUPPORTED_EXTENSIONS:
+        raise HTTPException(status_code=400, detail=f"Unsupported file type '{suffix}'")
 
     resource = Resource(
         title=title,
         discipline=discipline,
         level=level,
-        knowledge_points=[],
+        knowledge_points=kps,
         resource_type=resource_type,
         source=source,
         status="pending",
@@ -126,117 +85,25 @@ async def upload_resource(
     upload_dir = PROJECT_ROOT / "data" / "uploaded"
     upload_dir.mkdir(parents=True, exist_ok=True)
     save_path = upload_dir / f"{resource.id}{suffix}"
-    if file is not None:
-        # Stream to disk in 1 MB chunks — multi-GB uploads never enter RAM.
-        CHUNK_BYTES = 1024 * 1024
-        with save_path.open("wb") as out:
-            while chunk := await file.read(CHUNK_BYTES):
-                out.write(chunk)
-    else:
-        save_path.write_text(text, encoding="utf-8")
+    # Stream to disk in 1 MB chunks — multi-GB uploads never enter RAM.
+    CHUNK_BYTES = 1024 * 1024
+    with save_path.open("wb") as out:
+        while chunk := await file.read(CHUNK_BYTES):
+            out.write(chunk)
     if save_path.stat().st_size == 0:
         save_path.unlink(missing_ok=True)
         db.rollback()
-        raise HTTPException(status_code=400, detail="Empty content")
-    ok, budget_message = check_budget(_used_bytes(), settings=request.app.state.settings)
-    if not ok:
-        save_path.unlink(missing_ok=True)
-        db.rollback()
-        raise HTTPException(status_code=413, detail=budget_message)
+        raise HTTPException(status_code=400, detail="Empty file")
     try:
-        parsed = parse_document_with_pages(save_path)
+        parse_document(save_path)
     except IngestionError as exc:
         save_path.unlink(missing_ok=True)
         db.rollback()
         raise HTTPException(status_code=400, detail=str(exc))
     resource.file_path = str(save_path.relative_to(PROJECT_ROOT))
-
-    kps = [kp.strip() for kp in knowledge_points.split(",") if kp.strip()]
-    if auto_tag and not kps:
-        suggestion = suggest_tags(parsed, request.app.state.store)
-        if suggestion["discipline"] is None:
-            save_path.unlink(missing_ok=True)
-            db.rollback()
-            raise HTTPException(
-                status_code=400,
-                detail="Could not auto-tag this document — please set tags manually.",
-            )
-        discipline = suggestion["discipline"]
-        level = suggestion["level"]
-        kps = suggestion["knowledge_points"]
-    if not kps:
-        raise HTTPException(status_code=400, detail="knowledge_points must not be empty")
-    ok, errors, _ = validate_tags(discipline, level, kps)
-    if not ok:
-        save_path.unlink(missing_ok=True)
-        db.rollback()
-        raise HTTPException(status_code=400, detail="; ".join(errors))
-    resource.discipline = discipline
-    resource.level = level
-    resource.knowledge_points = kps
-
-    if auto_approve:
-        chunk_pages = chunk_with_pages(parsed)
-        chunks = [chunk for chunk, _page in chunk_pages]
-        pages = [page for _chunk, page in chunk_pages]
-        request.app.state.store.delete_resource(resource.id)
-        request.app.state.store.add_chunks(
-            resource.id, resource.title, resource.discipline, resource.level,
-            resource.knowledge_points, "approved", chunks, pages=pages,
-        )
-        resource.status = "approved"
-        resource.chunk_count = len(chunks)
-    crud.add_activity_log(
-        db, user["username"], "resource_upload",
-        {"title": title, "auto_tag": auto_tag, "auto_approve": auto_approve},
-    )
+    crud.add_activity_log(db, user["username"], "resource_upload", {"title": title})
     db.commit()
     return _resource_dict(resource)
-
-
-@router.get("/kb/resource/{resource_id}/file")
-def resource_file(
-    resource_id: int,
-    db: Session = Depends(get_db),
-    user: dict = Depends(require_role("student")),
-):
-    """Serve the readable source of an approved resource (page-exact reading)."""
-    resource = db.get(Resource, resource_id)
-    if resource is None or resource.status != "approved":
-        raise HTTPException(status_code=404, detail="Approved resource not found")
-    path = PROJECT_ROOT / resource.file_path
-    if not path.exists():
-        raise HTTPException(status_code=404, detail="Source file missing")
-    return FileResponse(path, media_type="application/octet-stream",
-                        filename=f"{resource.title[:60]}{path.suffix}")
-
-
-@router.get("/kb/resource/{resource_id}/page/{page}/image")
-def resource_page_image(
-    resource_id: int,
-    page: int,
-    db: Session = Depends(get_db),
-    user: dict = Depends(require_role("student")),
-):
-    """Render an approved resource's PDF page as a PNG preview."""
-    resource = db.get(Resource, resource_id)
-    if resource is None or resource.status != "approved":
-        raise HTTPException(status_code=404, detail="Approved resource not found")
-    path = PROJECT_ROOT / resource.file_path
-    if path.suffix.lower() != ".pdf" or not path.exists():
-        raise HTTPException(status_code=404, detail="Preview available for PDF sources only")
-    try:
-        import pymupdf
-
-        doc = pymupdf.open(path)
-        if page < 1 or page > len(doc):
-            raise HTTPException(status_code=404, detail=f"Page {page} out of range")
-        pixmap = doc[page - 1].get_pixmap(matrix=pymupdf.Matrix(1.5, 1.5))
-        return Response(content=pixmap.tobytes("png"), media_type="image/png")
-    except HTTPException:
-        raise
-    except Exception as exc:  # noqa: BLE001
-        raise HTTPException(status_code=500, detail=f"Preview failed: {exc}")
 
 
 @router.post("/kb/reseed")
@@ -247,9 +114,6 @@ def reseed(
 ):
     """One-click batch import: index everything in the seed/open-corpus/teacher
     manifests that is not already in the KB. Idempotent."""
-    ok, budget_message = check_budget(_used_bytes(), settings=request.app.state.settings)
-    if not ok:
-        raise HTTPException(status_code=413, detail=budget_message)
     existing_titles = {r.title for r in db.execute(select(Resource)).scalars().all()}
     report = seed_entries(db, request.app.state.store, load_manifests(), existing_titles, SeedReport())
     db.commit()
@@ -306,15 +170,12 @@ def edit_resource(
         resource.source = body.source
     if resource.status == "approved":
         try:
-            text = parse_document_with_pages(PROJECT_ROOT / resource.file_path)
-            chunk_pages = chunk_with_pages(text)
-            chunks = [chunk for chunk, _page in chunk_pages]
-            pages = [page for _chunk, page in chunk_pages]
+            text = parse_document(PROJECT_ROOT / resource.file_path)
+            chunks = chunk_text(text)
             request.app.state.store.delete_resource(resource_id)
             request.app.state.store.add_chunks(
                 resource.id, resource.title, resource.discipline,
                 resource.level, resource.knowledge_points, "approved", chunks,
-                pages=pages,
             )
             resource.chunk_count = len(chunks)
         except Exception as exc:  # noqa: BLE001 — revert tags on re-index failure
@@ -349,17 +210,14 @@ def review_resource(
         request.app.state.store.delete_resource(resource_id)
     else:  # approved
         try:
-            text = parse_document_with_pages(PROJECT_ROOT / resource.file_path)
-            chunk_pages = chunk_with_pages(text)
-            chunks = [chunk for chunk, _page in chunk_pages]
-            pages = [page for _chunk, page in chunk_pages]
+            text = parse_document(PROJECT_ROOT / resource.file_path)
+            chunks = chunk_text(text)
             # Re-index cleanly: delete first so stale/orphan chunks from a
             # previous approval never survive.
             request.app.state.store.delete_resource(resource_id)
             request.app.state.store.add_chunks(
                 resource.id, resource.title, resource.discipline,
                 resource.level, resource.knowledge_points, "approved", chunks,
-                pages=pages,
             )
             resource.chunk_count = len(chunks)
             db.commit()
