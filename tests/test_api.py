@@ -131,6 +131,21 @@ def test_upload_pending_not_searchable_then_approved_searchable(client):
     assert body["citations"], "approved resource must be cited"
 
 
+def test_qa_direct_mode_answers_without_citations(client):
+    """The website's third mode: direct LLM (no retrieval, no citations)."""
+    ask = client.get(
+        "/qa/ask", params={"question": "What is weather?", "mode": "direct",
+                           "discipline": "meteorology-geoscience"},
+        headers=student_headers(client, "stu_direct"),
+    )
+    assert ask.status_code == 200
+    body = ask.json()
+    assert body["abstained"] is False
+    assert body["mode"] == "direct"
+    assert body["text"] == "Answer citing [1]."  # FakeLLM, retrieval skipped
+    assert body["citations"] == []
+
+
 def test_qa_abstains_no_kb(client):
     response = client.get(
         "/qa/ask",
