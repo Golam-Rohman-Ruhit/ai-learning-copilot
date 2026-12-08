@@ -52,11 +52,11 @@ See docs/evaluation/expC_cases.md (14 automated cases, all passing).
 
 ## Figures
 
-- ![correctness](../../results/figures/expA_correctness.png)
-- ![recall/citation](../../results/figures/expA_recall_citation.png)
-- ![latency](../../results/figures/expA_latency.png)
-- ![expB](../../results/figures/expB_paired.png)
-- ![evidence](../../results/figures/expA_evidence.png)
+- ![correctness](results/figures/expA_correctness.png)
+- ![recall/citation](results/figures/expA_recall_citation.png)
+- ![latency](results/figures/expA_latency.png)
+- ![expB](results/figures/expB_paired.png)
+- ![evidence](results/figures/expA_evidence.png)
 
 ## Error analysis
 

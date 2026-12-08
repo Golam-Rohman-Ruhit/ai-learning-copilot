@@ -10,6 +10,7 @@ Requires a configured LLM key (.env) and a seeded knowledge base. Raw results an
 failure cases are retained under results/expA_<mode>.json plus a report.
 """
 import argparse
+import os
 import json
 import sys
 import time
@@ -174,9 +175,14 @@ def summarize(rows: list[dict], mode: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Experiment A for one mode")
     parser.add_argument("--mode", required=True, choices=["direct", "baseline_rag", "filtered_rag"])
+    parser.add_argument("--provider", default="", help="force a single LLM provider (model ablation)")
+    parser.add_argument("--label", default="", help="output-file label for ablated runs")
     parser.add_argument("--limit", type=int, default=0, help="limit questions (debug)")
     args = parser.parse_args()
 
+    if args.provider:
+        os.environ["LLM_PROVIDER"] = args.provider
+        os.environ["LLM_FALLBACK_PROVIDERS"] = "[]"  # exact single-model comparison
     settings = Settings()
     if not settings.has_llm_key:
         sys.exit("No LLM API key configured — set keys in .env first")
@@ -200,10 +206,11 @@ def main() -> None:
         )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"expA_{args.mode}.json"
+    slug = f"{args.mode}_{args.label}" if args.label else args.mode
+    out = RESULTS_DIR / f"expA_{slug}.json"
     out.write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    report = RESULTS_DIR / f"expA_{args.mode}.md"
-    report.write_text(summarize(rows, args.mode), encoding="utf-8")
+    report = RESULTS_DIR / f"expA_{slug}.md"
+    report.write_text(summarize(rows, slug), encoding="utf-8")
     print(f"Wrote {out} and {report}")
 
 
