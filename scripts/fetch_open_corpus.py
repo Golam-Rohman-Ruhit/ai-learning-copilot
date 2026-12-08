@@ -59,30 +59,6 @@ FIXED_SOURCES = [
      "meteorology-geoscience", "intermediate", ["numerical-prediction-basics"], "textbook",
      "Hyndman & Athanasopoulos — otexts.com/fpp3 (free official PDF)",
      "https://otexts.com/fpp3/fpp3.pdf"),
-    ("osx-calc1", "OpenStax: Calculus Volume 1 (full text)", "mathematics",
-     "intermediate", ["calculus"], "textbook",
-     "OpenStax (CC BY 4.0) — openstax.org",
-     "https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume1-OP.pdf"),
-    ("osx-calc2", "OpenStax: Calculus Volume 2 (full text)", "mathematics",
-     "intermediate", ["calculus"], "textbook",
-     "OpenStax (CC BY 4.0) — openstax.org",
-     "https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume2-OP.pdf"),
-    ("osx-calc3", "OpenStax: Calculus Volume 3 (full text)", "mathematics",
-     "intermediate", ["calculus", "linear-algebra"], "textbook",
-     "OpenStax (CC BY 4.0) — openstax.org",
-     "https://assets.openstax.org/oscms-prodcms/media/documents/CalculusVolume3-OP.pdf"),
-    ("osx-algebra", "OpenStax: College Algebra (full text)", "mathematics",
-     "foundation", ["algebra-basics"], "textbook",
-     "OpenStax (CC BY 4.0) — openstax.org",
-     "https://assets.openstax.org/oscms-prodcms/media/documents/CollegeAlgebra-OP.pdf"),
-    ("osx-stats", "OpenStax: Introductory Statistics (full text)", "mathematics",
-     "foundation", ["statistics-basics", "probability"], "textbook",
-     "OpenStax (CC BY 4.0) — openstax.org",
-     "https://assets.openstax.org/oscms-prodcms/media/documents/IntroductoryStatistics-OP.pdf"),
-    ("osx-precalc", "OpenStax: Precalculus (full text)", "mathematics",
-     "foundation", ["precalculus"], "textbook",
-     "OpenStax (CC BY 4.0) — openstax.org",
-     "https://assets.openstax.org/oscms-prodcms/media/documents/Precalculus-OP.pdf"),
 ]
 
 ARXIV_PAPERS = [
@@ -150,15 +126,6 @@ def fetch(url: str, dest: Path) -> bool:
             with httpx.Client(timeout=180, follow_redirects=True, trust_env=trust_env) as client:
                 response = client.get(url)
                 if response.status_code == 200 and len(response.content) > 10000:
-                    from app.storage_budget import budget_bytes, storage_message
-
-                    used = sum(
-                        f.stat().st_size for f in OUT_DIR.rglob("*") if f.is_file()
-                    )
-                    if used + len(response.content) > budget_bytes():
-                        print(storage_message(used))
-                        print("HARD BUDGET BREAKER: download refused — 9.5 GB limit.")
-                        return False
                     dest.write_bytes(response.content)
                     return True
                 print(f"  [{trust_env}] status {response.status_code} for {url}")
