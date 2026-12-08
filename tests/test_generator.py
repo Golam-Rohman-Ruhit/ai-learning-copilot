@@ -60,8 +60,8 @@ def test_answer_includes_citations_only_from_context():
     result = answer_question(store, llm, "question", "meteorology-geoscience", "foundation")
     assert result.abstained is False
     assert result.text == "Answer citing [1]."
-    assert len(result.citations) == 2
-    assert {c.resource_id for c in result.citations} == {1, 2}
+    assert len(result.citations) == 1  # only the referenced [1] becomes a citation
+    assert result.citations[0].resource_id == 1
     assert result.citations[0].text_excerpt == "first chunk"
 
 
@@ -80,7 +80,8 @@ def test_evidence_score_is_mean_of_top3():
     store = FakeStore(hits)
     llm = FakeLLM()
     result = answer_question(store, llm, "q", "meteorology-geoscience", "foundation", k=5)
-    assert result.evidence_score == pytest.approx((0.9 + 0.8 + 0.7) / 3)
+    # all fixtures are foundation-level and the request is foundation -> +0.10 boost each
+    assert result.evidence_score == pytest.approx((1.0 + 0.9 + 0.8) / 3)
 
 
 def test_prompt_varies_by_level():
@@ -100,6 +101,59 @@ def test_latency_recorded():
     llm = FakeLLM()
     result = answer_question(store, llm, "q", "meteorology-geoscience", "foundation")
     assert result.latency_ms > 0
+
+
+def test_model_generated_abstention_is_detected():
+    """If the LLM answers with the abstain message, abstained must be True."""
+    from app.llm.prompts import ABSTAIN_MESSAGE
+
+    store = FakeStore([_hit("context", score=0.9)])
+    llm = FakeLLM(answer=ABSTAIN_MESSAGE.splitlines()[0])
+    result = answer_question(store, llm, "q", "meteorology-geoscience", "foundation")
+    assert result.abstained is True
+    assert result.citations == []
+
+
+def test_citations_match_referenced_chunks_only():
+    """Retrieved != cited. Only chunks referenced as [n] become citations."""
+    store = FakeStore([
+        _hit("first chunk", rid=1, chunk_index=0),
+        _hit("second chunk", rid=2, chunk_index=1),
+        _hit("third chunk", rid=3, chunk_index=2),
+    ])
+    llm = FakeLLM(answer="The answer is X [1] and Y [3].")
+    result = answer_question(store, llm, "q", "meteorology-geoscience", "foundation")
+    assert [c.resource_id for c in result.citations] == [1, 3]
+
+
+def test_citations_fallback_when_no_markers():
+    """No [n] markers in the answer -> fall back to the top hit only."""
+    store = FakeStore([_hit("first chunk", rid=1, chunk_index=0)])
+    llm = FakeLLM(answer="An answer without citations.")
+    result = answer_question(store, llm, "q", "meteorology-geoscience", "foundation")
+    assert [c.resource_id for c in result.citations] == [1]
+
+
+def test_level_matched_chunks_survive_merge():
+    """Score-only merging can crowd level-matched chunks out of top-5 — boosted."""
+    class LevelSplitStore:
+        def search(self, query, discipline=None, level=None, kps=None, k=5, approved_only=True):
+            if level == "advanced":
+                hit = _hit("level-matched", score=0.60, rid=1)
+                hit.metadata["level"] = "advanced"
+                return [hit]
+            return [
+                _hit("other-level a", score=0.90, rid=2),
+                _hit("other-level b", score=0.85, rid=3),
+                _hit("other-level c", score=0.80, rid=4),
+                _hit("other-level d", score=0.75, rid=5),
+                _hit("other-level e", score=0.70, rid=6),
+            ]
+
+    llm = FakeLLM()
+    result = answer_question(LevelSplitStore(), llm, "q", "meteorology-geoscience", "advanced", k=5)
+    context = llm.calls[0][1]["content"]
+    assert "level-matched" in context  # the boosted chunk must stay in the top-5 context
 
 
 def test_filtered_mode_passes_discipline_and_level():
@@ -132,8 +186,8 @@ def test_kp_filter_merges_plain_hits_to_avoid_false_abstention():
         store, llm, "q", "meteorology-geoscience", "foundation", kps=["atmosphere-basics"]
     )
     assert result.abstained is False
-    assert result.evidence_score == pytest.approx((0.1 + 0.8) / 2)
-    assert len(result.citations) == 2
+    assert result.evidence_score == pytest.approx((0.2 + 0.9) / 2)  # both boosted +0.10
+    assert len(result.citations) == 1  # FakeLLM cites [1] only -> top hit after merge
     assert result.citations[0].text_excerpt == "strong plain hit"
 
 
@@ -147,7 +201,7 @@ def test_kp_matched_hits_rank_first():
         store, llm, "q", "meteorology-geoscience", "foundation", kps=["atmosphere-basics"]
     )
     assert result.citations[0].text_excerpt == "kp matched"
-    assert len(result.citations) == 3
+    assert len(result.citations) == 1
 
 
 def test_level_filter_merges_discipline_wide_hits():
@@ -155,11 +209,13 @@ def test_level_filter_merges_discipline_wide_hits():
     class LevelStore:
         def search(self, query, discipline=None, level=None, kps=None, k=5, approved_only=True):
             if level == "advanced":
-                return [_hit("advanced chunk", score=0.5, rid=1)]
+                hit = _hit("advanced chunk", score=0.5, rid=1)
+                hit.metadata["level"] = "advanced"
+                return [hit]
             return [_hit("foundation chunk with the answer", score=0.8, rid=2)]
 
     llm = FakeLLM()
     result = answer_question(LevelStore(), llm, "q", "meteorology-geoscience", "advanced")
     assert result.abstained is False
-    assert result.evidence_score == pytest.approx((0.8 + 0.5) / 2)
+    assert result.evidence_score == pytest.approx((0.8 + 0.5 + 0.10) / 2)  # level boost included
     assert result.citations[0].text_excerpt == "foundation chunk with the answer"

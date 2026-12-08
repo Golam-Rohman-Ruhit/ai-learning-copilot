@@ -3,7 +3,7 @@
     "id": 1,
     "mode": "filtered",
     "abstained": false,
-    "answer": "根据课程资料，大气中大部分天气现象发生在**对流层**（troposphere）[3]。\n\n对流层是大气的最低层，从地面延伸到大约 8–15 公里高度（赤道地区更高，两极地区更低），几乎所有天气现象都发生在这里 [3]。这一层从下方被地表加热，所以温度随高度升高而降低，平均递减率约为每公里 6.5 摄氏度 [3]。",
+    "answer": "根据提供的课程材料[3]，大气中大部分天气现象发生在**对流层**。材料中明确指出：\n\n> “The troposphere is the lowest layer, extending from the surface to about 8-15 km (higher at the equator, lower at the poles). Nearly all weather occurs here.”\n\n也就是说，天气现象如云、雨、风主要都在对流层这一层产生。这就是根据课本内容给出的答案。",
     "citations": [
       {
         "resource_id": 1,
@@ -27,7 +27,7 @@
       }
     ],
     "evidence_score": 0.6676177779833475,
-    "latency_ms": 35729.415900001186,
+    "latency_ms": 45381.33850000031,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -40,7 +40,7 @@
     "id": 2,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The average mean sea-level atmospheric pressure is about **1013 hectopascals (hPa)** [3].",
+    "answer": "The average mean sea-level atmospheric pressure is about **1013 hectopascals (hPa)**.\n\n[3] explains that atmospheric pressure is “the weight of the air column above a given point.” At sea level, the full column of air above creates this standard pressure, which serves as the baseline reference used in weather reports, aviation, and climate studies. It’s roughly the pressure you’d feel on a calm, typical day at the beach.",
     "citations": [
       {
         "resource_id": 57,
@@ -64,7 +64,7 @@
       }
     ],
     "evidence_score": 0.6873411734898885,
-    "latency_ms": 3640.9836999955587,
+    "latency_ms": 13221.90689999934,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -77,7 +77,7 @@
     "id": 3,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A barometer measures **atmospheric pressure** [2]. In simple terms, it tells you how hard the air around us is pressing down.\n\nHere are a few more details from the course materials:\n\n- Atmospheric-pressure sensors are called barometers, and almost all of them measure the **pressure difference** between the atmospheric pressure on one side and a reference pressure on the other side [5].\n- For most barometers, that reference pressure is a **vacuum** (zero pressure) [5].\n- Pressure is reported in **hectopascals (hPa)**, and mean sea-level pressure is about **1013 hPa** [2].\n\nThere are different types of barometers that measure this pressure in different ways:\n- **Aneroid barometers** use a sealed metal capsule that expands and contracts as pressure changes [2][3].\n- **Mercury barometers** use the height of a mercury column [1][2].",
+    "answer": "A barometer is a tool that measures atmospheric pressure – essentially the weight of the air around us.\n\nAccording to the course materials, a barometer works by sensing the pressure difference between the atmosphere and a reference pressure (usually a vacuum). [5]  \n\nIn a mercury barometer, this is done with a column of mercury inside a glass tube; the height of the mercury rises or falls as atmospheric pressure changes, because the mercury's weight balances the pressure of the air. [1]  \n\nIn an aneroid barometer, a small sealed metal capsule (called an aneroid element) has a vacuum inside. When atmospheric pressure changes, the capsule expands or contracts slightly, and this tiny movement is amplified by levers and gears to move a needle on a dial. [3][2]  \n\nPressure is commonly reported in hectopascals (hPa), where the average pressure at mean sea level is about 1013 hPa. [2]",
     "citations": [
       {
         "resource_id": 57,
@@ -101,7 +101,7 @@
       }
     ],
     "evidence_score": 0.6564294695854187,
-    "latency_ms": 4230.554000001575,
+    "latency_ms": 12123.506999999336,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -114,7 +114,7 @@
     "id": 4,
     "mode": "filtered",
     "abstained": false,
-    "answer": "When air cools, relative humidity rises even though no moisture is added because **cold air can hold less water vapour than warm air** [2][3].\n\nHere's a simple way to think about it:\n\n- **Relative humidity (RH)** is the ratio of the actual vapour pressure to the saturation vapour pressure, expressed as a percentage [2]. In everyday terms, it tells you how \"full\" the air is compared to how much it *could* hold.\n- Warm air can hold more water vapour than cold air, so relative humidity depends on both moisture content and temperature [2].\n- As the air cools, its capacity to hold water vapour shrinks (the saturation value, rs, decreases) [3]. Since the actual amount of water in the air stays the same, the same amount of moisture now fills a larger fraction of that smaller capacity — so the relative humidity goes up [2][3].\n\nA useful analogy: imagine a sponge that shrinks as it gets colder. The amount of water inside doesn't change, but the sponge is now \"fuller\" relative to its smaller size.\n\nThis is also why, if the temperature keeps falling to the dew point, relative humidity reaches 100 percent and condensation (dew, fog, or cloud) begins [4].",
+    "answer": "Relative humidity (RH) is",
     "citations": [
       {
         "resource_id": 4,
@@ -138,8 +138,8 @@
       }
     ],
     "evidence_score": 0.7231354117393494,
-    "latency_ms": 4613.408900004288,
-    "judged": "CORRECT",
+    "latency_ms": 29681.217399999696,
+    "judged": "INCORRECT",
     "answerable": true,
     "gold_resources": [
       "Humidity and Water Vapour"
@@ -151,7 +151,7 @@
     "id": 5,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The Köppen climate group that includes deserts is **Group B – Dry** [1].\n\nGroup B covers arid and semi-arid regions where evaporation is greater than precipitation — that is, more water evaporates than falls as rain or snow. This group includes both deserts and steppes (dry grassland areas) [1].\n\nWithin this group, the table of Köppen climate class names lists specific desert types, such as \"warm desert climate\" (code BWh) and \"cold desert climate\" (code BWk) [2].",
+    "answer": "According to the Köppen system described in the context, deserts are included in **Group B** [1]. Group B is defined as \"Dry: arid and semi-arid regions where evaporation exceeds precipitation, including deserts and steppes\" [1]. The specific climate codes for deserts within this group are BWh (warm desert climate), BWk (cold desert climate), BSh (warm semi-arid climate), and BSk (cold semi-arid climate) [2].",
     "citations": [
       {
         "resource_id": 3,
@@ -175,7 +175,7 @@
       }
     ],
     "evidence_score": 0.5012107094128927,
-    "latency_ms": 4000.759400005336,
+    "latency_ms": 9802.135500000077,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -188,7 +188,7 @@
     "id": 6,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The force that pushes air from higher pressure toward lower pressure is called the **pressure gradient force (PGF)** [2]. Wind is simply air moving from higher pressure toward lower pressure, and the PGF is what drives it [2].\n\nA simple way to think about it: the steeper the pressure difference over a distance, the stronger the wind [2]. On a weather map, closely spaced isobars (lines of equal pressure) mean strong winds [2].\n\nThe same idea appears elsewhere in the materials: the pressure gradient between a low-pressure center and its surroundings drives horizontal winds [3], and air flows toward lower pressure (or lower heights) as it moves into a jet streak [1].",
+    "answer": "The force that drives air from high pressure toward low pressure is the **pressure gradient force (PGF)**. As stated in chunk [2], *\"Wind is air moving from higher pressure toward lower pressure. The force that pushes air is the pressure gradient force (PGF); the steeper the pressure difference over distance, the stronger the wind.\"* On a weather map, closely spaced isobars (lines of equal pressure) indicate a steep pressure gradient, which creates stronger winds [2].",
     "citations": [
       {
         "resource_id": 68,
@@ -212,7 +212,7 @@
       }
     ],
     "evidence_score": 0.6524376273155212,
-    "latency_ms": 4037.338699999964,
+    "latency_ms": 16181.242599999678,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -225,7 +225,7 @@
     "id": 7,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The dew point temperature is the temperature to which air must be cooled at constant pressure for saturation to occur [2]. When the air temperature equals the dew point, relative humidity is 100 percent and condensation (dew, fog, or cloud) begins [2].\n\nA simple way to think about it: the dew point tells you how close the air is to being \"full\" of moisture. The difference between the actual temperature and the dew point is a quick measure of how close the air is to saturation [1][2].\n\nFor example, if the temperature is 25 degrees Celsius and the dew point is 20 degrees, the air is fairly humid; if the temperature falls to 20 degrees overnight, fog may form [1].",
+    "answer": "The dew point temperature is defined as **the temperature to which air must be cooled at constant pressure for saturation to occur**. [2] When the actual air temperature cools down to match the dew point, relative humidity rises to 100 percent, and condensation begins—this produces dew, fog, or clouds. [2]  \n\nThe gap between the current air temperature and the dew point serves as a quick measure of how close the air is to saturation. [1][2] A small difference means the air is already near full capacity; a large difference means it has plenty of room to hold moisture.  \n\nFor example, if the temperature is 25 °C and the dew point is 20 °C, the air is fairly humid. If the temperature falls to 20 °C overnight, the air reaches its dew point and fog may form. [1]  \n\nIn simple terms, you can think of the dew point as the “tipping point” where the air can no longer hold all its moisture, so any further cooling causes water to condense out.",
     "citations": [
       {
         "resource_id": 4,
@@ -249,7 +249,7 @@
       }
     ],
     "evidence_score": 0.6626941760381063,
-    "latency_ms": 4059.862599999178,
+    "latency_ms": 18540.31430000032,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -262,7 +262,7 @@
     "id": 8,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A sea breeze blows inland during the afternoon because the land heats up faster than the sea on a sunny day. The air over the land rises, which lowers the surface pressure there, and the cooler air from the sea then flows inland to replace it [2].\n\nA simple way to picture it: the warm land acts like a low-pressure spot, and air moves toward lower pressure, so the cooler sea air drifts in toward the land [2]. At night the opposite happens, producing a land breeze [2].",
+    "answer": "According to the course material [2], a sea breeze blows inland during the afternoon because **on a sunny day the land heats faster than the sea, so air over land rises, lowering surface pressure, and cooler air from the sea flows inland.**\n\nHere’s a simple everyday analogy to picture it:\n\n🧠 **Analogy:** Imagine two different blankets lying in the sun. The land blanket is thin and absorbs heat quickly, so it gets warm fast. The sea blanket is thick and watery, so it stays cool much longer. As the land heats up, the air right above it warms up too, becomes lighter, and rises (just like warm air rising from a hot radiator). That rising air leaves behind a small area of lower pressure near the ground. Cooler, heavier air from the sea, which has stayed cooler longer, naturally rushes in to fill that low-pressure gap — and that flow is the sea breeze blowing inland.\n\n**Key terms defined using the context [2]:**\n- *“Land heats faster than the sea”* [2]: Land surfaces absorb and retain solar energy more quickly than water does.\n- *“Air over land rises”* [2]: Warm air is less dense and floats upward.\n- *“Lowering surface pressure”* [2]: As warm air leaves the surface, it creates a region of lower atmospheric pressure.\n- *“Cooler air from the sea flows inland”* [2]: The pressure difference pulls the cooler marine air toward the land, creating the breeze.\n\nAll of this is drawn directly from chunk [2] of the provided course materials.",
     "citations": [
       {
         "resource_id": 5,
@@ -286,7 +286,7 @@
       }
     ],
     "evidence_score": 0.687284012635549,
-    "latency_ms": 3959.805399994366,
+    "latency_ms": 10558.043500000167,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -299,7 +299,7 @@
     "id": 9,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The instrument that measures wind speed is called an **anemometer** [1]. This is the general name for any device used to measure wind speed [1].\n\nHere are some types described in the materials:\n\n- **Cup anemometer**: It has cone- or hemisphere-shaped cups mounted on spokes that rotate around a vertical axle. The rotation speed of the axle can be calibrated as a wind speed [1][2].\n- **Hot-wire or hot-film anemometer**: A fine metal wire is heated electrically, and the power needed to keep it hot against the cooling effect of the wind is a measure of wind speed [2].\n- **Pitot tube**: It points into the wind and measures the dynamic pressure as moving air stagnates in a dead-end tube; comparing this with static pressure gives a pressure difference that relates to wind speed [2].\n\nNote: A **wind vane** measures wind *direction*, not speed [3].",
+    "answer": "The instrument that measures wind speed is called an **anemometer**.  \n\n[1] defines it directly: *\"The generic name for a wind-speed measuring device is an anemometer.\"* A common type described is the **cup anemometer**, which has conic or hemispheric cups mounted on spokes that rotate about a vertical axle. When wind blows, it spins the cups — think of it like a pinwheel turning faster in a stronger breeze — and the rotation speed is calibrated to give the wind speed.  \n\n[2] adds other methods: a **hot‑wire anemometer** uses a thin metal wire heated electrically; the power needed to keep it hot against the wind's cooling effect measures speed. A **pitot tube** points into the wind and measures dynamic pressure as the air stagnates in a dead‑end tube, with speed derived from the pressure difference.  \n\n[4] notes that **anemometers mounted on aircraft** can measure wind speed at various heights, using techniques like tracking position between images or GPS‑based drift.  \n\nAll descriptions come strictly from the provided course materials.",
     "citations": [
       {
         "resource_id": 65,
@@ -323,7 +323,7 @@
       }
     ],
     "evidence_score": 0.6912136475245158,
-    "latency_ms": 4061.5412999977707,
+    "latency_ms": 18273.178100000223,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -336,7 +336,7 @@
     "id": 10,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The greenhouse effect is the process by which certain atmospheric gases absorb infrared (IR) radiation emitted by the Earth's surface and re-emit it in all directions, including back toward the surface. This downward IR adds to the solar input, allowing the Earth's surface to reach a higher temperature (Ts) than it would without an atmosphere [3]. Greenhouse gases, chiefly water vapour and carbon dioxide, absorb much of the outgoing infrared radiation; without this trapping of heat, the average surface temperature would be about −18 °C instead of about +15 °C [4].\n\nA few further points from the course materials:\n\n- The effect is not perfectly efficient: some wavelength bands of IR radiation escape directly to space through the so-called \"atmospheric window\" [1].\n- A greenhouse gas (GHG) is defined as an atmospheric gas that absorbs and emits IR radiation; of particular concern are gases that absorb and emit within the 8 to 14 µm wavelength range of the atmospheric window, since increasing their concentrations can close the window through increased atmospheric emissivity, resulting in global warming [2].\n- The term is something of a misnomer: it is called the greenhouse effect \"even though real greenhouses do not work this way\" [3].",
+    "answer": "The greenhouse effect describes how certain atmospheric gases warm the Earth's surface by trapping outgoing infrared radiation. According to the course materials, the Earth's surface emits infrared (IR) radiation after being heated by solar energy [4]. Greenhouse gases—chiefly water vapour and carbon dioxide—absorb much of this outgoing IR radiation [4][1]. Rather than escaping to space, the gases re-emit the IR radiation in all directions, including back toward the surface [3][4]. This downward flux of IR adds to the solar energy already reaching the surface, allowing the Earth to maintain a higher surface temperature (roughly +15 °C) than it would have without an atmosphere (~−18 °C) [4]. The effect is not perfectly efficient: some IR wavelengths pass directly through a spectral \"window\" in the atmosphere to space [1][2]. Greenhouse gases are defined as atmospheric gases that absorb and emit IR radiation, particularly within the 8–14 µm range of the atmospheric window [2]. As their concentrations increase, the window can partially close due to increased atmospheric emissivity, enhancing the warming effect [2].",
     "citations": [
       {
         "resource_id": 73,
@@ -360,7 +360,7 @@
       }
     ],
     "evidence_score": 0.646376351515452,
-    "latency_ms": 4461.569499995676,
+    "latency_ms": 15615.77589999979,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -373,7 +373,7 @@
     "id": 11,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A cold front and a warm front differ in several key respects, as described in the course materials:\n\n**Slope/steepness:** The cold front has a steeper nose (slope ≈ 1:100) than the warm front (slope ≈ 1:300), although wide ranges of slopes have been observed [2]. More generally, cold fronts are steeper, while warm fronts are shallower [1].\n\n**Weather and precipitation:** Cold fronts often produce showers and thunderstorms, followed by clearing and cooler conditions [1]. Warm fronts, being shallower, produce widespread stratiform cloud and steady precipitation ahead of the front [1].\n\n**Temperature change timing:** Significant warming is observed BEFORE passage of a warm front, whereas for the cold front the temperature decreases are observed after passage [3].\n\n**Definition/motion:** A warm front occurs when warm air advances over retreating cold air [1]; advancing cold air at the surface defines the cold front, while the warm front is where the front moves toward the cold airmass [4].\n\nNote that frontal inversions of warm and cold fronts are gentle and of similar temperature change [2].",
+    "answer": "Based on the course materials, cold fronts and warm fronts differ in the following ways:\n\n- **Slope/Structure**: The cold front has a steeper nose, with a slope of approximately 1:100, while the warm front is shallower, with a slope of approximately 1:300 [2].  \n- **Weather Effects**: Cold fronts are steeper and often produce showers and thunderstorms, followed by clearing and cooler conditions [1]. In contrast, warm fronts are shallower and produce widespread stratiform cloud and steady precipitation ahead of the front [1].  \n- **Air Movement**: A cold front occurs when cold air advances at the surface, defining the front's movement toward the cold airmass [2][4]. A warm front occurs when warm air advances over retreating cold air [1].",
     "citations": [
       {
         "resource_id": 7,
@@ -397,7 +397,7 @@
       }
     ],
     "evidence_score": 0.6934686899185181,
-    "latency_ms": 4430.14669999684,
+    "latency_ms": 18244.97599999995,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -410,7 +410,7 @@
     "id": 12,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Data assimilation is necessary for numerical weather prediction because NWP is an initial-value problem: the forecast model must be started from an accurate estimate of the current atmospheric state, and that estimate cannot be obtained from observations alone.\n\nKey reasons, based on the course materials:\n\n1. **Observations alone are insufficient.** All observations are \"indirect, uncertain, unrepresentative, and incomplete\" [3]. In isolation, the global observing system and geophysical models are \"merely necessary but insufficient tools\" for monitoring the atmosphere [3]. DA emerged in the early days of operational NWP precisely from the need for objective analysis to overcome these limitations [3].\n\n2. **DA produces the initial condition (analysis).** The operational pipeline begins with DA, which \"optimally blend[s] tens of millions of heterogeneous observations with short-range forecasts (background) to estimate the current atmospheric state\"; this estimated state (the analysis) \"serves as the initial condition for the prediction model\" [1]. In other words, DA is \"the glue that connects the observing system and the forecast model\" [5].\n\n3. **It combines heterogeneous sources regularly.** Every 6 hours, millions of heterogeneous observations (satellite radiances, aircraft, radiosondes, surface networks, radar) are combined with a short-range background forecast to produce a best-estimate analysis state, using methods such as 4D-Var and ensemble-variational schemes [5].\n\n4. **Better DA improves forecast skill.** As model error becomes harder to reduce in reanalysis-trained models, it becomes essential to reduce the initial-condition error through better data assimilation systems [5].\n\nOne nuance worth noting: analyses are not necessarily expected to be strictly physically consistent, since the goal of DA is to bring the atmospheric state closer to observations, which can produce small deviations from the governing dynamical equations—in contrast to NWP forecasts [4].",
+    "answer": "Data assimilation is necessary for numerical weather prediction because it produces the analysis state that serves as the initial condition for the forecast model. Specifically, \"the operational pipeline begins with data assimilation (DA), optimally blending tens of millions of heterogeneous observations with short-range forecasts (background) to estimate the current atmospheric state. This estimated state (analysis) serves as the initial condition for the prediction model\" [1]. Without this step, the model would lack accurate starting conditions, leading to degraded forecasts.\n\nMoreover, DA acts as \"the glue that connects the observing system and the forecast model,\" combining millions of observations—including satellite radiances, aircraft reports, radiosondes, and surface networks—with a short-range background forecast every six hours to generate a best-estimate analysis state [5]. Since, in isolation, observations are \"indirect, uncertain, unrepresentative, and incomplete\" [3], data assimilation is essential to objectively integrate them with the model, ensuring the forecast begins from a physically reasonable and observationally constrained state.",
     "citations": [
       {
         "resource_id": 569,
@@ -434,7 +434,7 @@
       }
     ],
     "evidence_score": 0.7238882382710775,
-    "latency_ms": 5125.215800006117,
+    "latency_ms": 13457.854899999802,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -447,7 +447,7 @@
     "id": 13,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The average global albedo for solar radiation reflected from Earth is approximately **30%** (A = 30%) [2]. This value represents the average global reflectivity—the portion of incoming sunlight reflected back to space [5].\n\nIt is worth noting that the exact value is difficult to measure precisely, due to natural variability in cloud and snow cover and calibration errors in satellite radiation sensors [5]. The instantaneous global albedo also varies with ice cover, snow cover, cloud cover, soil moisture, topography, and vegetation [2].",
+    "answer": "Earth's average global albedo is approximately **30%** (or 0.3). This represents the planetary albedo—the fraction of incoming sunlight reflected back to space—and is the standard figure used in the course's radiation balance discussions. [2]\n\n*Note:* The chunks also mention Earth's surface albedo (land and sea) as approximately 0.16–0.2 in [1], but the \"Earth's albedo\" typically referred to in climate contexts is the 30% global value from [2].",
     "citations": [
       {
         "resource_id": 528,
@@ -471,7 +471,7 @@
       }
     ],
     "evidence_score": 0.6837783257166544,
-    "latency_ms": 4380.4253000052995,
+    "latency_ms": 23665.490200000022,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -484,7 +484,7 @@
     "id": 14,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Based on the course materials, three mechanisms that lift air to form clouds are:\n\n1. **Surface heating (convection)** — air rises due to its own buoyancy after being heated at the surface, producing cumuliform clouds [1][3].\n2. **Orographic lift** — horizontal winds hit mountains and are forced upward over the terrain [1][2].\n3. **Convergence in low-pressure systems** — air converges and is forced upward in low-pressure systems [1].\n\nThe materials also mention **lifting along fronts** as a further mechanism [1], and note that forced lifting over hills or frontal boundaries tends to produce stratiform clouds [3].",
+    "answer": "Three mechanisms that lift air to form clouds are:\n\n- Surface heating (convection) [1]  \n- Orographic lift, where horizontal winds are forced up over mountains [1][2]  \n- Convergence in low-pressure systems [1]",
     "citations": [
       {
         "resource_id": 9,
@@ -508,7 +508,7 @@
       }
     ],
     "evidence_score": 0.6396235028902689,
-    "latency_ms": 4252.451899999869,
+    "latency_ms": 10879.78109999949,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -521,7 +521,7 @@
     "id": 15,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The Bergeron process is a cold-cloud precipitation mechanism that relies on the fact that saturation vapour pressure over ice is lower than over liquid water [1]. Because of this difference, ice crystals grow at the expense of supercooled droplets [1]. These ice crystals then fall, either melting into rain below the freezing level or reaching the ground as snow [1].",
+    "answer": "The Bergeron process is a cold‑cloud precipitation mechanism that relies on the fact that saturation vapour pressure over ice is lower than over liquid water. In this process, ice crystals grow at the expense of supercooled droplets. As the ice crystals grow, they eventually fall, melting into rain below the freezing level or reaching the ground as snow. Additionally, hail can form when strong updrafts repeatedly carry ice pellets through supercooled regions, adding layers of ice. [1]",
     "citations": [
       {
         "resource_id": 9,
@@ -545,7 +545,7 @@
       }
     ],
     "evidence_score": 0.47506076097488403,
-    "latency_ms": 4020.045500001288,
+    "latency_ms": 7099.593099999765,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -558,7 +558,7 @@
     "id": 16,
     "mode": "filtered",
     "abstained": false,
-    "answer": "In the Northern Hemisphere, air circulates **counterclockwise** around a cyclone (a low-pressure center) [1][5]. This counterclockwise rotation corresponds to positive (cyclonic) vorticity in the Northern Hemisphere [3]. For contrast, the same materials note that circulation is clockwise around Northern Hemisphere anticyclones (high-pressure centers) [5], and that Southern Hemisphere cyclones rotate clockwise [1].",
+    "answer": "In the Northern Hemisphere, air circulates **counterclockwise** around a cyclone. \n\n[1] explicitly states: *\"Cyclones rotate counterclockwise (clockwise) in the Northern (Southern) Hemisphere around a center of low sea-level pressure.\"* \n\n[3] reinforces this by describing how air within the cyclone has positive (cyclonic) vorticity and the rotating air columns move counterclockwise around the common center.",
     "citations": [
       {
         "resource_id": 68,
@@ -582,7 +582,7 @@
       }
     ],
     "evidence_score": 0.663614551226298,
-    "latency_ms": 12096.729699995194,
+    "latency_ms": 11235.185499999716,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -595,7 +595,7 @@
     "id": 17,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A stable atmosphere is one in which any small disturbance is damped, whereas an unstable atmosphere responds to a disturbance with an amplifying response (irregular motions or regular oscillations) [3]. In terms of flow behavior, unstable air becomes or is turbulent (irregular, gusty, stormy), while stable air becomes or is laminar (non-turbulent, smooth, non-stormy) [1][3]. Neutral air, by contrast, has no tendency to change, since disturbances neither amplify nor dampen [1].\n\nStability can be determined from soundings of temperature, humidity, and wind, and it varies with time and place because of the corresponding variation of the soundings [2]. In terms of lapse rates, if the environmental lapse rate is less than the moist adiabatic rate, the atmosphere is absolutely stable (any lifting produces buoyancy back downward); if it is greater than the dry adiabatic rate, the atmosphere is absolutely unstable; and between the two rates the atmosphere is conditionally unstable—stable for unsaturated parcels but unstable for saturated parcels, the situation favouring thunderstorm development [4].",
+    "answer": "According to the course material, the key distinction lies in how the atmosphere responds to small disturbances:\n\n- A **stable atmosphere** damps disturbances, meaning air tends to return to its original state. It becomes (or is) laminar: smooth, non-turbulent, and non-stormy [1][3]. If the environmental lapse rate is less than the moist adiabatic rate, the atmosphere is absolutely stable, so lifting a parcel produces buoyancy that pushes it back downward [4].\n\n- An **unstable atmosphere** amplifies disturbances, leading to turbulent, irregular, gusty, or stormy conditions [1][3]. If the environmental lapse rate exceeds the dry adiabatic rate, the atmosphere is absolutely unstable [4]. Instability means a small disturbance causes an amplifying response, such as irregular motions or regular oscillations [3]. Between the dry and moist adiabatic lapse rates, the atmosphere is conditionally unstable: stable for unsaturated parcels but unstable for saturated parcels, which favours thunderstorm development [4].\n\nIn short, stability is determined by whether a disturbance is damped (stable) or amplified (unstable), and by the environmental lapse rate relative to the dry and moist adiabatic rates [3][4].",
     "citations": [
       {
         "resource_id": 61,
@@ -619,7 +619,7 @@
       }
     ],
     "evidence_score": 0.6811572114626566,
-    "latency_ms": 15722.250099999656,
+    "latency_ms": 16110.212300000057,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -632,7 +632,7 @@
     "id": 18,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Ensemble spread indicates how uncertain the forecast is — it is the variance across the ensemble members [4]. In other words, it provides information about forecast confidence [5].\n\nA few related points from the course materials:\n\n- Spread can be quantified as the intra-ensemble standard deviation across members at each lead time [3], and it is directly comparable to RMSE as a second-moment quantity [1].\n- The spread–skill ratio (SSR) relates spread to error: a reliable ensemble yields SSR = 1, SSR < 1 indicates underdispersion, and values above 1 indicate an over-dispersive ensemble [1][3].\n- Importantly, ensemble spread is not inherently calibrated, and its relationship with forecast error varies across basins [5].\n- In a graphical context, spread may be shown as the ensemble range — the difference between the maximum and minimum values across members [2].",
+    "answer": "Ensemble spread indicates the uncertainty or dispersion of a forecast across ensemble members. Based on the course materials:\n\n- It is quantified as the variance or standard deviation across ensemble members **[1][3][4]**. Chunk [4] explicitly defines it as: \"Spread: the variance across members, indicating how uncertain the forecast is.\" Chunk [1] gives the mathematical formulation as the averaged squared deviation of ensemble members from their mean, and chunk [3] describes it as the mean intra‑ensemble standard deviation over lead times.\n- The spread‑skill ratio (SSR) links spread to forecast error: a reliable (well‑calibrated) ensemble has SSR = 1; SSR < 1 indicates underdispersion, meaning the ensemble is overly confident **[1]**.\n- Visually, spread can be represented as the ensemble range—the difference between the maximum and minimum member values—shown as a shaded area in plots **[2]**.\n- Values below 1 (relative to RMSE) signal an under‑dispersive (overconfident) ensemble, while values above 1 signal an over‑dispersive ensemble **[3]**.\n- Ensemble spread provides information about forecast confidence but is not inherently calibrated; its relationship with actual forecast error varies across regions and lead times **[5]**.\n\nIn summary, ensemble spread measures how widely ensemble members diverge, serving as the primary diagnostic of forecast uncertainty and calibration quality in probabilistic prediction systems.",
     "citations": [
       {
         "resource_id": 362,
@@ -656,7 +656,7 @@
       }
     ],
     "evidence_score": 0.6749427119890848,
-    "latency_ms": 4411.235300001863,
+    "latency_ms": 14344.179499999882,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -669,7 +669,7 @@
     "id": 19,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A deterministic forecast cannot be perfectly accurate beyond about a week because forecast error generally grows with forecast lead time, and no method has been found to eliminate all errors [1]. Consequently, medium-range forecasts (out to about 10 days) only show modest skill [1].\n\nThe deeper reason is the inherent unpredictability of the atmosphere, which prevents confident deterministic statements such as an exact temperature value [4]. A single deterministic trajectory represents a central tendency of the conditional distribution and therefore cannot represent the full range of possible outcomes [2]. This motivates probabilistic forecasting instead [2][4], and it explains why large-member ensembles, though slightly worse than a single deterministic forecast at short range (e.g., 1 day), become significantly more accurate once forecast time exceeds about 5 days [5].\n\nTwo edge cases and limitations worth noting:\n- The \"one week\" threshold is approximate. The materials describe significant skill for short-range (out to 3 days) and modest skill out to about 10 days [1], so the boundary is a gradual decline in skill rather than a sharp cutoff.\n- The claim is framed for deterministic systems generally, but the context also notes that within AI models, predictability beyond two weeks can arise when initial conditions are optimized [2] — so the limit is not absolute in every modeling framework.",
+    "answer": "Based on the provided course materials, the inability of deterministic forecasts to remain perfect beyond approximately a week arises from the following interconnected points, each cited to its source chunk:\n\n- [1] states that forecast error typically increases with forecast horizon, with short-range forecasts (out to 3 days) showing significant skill, while medium-range forecasts show only modest skill out to about 10 days. This progressive error growth means that by the one‑week mark, accumulated uncertainties begin to overwhelm the deterministic signal.\n- [2] explicitly lists the review question *\"Why can a deterministic forecast never be perfectly accurate beyond a week?\"* and explains that a single deterministic trajectory is merely a central tendency of the conditional distribution and cannot represent the full range of possible atmospheric outcomes. The chunk links this limitation to chaotic systems and the inherent trade‑off between determinism and predictability. It also notes that while some recent AI studies suggest predictability beyond two weeks is possible only when initial conditions are highly optimized, the general rule remains that chaotic error growth limits deterministic skill.\n- [4] reinforces the physical reason: *\"Due to the inherent unpredictability of the atmosphere, we cannot confidently make deterministic forecasts such as 'the temperature tomorrow at noon will be exactly 19.0°C'.\"* This inherent unpredictability means that no deterministic model can account for all nonlinear interactions and variable errors over longer periods.\n\nIn summary, the ~week limit is a consequence of error accumulation in chaotic systems, the fundamental inability of a single deterministic trajectory to capture full atmospheric uncertainty, and the medium‑range skill ceiling (about 10 days) described in [1]. Deterministic forecasts remain valuable for short‑to‑medium ranges, but perfect accuracy becomes unattainable as the forecast horizon extends beyond the period where the signal reliably dominates the growing error.",
     "citations": [
       {
         "resource_id": 72,
@@ -693,7 +693,7 @@
       }
     ],
     "evidence_score": 0.6511545976003011,
-    "latency_ms": 5470.655599994643,
+    "latency_ms": 18728.942800000368,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -706,7 +706,7 @@
     "id": 20,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A velocity couplet is a classic Doppler radar signature consisting of inbound velocities adjacent to outbound velocities, indicating rotation and possible tornado development [1]. Doppler radars measure the component of wind along the radar beam, and velocity data also reveal gust fronts, downbursts, and wind shear [1].\n\nNote on scope: the course materials define the couplet signature and its interpretation [1], but they do not provide further detail on its structure, thresholds, or operational use. The other chunks discuss Doppler spectra and polarimetric variables [2][3][4][5] but do not address velocity couplets specifically.",
+    "answer": "According to the provided material, a velocity couplet in Doppler radar data is defined as **inbound velocities adjacent to outbound velocities, indicating rotation and possible tornado development** [1]. This classic signature arises because Doppler radars measure only the component of wind along the radar beam; when radial velocities of opposite signs appear side-by-side, it suggests rotational flow within the scanned volume, often associated with mesocyclones or tornadogenesis. The same passage notes that velocity data more broadly also reveal gust fronts, downbursts, and wind shear [1].\n\n[1] Doppler radars measure the component of wind along the radar beam. A classic signature is a velocity couplet: inbound velocities adjacent to outbound velocities, indicating rotation and possible tornado development. Velocity data also reveal gust fronts, downbursts, and wind shear.",
     "citations": [
       {
         "resource_id": 12,
@@ -730,7 +730,7 @@
       }
     ],
     "evidence_score": 0.6043436527252197,
-    "latency_ms": 4832.864500000142,
+    "latency_ms": 11852.959900000315,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -743,7 +743,7 @@
     "id": 21,
     "mode": "filtered",
     "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。\n\n**Why this is the case:** The context does state the *fact* that the radar reflectivity factor Z is proportional to the sixth power of particle diameters [1], and it even lists this exact question as a review question [2]. However, none of the provided chunks explain the *physical reasoning* behind the sixth-power dependence (e.g., the Rayleigh-scattering derivation combining the sixth power of diameter from the backscattering cross-section with the particle volume). Since the question asks *why*, and the explanatory mechanism is absent from the materials, I cannot answer it from the given context alone.",
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
     "citations": [
       {
         "resource_id": 12,
@@ -767,7 +767,7 @@
       }
     ],
     "evidence_score": 0.6397052605946859,
-    "latency_ms": 4732.920999995258,
+    "latency_ms": 11148.159399999713,
     "judged": "INCORRECT",
     "answerable": true,
     "gold_resources": [
@@ -780,7 +780,7 @@
     "id": 22,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Geostationary satellites provide **continuous imaging of one hemisphere** from an equatorial orbit at about 35,800 km, remaining fixed relative to Earth's surface — which is essential for tracking storms and convection [2]. Polar-orbiting satellites, by contrast, circle at about 800 km and observe the whole globe with high spatial resolution only twice daily [2].\n\nA related limitation of geostationary satellites is that they cannot see the polar regions; polar orbiters can supply upper-air wind data over the Earth's poles via atmospheric motion vectors (AMVs) from IR cloud patterns — regions not visible from geostationary satellites [3].",
+    "answer": "Based on the provided context, the key advantage of geostationary satellites over polar-orbiting satellites is their ability to provide continuous, fixed-view imaging of one hemisphere.  \n\nAccording to [2], geostationary satellites orbit at about 35,800 km over the equator and remain fixed relative to Earth's surface, delivering uninterrupted coverage of one hemisphere. This continuous imaging is essential for tracking storms and convection in real time. In contrast, polar-orbiting satellites circle at about 800 km and observe the entire globe, but only twice daily, trading temporal continuity for higher spatial resolution and global coverage.  \n\nThus, the primary geostationary advantage cited in the materials is sustained hemispherical observation, which supports severe weather monitoring and nowcasting that polar orbiters cannot match due to their orbital geometry. [2]",
     "citations": [
       {
         "resource_id": 13,
@@ -804,7 +804,7 @@
       }
     ],
     "evidence_score": 0.6154014468193054,
-    "latency_ms": 4489.747300001909,
+    "latency_ms": 18372.879400000784,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -817,7 +817,7 @@
     "id": 23,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The Dvorak technique is used for estimating tropical cyclone intensity based on satellite imagery patterns [2]. It relies almost entirely on satellite imagery patterns for this intensity estimation [2]. Related work also applies machine learning to satellite-based Advanced Dvorak Technique analysis parameters to estimate tropical cyclone intensity [4].",
+    "answer": "The Dvorak technique is used primarily for estimating tropical cyclone intensity from satellite imagery, particularly infrared (IR) images, over regions where surface observations are sparse such as the open ocean. This is explicitly stated in the context: \"Tropical cyclone intensity estimation, such as the Dvorak technique, relies almost entirely on satellite imagery patterns\" ([2]).  \n\nIn practice, the technique involves identifying specific cloud‑pattern types in satellite IR data (e.g., symmetric dense overcast with a small eye, as in the practice scenario [1]) and assigning an intensity stage based on established rules. The practice scenario [1] frames the method around tasks such as describing the Dvorak pattern type and estimating the intensity stage from the imagery.  \n\nAdditionally, the Dvorak technique’s analysis parameters have been investigated for use in machine‑learning studies aimed at estimating tropical‑cyclone intensity from satellite data [4].  \n\n**Limitations and edge cases** (not exhaustively listed here per the context) are recognized as a key part of the technique; the practice scenario [1] even includes a task to “list the technique's main limitations,” indicating that the method has known constraints that advanced users must consider, though those specific limitations are not detailed in the provided chunks.  \n\n[1][2][4]",
     "citations": [
       {
         "resource_id": 99,
@@ -841,7 +841,7 @@
       }
     ],
     "evidence_score": 0.5106398860613505,
-    "latency_ms": 4219.6844999998575,
+    "latency_ms": 13569.800200000827,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -854,7 +854,7 @@
     "id": 24,
     "mode": "filtered",
     "abstained": false,
-    "answer": "根据课程资料，气候预估中的三个主要不确定性来源是：\n\n1. **情景不确定性（scenario uncertainty）**：即不同排放情景所对应的可能未来范围，在世纪末占主导地位 [1]。\n2. **模型不确定性（model uncertainty）**：不同模型对相同强迫的响应不同 [1]；长期气候不确定性主要来自对合理气候变化情景的不确定性，以及给定情景下强迫响应的模型不确定性 [3]。\n3. **内部变率（internal variability）**：由气候的混沌性质产生的自然波动 [1][2]，它可能放大或抑制强迫响应，在近期气候不确定性中占主导 [2][3]。\n\n补充说明（边界条件）：内部变率在长时间尺度的区域影响中也有作用，尤其在高纬度地区 [3]；而模型不确定性（源于计算限制和物理理解的空白）主要指导长期气候规划 [5]。",
+    "answer": "Based on the provided course materials, the three main sources of uncertainty in climate projections are:\n\n1. **Scenario uncertainty** – originates from different plausible future pathways of radiative forcing (e.g., emission trajectories). It dominates uncertainty late in the century [1].  \n2. **Model uncertainty** – arises because different climate models respond differently to the same forcing, reflecting variations in physical parameterizations, numerical schemes, and computational limitations [1][3].  \n3. **Internal variability** – stems from the chaotic, natural fluctuations of the climate system (e.g., ENSO, AMOC shifts) that occur independently of forced change. It dominates near-term uncertainty and can amplify or dampen the projected forced response [1][3][5].\n\n**Related connections & rigor:**  \n- Climate projections typically use ensembles (multi‑model CMIP ensembles and single‑model perturbed‑physics ensembles) to isolate and quantify these sources [1][4][5].  \n- Scenario uncertainty grows in importance over time, while internal variability is the primary source of near‑term unpredictability [3].",
     "citations": [
       {
         "resource_id": 14,
@@ -878,7 +878,7 @@
       }
     ],
     "evidence_score": 0.6929895281791687,
-    "latency_ms": 4956.823200001963,
+    "latency_ms": 22572.67159999992,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -891,7 +891,7 @@
     "id": 25,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Dynamical downscaling couples kilometre-scale regional models to coarser global models, allowing explicit simulation of local processes but at very high computational cost [3]. It runs a high-resolution regional model driven by the coarse data; at convection-permitting resolution, its cost limits it to short periods or small domains [1]. This contrasts with statistical downscaling, which learns relations between coarse and fine records and is computationally efficient [1][3][4].\n\nNote on scope: the chunks describe dynamical downscaling only in these general terms and do not detail its internal mechanics (e.g., nesting strategy, boundary-condition handling). The specific regional application described in [2] (Southern Great Plains / southeastern US) concerns an AI-based limited-area model workflow for dynamical downscaling, not the definition itself.",
+    "answer": "Dynamical downscaling is a method that runs a high-resolution regional model (such as a kilometre-scale regional climate model or Limited Area Model) driven by coarse global model data, enabling the explicit simulation of local atmospheric processes [1][3]. As described in the context, it couples regional models to coarser global inputs, allowing detailed representation of features like pressure minima and eyewall wind maxima that are absent in the coarse dataset [3]. This approach resolves convection-permitting scales, but its computational cost limits application to short periods or small domains [1].  \n\nDynamical downscaling stands in contrast to statistical downscaling, which learns empirical relations between coarse and fine records rather than simulating the underlying fluid dynamics [5]. Recent research also explores AI-based Limited Area Model (LAM) workflows for dynamical downscaling, aiming to quantify strengths and limitations relative to traditional regional climate model (RCM) requirements [2].  \n\nKey edge cases and limitations noted in the materials include: prohibitive computational expense restricting usage to limited time spans or spatial extents [1], dependence on accurate coarse-scale boundary conditions, and the fact that all methods not based on explicit dynamical integration are classified as statistical downscaling [1][5].",
     "citations": [
       {
         "resource_id": 197,
@@ -915,7 +915,7 @@
       }
     ],
     "evidence_score": 0.633420487244924,
-    "latency_ms": 4714.307700000063,
+    "latency_ms": 15435.445500000242,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -928,7 +928,7 @@
     "id": 26,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The rank histogram is a diagnostic used to assess the **reliability** of an ensemble forecast. It is constructed by ordering the ensemble members at each time from smallest to largest and counting the rank of the reference truth among them; these ranks are collected over many forecasts and plotted as a histogram with n + 1 bins [1][3].\n\nDifferent histogram shapes are used to infer specific problems [1]:\n- **Sloped distribution** → bias\n- **U-shaped distribution** → underdispersion\n- **Dome-shaped distribution** → overdispersion\n\nDepartures from uniformity are quantified using the χ² test [1].\n\nImportant limitations and edge cases noted in the materials:\n- The rank histogram can only assess reliability in an **unconditional sense** [2]. A flat rank histogram is **necessary but insufficient** for demonstrating reliability [4]. Hamill (2001) showed uniformity can arise from distributions that are not equal at different times (e.g., opposing conditional biases plus excessive dispersion), and Bishop & Shanley (2008) showed a flat histogram can occur with excess climatological variance [4].\n- To guard against false diagnoses, it is recommended to separately evaluate marginal calibration via quantile-quantile plots [2], and to stratify forecasts by scenario and verify each subset produces a flat histogram [2].\n- As a compact reliability measure, one can use the distance (e.g., Earth Mover Distance) between the observed rank histogram and the truth-centered histogram, scaled to 1 in the indistinguishable (reliable) situation [5].",
+    "answer": "A rank histogram diagnoses the reliability and dispersion of an ensemble forecast by examining where the observed reference truth falls relative to the ordered ensemble members. Based on the provided materials:\n\n- **Bias and dispersion states** ([1]): Different histogram shapes signal specific problems. A sloped distribution indicates bias; a U-shaped distribution indicates underdispersion (ensemble spread too narrow); a dome-shaped distribution indicates overdispersion (ensemble spread too wide). Departures from uniformity are quantified using a χ² test.\n\n- **Reliability assessment** ([2][4]): The rank histogram assesses reliability in an unconditional sense—i.e., whether the ensemble as a whole is reliable. However, it can produce false diagnoses of reliability. Uniformity may arise even when the underlying forecast and truth distributions are unequal, for example when opposing conditional biases cancel out or when forecasts suffer from excess climatological variance.\n\n- **Limitations and edge cases** ([4]): The rank histogram is necessary but insufficient for demonstrating reliability. As shown by Hamill (2001) and Bishop & Shanley (2008), a flat histogram can result from configurations that are not truly reliable (e.g., two time steps with opposing conditional biases and one with excessive dispersion). To guard against false reliability diagnoses, Gneiting et al. (2007) recommend supplementing with marginal calibration checks (e.g., quantile–quantile plots) and stratifying forecasts by scenario to verify flatness within each subset ([2]).\n\nIn summary, the rank histogram primarily diagnoses bias and dispersion problems (sloped, U-shaped, or dome-shaped), but its ability to confirm reliability is limited without additional calibration and stratification checks.",
     "citations": [
       {
         "resource_id": 590,
@@ -952,7 +952,7 @@
       }
     ],
     "evidence_score": 0.6087273756663004,
-    "latency_ms": 5105.949999997392,
+    "latency_ms": 13529.879799999435,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -965,7 +965,7 @@
     "id": 27,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Based on the provided course materials, dual-polarization radar reveals the following about hail:\n\n- Because polarimetric radars transmit and receive in both horizontal and vertical polarizations, the differences between the two reveal particle shape and type—and hail is described as nearly spherical [1].\n- Dual-pol thereby improves hail detection (along with rainfall estimation and discrimination between precipitation and non-meteorological echoes such as insects) [1].\n\nA related but distinct point from the case scenario: in the supercell example, a correlation coefficient minimum appears in the hook region [2]. However, the chunks do not explicitly state that this minimum is a hail signature, so that connection should not be assumed from the given context.\n\nNote on limitations: the materials do not specify which particular dual-pol variables (e.g., differential reflectivity, specific differential phase) are most diagnostic for hail, nor any quantitative hail-size thresholds—only the general shape-based discrimination and improved detection noted above [1].",
+    "answer": "According to the provided materials, dual-polarization radar reveals that hail particles are nearly spherical in shape [1]. This distinguishes hail from oblate raindrops and gives it a distinctive signature alongside wet snow. This shape information enables dual-pol systems to improve hail detection and discriminate hail from other precipitation types and non-meteorological echoes such as insects [1].",
     "citations": [
       {
         "resource_id": 12,
@@ -989,7 +989,7 @@
       }
     ],
     "evidence_score": 0.6593100825945536,
-    "latency_ms": 5023.096299999452,
+    "latency_ms": 19485.647499999686,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1002,7 +1002,7 @@
     "id": 28,
     "mode": "filtered",
     "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
+    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic. 基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
     "citations": [
       {
         "resource_id": 19,
@@ -1026,7 +1026,7 @@
       }
     ],
     "evidence_score": 0.5551402568817139,
-    "latency_ms": 4659.6300000019255,
+    "latency_ms": 9188.678599999548,
     "judged": "INCORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1039,7 +1039,7 @@
     "id": 29,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The `with open(...)` statement guarantees that the file is closed afterwards, even if an error occurs [1].",
+    "answer": "According to the course material, the `with open(...)` statement guarantees that the file is closed automatically afterwards, even if an error occurs. [1]",
     "citations": [
       {
         "resource_id": 18,
@@ -1063,7 +1063,7 @@
       }
     ],
     "evidence_score": 0.557214637597402,
-    "latency_ms": 4321.920299997146,
+    "latency_ms": 6374.710600000071,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1100,7 +1100,7 @@
       }
     ],
     "evidence_score": 0.5004367232322693,
-    "latency_ms": 4486.036800000875,
+    "latency_ms": 10882.478900000024,
     "judged": "INCORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1113,7 +1113,7 @@
     "id": 31,
     "mode": "filtered",
     "abstained": false,
-    "answer": "**What is overfitting?**\n\nOverfitting is when a model fits the training data \"too well\" but fails to work well on new, unseen data [2]. Think of it like memorizing the answers to a practice test instead of actually learning the material — you do great on the practice test but poorly on the real exam.\n\nHere are the key ideas in simple terms:\n\n- **Too flexible a model:** Overfitting typically happens when the model (or the way it's set up) is overly flexible and expressive [2]. For example, if your data was generated by a simple straight line, but you use a very complicated seventh-order polynomial model, that model is \"too rich\" — it can model much more complicated datasets than needed [1].\n\n- **Capturing noise, not signal:** The model picks up on idiosyncratic (random, one-off) patterns in the observed data that do not generalize to new examples [3].\n\n- **Training vs. test performance:** We almost always expect training error to be smaller than test error, because most methods try to minimize training error directly [4]. Overfitting specifically refers to the case where a *less flexible* model would have given a smaller test error [4]. In other words, if the test risk is much larger than the training risk, that's a sign of overfitting [5].\n\n- **The complementary goal — generalization:** Generalization means strong performance on data not seen during training [3]. Overfitting is the opposite of this goal.\n\nIn short: overfitting = the model memorizes the training data (including its random quirks) rather than learning the underlying pattern, so it performs poorly on new data [2][3][4].",
+    "answer": "Overfitting occurs when a model is too complex or \"rich\" for the dataset it's trying to learn, causing it to capture not just the underlying pattern but also random noise or idiosyncratic details in the training data. [1] Specifically, it happens when the model class can represent much more complicated functions than what generated the data—for example, using seventh-order polynomials when the true relationship is linear. [1] In such cases, the model fits the training data very well but fails to generalize to unseen examples. [2][3] You can detect overfitting by comparing training and test performance: if the model achieves much lower error on the training data than on new test data, it is likely overfitting. [4] More technically, overfitting occurs when the risk estimated from training data underestimates the model's true expected risk, and the test risk is substantially higher than the training risk. [5]",
     "citations": [
       {
         "resource_id": 39,
@@ -1137,7 +1137,7 @@
       }
     ],
     "evidence_score": 0.6606345176696777,
-    "latency_ms": 5763.951000000816,
+    "latency_ms": 14548.61340000025,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1150,7 +1150,7 @@
     "id": 32,
     "mode": "filtered",
     "abstained": false,
-    "answer": "**Supervised vs. unsupervised learning — the key difference**\n\nThe core difference comes down to whether the data includes an \"answer\" (a response) to learn from.\n\n**Supervised learning** works with labeled examples: you have input–output pairs, and the model learns to map inputs to outputs [5]. Because you know the true answer, you can check your work — for example, by seeing how well the model predicts the response on observations it wasn't fitted on [1]. This is described as a \"well-understood area\" [3], and most standard predictive methods operate in this domain [4].\n\n**Unsupervised learning** is the harder situation: for each observation you only see a vector of measurements, but **no associated response** [4]. Since there's no response variable to predict, you can't fit something like a linear regression [4]. The text describes this as \"working blind\" [4]. It's often used for exploratory data analysis, and there's no simple goal like predicting a response [2]. It's also hard to assess results, because there's no universally accepted way to do cross-validation or validate on an independent data set [1][2]. Two examples of unsupervised techniques are principal components analysis (for data visualization or pre-processing) and clustering (finding unknown subgroups in data) [3]. Everyday examples include clustering similar items, reducing dimensions, or discovering topics in documents [5].\n\n**A simple analogy:** supervised learning is like practicing with an answer key — you can check whether you got it right [1]. Unsupervised learning is like being handed a pile of unsorted things with no answer key and asked to find natural groupings — you can't easily verify whether your grouping is \"correct\" [1][2].\n\n(Note: the context also mentions reinforcement learning, which learns by interacting with an environment and receiving rewards [5], but that's a third category, not part of your question.)",
+    "answer": "Supervised learning means the model learns from data that includes both inputs and the correct answers (called \"labels\" or a response variable `Y`). As chunk [5] explains, it \"learns from labeled examples: given input-output pairs, the model learns to map inputs to outputs.\" The context gives examples like classifying emails as spam or not, or predicting tomorrow's temperature from today's observations [5]. Because the true answers are available, you can check your model's performance—chunk [1] notes that you can see \"how well our model predicts the response Y on observations not used in fitting,\" and techniques like cross-validation or independent test sets are standard [2].\n\nUnsupervised learning works with data that has inputs but no correct answers or response variable. Chunk [4] describes it as observing a vector of measurements for each observation, but \"no associated response yi.\" Since there's no true outcome to compare against, you're essentially \"working blind\" [4]. The goal isn't to predict a specific result but to discover hidden structure. Chunk [5] says unsupervised learning \"finds structure in unlabeled data: clustering similar items, reducing dimensions, or discovering topics in documents.\" Chunk [2] adds that it's \"often much more challenging\" and \"more subjective,\" with \"no simple goal for the analysis, such as prediction of a response.\" It's commonly used for exploratory data analysis, such as finding unknown subgroups in data [3][5].\n\nEveryday analogy: Think of a student doing math problems with an answer key in front of them (supervised)—they can solve each problem and immediately check if their answer is right, and a teacher can grade their work. Now imagine the same student given a pile of mixed puzzle pieces with no picture on the box and no answer key (unsupervised)—they might notice that all the edge pieces go together, or that some pieces have the same color, but there's no single \"correct\" way to organize them; they're exploring patterns and groupings on their own.\n\nKey differences from the context:\n- Supervised has labeled input-output pairs; unsupervised has only inputs [5][4].\n- Supervised can validate model performance via cross-validation because true answers exist [1][2]; unsupervised cannot because there's no true answer to check against [1].\n- Supervised aims to predict a response `Y` [1][4]; unsupervised aims to discover structure, clusters, or reduce dimensions [5][3",
     "citations": [
       {
         "resource_id": 40,
@@ -1174,7 +1174,7 @@
       }
     ],
     "evidence_score": 0.6781907081604004,
-    "latency_ms": 5985.729499996523,
+    "latency_ms": 49313.2372,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1187,7 +1187,7 @@
     "id": 33,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Based on the course materials, here are three strategies for handling missing values:\n\n1. **Deletion** — this discards every row (or column) that contains a missing value [1].\n\n2. **Skip the record** — leave out the record when computing statistics (for example, skipping missing temperatures when calculating a mean, while still keeping the row for other statistics) [3][5].\n\n3. **Fill with a default** — replace the missing value with a default value, or alternatively **record that the value was missing** [3].\n\nA key warning from the materials: you should never silently treat missing values as zero, because that corrupts your analysis [3].",
+    "answer": "Based on the course material, here are three standard strategies for handling missing values, explained simply with everyday analogies:\n\n1. **Deletion** – Drop any row (or column) that contains a missing value.  \n   *Analogy:* Imagine you're mixing a batch of cookies and realize one batch of flour is spoiled. Instead of trying to save the batch, you simply discard that entire batch so the rest of the cookies turn out fine. In data, this means removing entire records with missing entries. **[1]**\n\n2. **On‑the‑fly tree‑based handling** – Let tree‑building algorithms (like decision trees or random forests) deal with missing values during model construction, using techniques such as fractional weights or surrogate splits, without needing to fill them in first.  \n   *Analogy:* It's like a teacher allowing a student to answer part of a question and giving partial credit, rather than marking the whole question wrong just because one part was skipped. The algorithm splits the data intelligently even when some values are absent. **[2]**\n\n3. **Sequential imputation with random forests** – Start with a basic guess for missing values, then iteratively improve them by training a random forest on each variable that has missing data, using all other variables as predictors, and repeat until the imputations stabilize.  \n   *Analogy:* Think of gradually filling in a blurry photo. You start with rough estimates for the missing parts, then keep refining them by looking at the clear parts around them, over and over, until the missing areas become sharp and consistent with the rest of the picture. **[3]**\n\nEach strategy involves a trade‑off: deletion is simple but can lose useful data; on‑the‑fly tree methods avoid pre‑processing but depend on the algorithm; sequential imputation preserves more data but requires iterative computation.",
     "citations": [
       {
         "resource_id": 38,
@@ -1211,7 +1211,7 @@
       }
     ],
     "evidence_score": 0.634325385093689,
-    "latency_ms": 4764.379400003236,
+    "latency_ms": 17103.12900000008,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1224,7 +1224,7 @@
     "id": 34,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Based on the course materials, the key guidance is this: **never commit secrets like API keys or passwords to git** — instead, use environment variables and a `.gitignore` file [1].\n\nIn simple terms: a git commit is like taking a permanent snapshot of your project that gets saved in its history. If you put an API key into that snapshot, the secret becomes part of the record — so the safe habit is to keep secrets out of the files you commit (via environment variables) and tell git to ignore them (via `.gitignore`) [1].\n\nNote: the materials state this rule as a good practice but do not explain the underlying reasons (such as what could go wrong if a key leaks). For that deeper explanation, please ask your teacher.",
+    "answer": "According to the course materials [1], API keys should never be committed to git because they are considered **secrets**—special credentials that give access to your services or data. The materials explain that committing secrets is like leaving house keys under the doormat or taping a password to your monitor: anyone who can see your git repository (including people who shouldn't have access) can grab those keys and misuse your accounts, run up charges, or expose private data.\n\nTo keep things safe, the materials recommend **never committing secrets**, and instead using **environment variables** (a way to store configuration outside your code so it isn't part of the version history) along with a **`.gitignore`** file (which tells git to deliberately skip certain files or folders, like any secret files, so they never get accidentally tracked).\n\nThis way, your code can still access the keys when it runs, but they stay out of your git history where they could be seen or stolen.",
     "citations": [
       {
         "resource_id": 22,
@@ -1248,7 +1248,7 @@
       }
     ],
     "evidence_score": 0.5637881755828857,
-    "latency_ms": 4947.478499998397,
+    "latency_ms": 12273.47280000049,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1261,7 +1261,7 @@
     "id": 35,
     "mode": "filtered",
     "abstained": false,
-    "answer": "A histogram shows the distribution of a single numeric variable by binning values into intervals [3].",
+    "answer": "According to chunk [3], a **histogram** shows the distribution of a single numeric variable by binning values into intervals. \n\nThink of it like grouping exam scores into ranges (e.g., 0–10, 11–20, etc.) to quickly see how many fall into each group – that's exactly what a histogram does with numeric data.",
     "citations": [
       {
         "resource_id": 778,
@@ -1285,7 +1285,7 @@
       }
     ],
     "evidence_score": 0.6180777351061503,
-    "latency_ms": 4350.553000003856,
+    "latency_ms": 8058.326600000328,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1298,7 +1298,7 @@
     "id": 36,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Bar chart y-axes should start at zero because otherwise the differences between the bars are visually exaggerated [4]. In other words, if the axis starts at a higher number, small differences can look much bigger than they really are — so starting at zero keeps the comparison honest and fair [4].",
+    "answer": "According to the course materials [4], bar chart y-axes should start at zero because otherwise differences are visually exaggerated. This means that if the axis begins above zero, small numerical differences can appear much larger than they actually are, potentially misleading the viewer.",
     "citations": [
       {
         "resource_id": 38,
@@ -1322,7 +1322,7 @@
       }
     ],
     "evidence_score": 0.5356030662854513,
-    "latency_ms": 4690.806799997517,
+    "latency_ms": 9458.459599999514,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1335,7 +1335,7 @@
     "id": 37,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The test set must be used only once because it serves as an unbiased estimate of generalization performance, and any reuse after observing it compromises that estimate.\n\nSpecifically:\n\n- The training set is used to fit the model, while the test set—not seen by the algorithm during training—is used to evaluate generalization performance. It is important for the user **not to cycle back to a new round of training after having observed the test set** [2]. This is because the finite dataset is being used to estimate expected risk [2].\n\n- In the study described, the external collection was used **only once**, for a pre-registered test of frozen hypotheses and models, repeated with every measure [1]. This design ensures the test data does not inform model development.\n\n- Similarly, test labels are never used for fitting or hyperparameter selection; they are read only for the final evaluation and for diagnostics explicitly identified as post hoc, none of which informed the model [4].\n\n- The concern about reuse is also illustrated by the strict reuse threshold (0.8) set by hand, because a wrongly reused answer carries an error into another question [3].\n\nIn short, once the test set has been observed and used to make any decision (retraining, tuning, or model selection), it no longer provides an independent assessment of generalization, so it must be reserved for a single, final evaluation [1][2][4].",
+    "answer": "In introductory machine learning practice, datasets are split into training and test subsets to ensure an unbiased evaluation of model performance. Chunk [2] explains that the test set is specifically \"used to evaluate generalization performance\" and has \"not seen by the machine learning algorithm during training.\" The key reason it must be used only once is stated directly: \"It is important for the user to not cycle back to a new round of training after having observed the test set.\" If the test set were consulted multiple times—or if model training or hyperparameter selection were adjusted based on test performance—the model could inadvertently overfit to the specific characteristics of that test split, giving an inflated sense of performance that doesn't reflect true generalization to completely unseen data. Once the test set is used for final evaluation, its results should be treated as final and not fed back into the model development loop.",
     "citations": [
       {
         "resource_id": 822,
@@ -1359,7 +1359,7 @@
       }
     ],
     "evidence_score": 0.5684656302134196,
-    "latency_ms": 5600.62630000175,
+    "latency_ms": 11474.934199999552,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1372,7 +1372,7 @@
     "id": 38,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Based on the course materials, two remedies for overfitting are:\n\n1. **Regularization** — penalizing large weights (the amplitude of the parameters) [1][5].\n2. **Early stopping** — halting training before the model begins to fit noise [1][3].\n\nThe materials also list additional remedies: collecting more data, using simpler models, and cross-validation [1].",
+    "answer": "Two remedies for overfitting are regularization (penalizing large weights) [1] and early stopping [1].",
     "citations": [
       {
         "resource_id": 24,
@@ -1396,7 +1396,7 @@
       }
     ],
     "evidence_score": 0.5940325657526652,
-    "latency_ms": 4469.119299996237,
+    "latency_ms": 11238.970800000061,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1409,7 +1409,7 @@
     "id": 39,
     "mode": "filtered",
     "abstained": false,
-    "answer": "Backpropagation computes the derivatives (gradients) of the cost function J with respect to the network's variables, rather than the derivatives of each individual output yj [1]. Specifically, it starts from ∂J/∂yj and propagates ∂J/∂x(ℓ) (which has only one index) backward through the layers in the same manner [1].\n\nIn the general case, given a function f : X → Y, backpropagation generates a reverse derivative Rf : X ⊗ Y^cot → X^cot; given a point x, this yields a linear map between cotangent spaces from Y to X, where the input X may include activations or parameters [2].\n\nConcretely, for a multilayer perceptron, backpropagation reduces to three local matrix rules applied in reverse topological order: ∂J/∂W = XᵀG and ∂J/∂X = GWᵀ for matrix products A = XW, row summation Gᵀ1 for broadcasted biases, and elementwise gating G ⊙ φ′(Z) for activations, summing incoming gradients wherever a parameter feeds both the data loss and weight decay [3].\n\nBackpropagation is also a special case of automatic differentiation, a set of techniques to numerically (in contrast to symbolically) evaluate the exact (up to machine precision) gradient of a function by working with intermediate variables and applying the chain rule [4]. Thanks to the chain rule, the problem can be decomposed into small steps [1].",
+    "answer": "Based on the course materials provided, backpropagation computes the derivatives (gradients) of the cost (or loss) function \\(J\\) with respect to the network's parameters and activations. Here’s what the chunks collectively describe:\n\n- **Gradients of the cost function",
     "citations": [
       {
         "resource_id": 901,
@@ -1433,7 +1433,7 @@
       }
     ],
     "evidence_score": 0.665818432966868,
-    "latency_ms": 5173.4834000017145,
+    "latency_ms": 19189.76880000082,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1446,7 +1446,7 @@
     "id": 40,
     "mode": "filtered",
     "abstained": false,
-    "answer": "The activation function plays several key roles in a neural network, according to the course materials:\n\n**1. Introducing nonlinearity (the essential role)**\n\nThe most important feature of an activation function is its nonlinearity [1]. Without introducing nonlinearity via an activation function, there is no point in adding many layers [1]. The materials illustrate this with a two-layer network: if no activation function is used and the layers are simply linear transformations (x′₁ = w·x, x′₂ = w′·x, y = w″·x′), the composition collapses into a single linear function of the input [1]. In other words, stacking linear layers without activation functions gains nothing over a single layer.\n\n**2. Determining gradient flow during backpropagation**\n\nThe activation function also affects learning through its derivative. With activation hⱼ = φ(zⱼ), the chain rule scales every incoming weight gradient by the local slope φ′(zⱼ) [2]:\n\n∂l/∂w⁽¹⁾ᵢⱼ = (∂l/∂hⱼ) · φ′(zⱼ) · xᵢ [2]\n\nWherever φ′(zⱼ) ≈ 0, gradient flow stalls [2]. This is why the choice of activation matters—for example, ReLU has derivative 1 for z > 0 and 0 for z < 0 [2].\n\n**3. Serving as the nonlinear link in the GLM/network analogy**\n\nFrom the generalized linear model perspective, a single-layer neural network can be written as y = σ(Ax + b), where σ(·) is the activation function [4]. For ordinary linear regression, the activation function would simply be the identity [4]. These generalized linear models are the building blocks of deep feedforward neural networks, composed recursively [4].\n\n**4. Being a pluggable component in implementation**\n\nIn code, the activation function is passed as a parameter to the perceptron, e.g., `perceptron(w, x, act.ReLU)` or `act.step_...`, and different activation functions can be collected in a module for reuse [5].",
+    "answer": "The role of the activation function is to introduce nonlinearity into the network [1]. Without nonlinearity, even multiple layers collapse into a single linear transformation, making the additional layers pointless [1]. Activation functions also serve as the mapping that composes weighted inputs into outputs, enabling the construction of deep networks through recursive application [4]. Additionally, the derivative of the activation function controls gradient flow during training; where the derivative is approximately zero, learning stalls [2].",
     "citations": [
       {
         "resource_id": 901,
@@ -1470,7 +1470,7 @@
       }
     ],
     "evidence_score": 0.5899442434310913,
-    "latency_ms": 6232.355699998152,
+    "latency_ms": 16226.139800000055,
     "judged": "CORRECT",
     "answerable": true,
     "gold_resources": [
@@ -1478,733 +1478,5 @@
     ],
     "recall_at_5": 0.0,
     "citation_accuracy": 0.0
-  },
-  {
-    "id": 41,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "The reason is **data leakage**. If you fit the scaler on the full dataset (including validation and test data), information from the test set leaks into the training process [2]. The scaler's parameters — the mean and standard deviation for standardization, or the min and max for min-max scaling — would then encode statistics computed partly from data the model is supposed to be evaluated on [2].\n\nThe correct procedure is to fit the scaler on the training set only, then apply that same fitted scaler to the validation and test sets [2]. This ensures the evaluation reflects genuinely unseen data and keeps the test set independent of training [2].\n\nA related practical motivation for standardizing features at all is that scaling a feature by a factor *s* > 1 increases the loss curvature along the corresponding weight by *s²* and shrinks the maximum stable learning rate to roughly 2/*s²* [4].",
-    "citations": [
-      {
-        "resource_id": 289,
-        "title": "arXiv 2612.06223v1 — Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning"
-      },
-      {
-        "resource_id": 26,
-        "title": "Data Preprocessing"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 402,
-        "title": "arXiv 2610.34585v1 — Large Language Models: A Plain-Language Overview for Engineers"
-      }
-    ],
-    "evidence_score": 0.6273449460665385,
-    "latency_ms": 4860.857400002715,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Data Preprocessing"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 42,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Data leakage occurs when information from the test set or future data influences training [1]. Common examples include scaling before splitting, imputing with full-dataset statistics, or using a feature that would not be available at prediction time—such as the label of a neighbouring future record [1]. The consequence is that leakage inflates evaluation scores and produces models that fail in production [1][2].\n\nThe concept also appears in more specific settings. In clinical prediction, temporal leakage arises when models inadvertently access information recorded after the prediction window, or when proxy variables encode downstream clinical decisions [3]. In deep learning diagnostics, inappropriate preprocessing strategies and subject allocation procedures can introduce patient-specific information into both training and testing datasets, leading to overly optimistic performance estimates [4]. In network intrusion detection systems (NIDS), temporal leakage typically arises from sliding windows with stride s < T, where consecutive windows share T − s flows; if the train/test boundary falls inside this overlap, the model is trained on information from after the observations it is tested on [5].",
-    "citations": [
-      {
-        "resource_id": 26,
-        "title": "Data Preprocessing"
-      },
-      {
-        "resource_id": 26,
-        "title": "Data Preprocessing"
-      },
-      {
-        "resource_id": 1016,
-        "title": "arXiv 2611.18626v1 — Interpretability-Guided Auditing for Clinical Language Models for Discharge Prediction"
-      },
-      {
-        "resource_id": 858,
-        "title": "arXiv 2611.35032v1 — ADD-Net+: A Leakage-Free and Explainable Deep Learning Framework for Alzheimer's Disease Staging from MRI"
-      },
-      {
-        "resource_id": 914,
-        "title": "arXiv 2611.19109v1 — ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection"
-      }
-    ],
-    "evidence_score": 0.6320511102676392,
-    "latency_ms": 4913.288100004138,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Data Preprocessing"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 43,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Based on the course materials, precision and recall can be written in two equivalent forms depending on the framing used.\n\n**From the confusion matrix** [5]:\n\n- Precision = TP / (TP + FP)\n- Recall = TP / (TP + FN)\n\nThe same formulas appear in the multi-class notation, where each class *c* is evaluated separately [4]:\n\n- Precision_c = TP_c / (TP_c + FP_c)\n- Recall_c = TP_c / (TP_c + FN_c)\n\n**In the feature-set (k-NN) framing** [1], precision and recall are defined as averages of indicator functions:\n\n- precision = (1/n_q) · Σ_{j=1}^{n_q} 𝟙[φ(x′_j) ∈ ⋃_i B(φ(x_i), r_i)]\n- recall = (1/n_p) · Σ_{i=1}^{n_p} 𝟙[φ(x_i) ∈ ⋃_j B(φ(x′_j), r′_j)]\n\nHere precision is the fraction of generated samples falling within the estimated real feature support, while recall is the fraction of real samples covered by the estimated generated feature support [1].\n\nNote that in both framings the two metrics are related through the F1-score, which is their harmonic mean [4][3].",
-    "citations": [
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 267,
-        "title": "arXiv 2610.36991v4 — SpectRAG: Weighted Chunk Graphs for Token-Budgeted Context Selection in Multi-Hop Retrieval-Augmented Generation"
-      },
-      {
-        "resource_id": 914,
-        "title": "arXiv 2611.19109v1 — ST-GAT: A Leakage-Free Spatio-Temporal Graph Attention Framework for Robust Network Intrusion Detection"
-      },
-      {
-        "resource_id": 27,
-        "title": "Classification versus Regression"
-      }
-    ],
-    "evidence_score": 0.6720549464225769,
-    "latency_ms": 4967.5548000013805,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Classification versus Regression"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 44,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Accuracy is a poor metric when classes are imbalanced and when different types of errors carry different costs. Raw accuracy is only an adequate figure of merit when classes are balanced and all errors cost the same [2]. When positive examples are rare, true negatives dominate overall accuracy, so positive detection must instead be separated into recall and precision [2].\n\nA concrete illustration is the cancer-detection case: a model that predicts \"no cancer\" for every case would achieve 99% accuracy but would not be effective at detecting actual cancer cases, so accuracy alone is not always a reliable indicator of model performance [3]. In such settings, precision (TP/(TP+FP)) and recall (TP/(TP+FN)) are used instead; low precision means many positive predictions are false alarms, while low recall means many positive cases are missed [3].\n\nMore generally, standard statistical metrics such as accuracy, precision, recall, and cross-validation measure overall model performance but do not capture how models behave under variations in input data—in particular, they fail to identify whether a model is robust to small perturbations or transformations, which matters in real-world applications where input data is often noisy or dynamic [5].",
-    "citations": [
-      {
-        "resource_id": 325,
-        "title": "arXiv 2612.05828v1 — Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 901,
-        "title": "arXiv 2611.21295v1 — Deep Learning for Physicists: From Linear Regression to Reasoning Models"
-      },
-      {
-        "resource_id": 406,
-        "title": "arXiv 2610.33849v1 — Ranking Is Not Deciding: Benchmark Shortcuts and Operating-Point Collapse in Query-Time RAG Poisoning Defenses"
-      },
-      {
-        "resource_id": 944,
-        "title": "arXiv 2611.02248v1 — Metamorphic Testing for Evaluating Robustness of Sentiment Analysis Models"
-      }
-    ],
-    "evidence_score": 0.6248041788736979,
-    "latency_ms": 4961.0186999998405,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Classification versus Regression"
-    ],
-    "recall_at_5": 0.0,
-    "citation_accuracy": 0.0
-  },
-  {
-    "id": 45,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "The main advantage of k-fold cross-validation over a single holdout is that it **uses the data more efficiently and gives a variance estimate** [1]. Because k-fold CV repeats the holdout procedure k times so that every example is held out exactly once and then averages the errors [4], it makes fuller use of the available data than a single split.\n\nA related advantage concerns the accuracy of the error estimate. The validation set approach (a single holdout) can lead to **overestimates of the test error rate** [2]. In contrast, k-fold CV is described as **nearly unbiased for the error of a model trained on (1 − 1/k)n examples** and is regarded as the standard against which any alternative must be judged [4].\n\nIt is worth noting a trade-off: because each fold trains on only a fraction (K−1)/K of the dataset, the fitted model is slightly worse than one trained on all n examples, giving k-fold CV a **slight pessimistic bias** [3]. Pushing K = n (leave-one-out CV) nearly eliminates that bias, but for an unstable learner such as a decision tree, the n nearly identical training sets can make the estimate noisier than that of a coarser split—which is why K = 5 or K = 10 is typically used [3][5]. The cost of these benefits is computational: k-fold CV requires k fits per candidate [4].",
-    "citations": [
-      {
-        "resource_id": 28,
-        "title": "Model Evaluation Basics"
-      },
-      {
-        "resource_id": 40,
-        "title": "An Introduction to Statistical Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 822,
-        "title": "arXiv 2612.00586v1 — Can we skip validation? A cross-family, cost-aware study of generalization measures for model selection"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      }
-    ],
-    "evidence_score": 0.627005418141683,
-    "latency_ms": 5184.843800001545,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Model Evaluation Basics"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 46,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "In attention, each token produces three vectors with distinct roles [1]:\n\n- **Query** — \"what am I looking for\" [1]\n- **Key** — \"what do I contain\" [1]\n- **Value** — \"the content itself\" [1]\n\nThe attention weights are derived from query–key similarity (a scaled dot product), and the output is a weighted sum of the values [1]:\n\nAttention(Q, K, V) = softmax(QK^T / sqrt(d_k)) V [1]\n\nThe separate query, key, and value projections serve to decouple \"who looks, who is found, and what content is passed on\" [2].\n\nThis is formalized as a differentiable lookup: given a database of key–value pairs and a query, attention pooling returns a weighted sum of the values, with non-negative weights that sum to one [4].\n\n**Edge cases / limitations noted in the materials:**\n- With a single attention head, the model is limited to one attention distribution per query, which can blend multiple relevant sources into a single weighted average (e.g., \"gave\" blended Alice, Bob, and book) [2].\n- The standard QKV formulation operates on vector embeddings in R^D; when tokens are not simply vectors (e.g., geometric tokens), an alternative attention mechanism is needed [5].",
-    "citations": [
-      {
-        "resource_id": 29,
-        "title": "Transformers and Attention"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 806,
-        "title": "arXiv 2612.04311v1 — Grab, Drop, Glue: Formalizing Deep Learning's Data Flows"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 907,
-        "title": "arXiv 2611.20150v1 — Symmetry Fingerprinting with Geometric Learnable Invariants Transformers"
-      }
-    ],
-    "evidence_score": 0.6441277464230856,
-    "latency_ms": 5971.493500001088,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Transformers and Attention"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 47,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "A decoder uses masked (causal) self-attention because unmasked self-attention would let every position read its own target during next-token prediction [1]. Masking prevents this leakage, making the decoder a causal decoder (is_causal=True) [1].\n\nIn an encoder–decoder architecture, each DecoderBlock interleaves this causal target self-attention with cross-attention, where decoder queries attend to the encoder output [1][5]. Notably, cross-attention itself uses no causal mask, because the entire encoded source Henc exists before decoding begins [2][5].",
-    "citations": [
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 29,
-        "title": "Transformers and Attention"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      }
-    ],
-    "evidence_score": 0.6288622816403707,
-    "latency_ms": 5492.890999994415,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Transformers and Attention"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.5
-  },
-  {
-    "id": 48,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "RAG reduces hallucination by **grounding model responses in retrieved evidence** rather than relying solely on the model's parametric knowledge [1][4].\n\nKey mechanisms described in the materials:\n\n- **Grounding in verifiable external context:** RAG conditions generation on verifiable, external context, explicitly grounding its responses [4]. This expands the model's factual scope beyond its original training boundary and significantly mitigates the risk of *extrinsic* hallucination [4].\n- **Empirical reduction across domains:** RAG architectures were shown to reduce hallucinations and improve performance by grounding responses in retrieved evidence across medical domains [1].\n- **Converting a general LLM into a more reliable system:** Through this grounding, RAG proves capable of turning a general LLM into a more accurate, knowledgeable, and reliable system, particularly for complex QA tasks [4].\n\nImportant edge cases and limitations noted in the materials:\n\n- **Effectiveness depends critically on retrieval quality:** The hallucination-reducing benefit of RAG hinges on the quality of the retrievals [1]. Poor retrieval undermines the grounding mechanism.\n- **Residual hallucination persists:** Even with RAG, hallucination is not eliminated. In the SHAKTI system, 0.5–1.9% of claims were unsupported and 80.6–95.5% of answers were fully supported [5]. Self-reflective RAG had the lowest hallucination rate among twelve clinical RAG variants at 5.8%, compared with 0.5–0.8% for the four methods evaluated [5].\n- **Source-verification as a complementary safeguard:** The materials note that no SHAKTI citation pointed to a missing source and all 229 links resolved because links are checked before answering—distinguishing this from reports of fabricated references [5].\n\nNote that the materials frame the mechanism primarily in terms of mitigating *extrinsic* hallucination [4]; they do not detail mechanisms for other hallucination types.",
-    "citations": [
-      {
-        "resource_id": 235,
-        "title": "arXiv 2611.20261v1 — Estimating Outpatient Visit Prices from Hospital Price Transparency Data using Large Language Models"
-      },
-      {
-        "resource_id": 30,
-        "title": "Retrieval-Augmented Generation (RAG)"
-      },
-      {
-        "resource_id": 750,
-        "title": "arXiv 2612.01543v1 — Towards LLM-KG Symbiosis for Reducing Factual Hallucinations"
-      },
-      {
-        "resource_id": 440,
-        "title": "arXiv 2610.20419v2 — Analyzing performance of Retrieval Augmented Generation models for Question Answering Tasks"
-      },
-      {
-        "resource_id": 226,
-        "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health"
-      }
-    ],
-    "evidence_score": 0.6276698311169943,
-    "latency_ms": 6722.45539999858,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Retrieval-Augmented Generation (RAG)"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.2
-  },
-  {
-    "id": 49,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Two retrieval improvements beyond plain vector search, based on the course materials:\n\n1. **Two-stage / hybrid retrieval with reranking.** AT-RAFT first retrieves with a dual encoder and then reranks the results with a cross-encoder; IIKM combines BM25 with vector retrieval and applies a second round of ranking to the candidates. Such two-stage or hybrid retrieval can improve relevance and recall [2].\n\n2. **Adaptive (selective) retrieval expansion.** Selectively expanding insufficient retrieval improved evidence coverage and recommendation performance, achieving the highest GT Coverage and F1 while keeping Evidence Precision comparable to single-query retrieval; it also reduced mean latency by 12.9% and increased sequential throughput by 14.8% relative to multi-query only [5].\n\nRelated strategies mentioned in the materials include interleaving retrieval with reasoning (IRCoT, Self-Ask), critiquing retrieved evidence (Self-RAG, Corrective RAG), and planning/iterating searches via deep-research agents [4], as well as a ReAct-style controller that allocates retrieval budget across domain collections until a stopping criterion is met [3].\n\nNote on scope: the chunks do not provide a single canonical list answering this review question directly; the two improvements above are drawn from the described systems and experiments rather than from an explicit enumeration [2][5].",
-    "citations": [
-      {
-        "resource_id": 30,
-        "title": "Retrieval-Augmented Generation (RAG)"
-      },
-      {
-        "resource_id": 404,
-        "title": "arXiv 2610.34294v1 — Factual Yet One-Sided: Stance Poisoning and Evidence Balancing in Retrieval-Augmented Generation"
-      },
-      {
-        "resource_id": 229,
-        "title": "arXiv 2611.26398v1 — Democratizing Cross-Project Knowledge for Transforming Water Governance and Climate Resilience: an Agentic AI Ecosystem"
-      },
-      {
-        "resource_id": 226,
-        "title": "arXiv 2611.29988v1 — SHAKTI: Evidence-Grounded Conversational AI for Nutrition and Health"
-      },
-      {
-        "resource_id": 444,
-        "title": "arXiv 2610.16440v1 — ARMED: Adaptive Retrieval-Augmented Medication Recommendation"
-      }
-    ],
-    "evidence_score": 0.607257346312205,
-    "latency_ms": 5678.942500002449,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Retrieval-Augmented Generation (RAG)"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.2
-  },
-  {
-    "id": 50,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "A well-structured prompt should make clear what the model should do, what information it should use, and what the desired output should look like [4]. A useful general structure is: Role, Task, Context, Constraints, Output format [4].\n\nAdditional considerations:\n- The role should be made very clear, giving explicit instructions on what role the LLM should have [4].\n- For simple questions, a short instruction may be sufficient, while more complex tasks generally benefit from more explicit instructions [2].\n- Prompting is usually iterative: if the first answer is unsatisfactory, the prompt can be refined by adding missing context, clarifying the task, changing the constraints, or specifying the desired output more precisely [2].",
-    "citations": [
-      {
-        "resource_id": 231,
-        "title": "arXiv 2611.24049v1 — A Hybrid RAG Framework for Deceptive Review Detection: Integrating RoBERTa-LoRA, FAISS-Based Retrieval, and LLM Reasoning"
-      },
-      {
-        "resource_id": 443,
-        "title": "arXiv 2610.37684v1 — An Introduction to Large Language Models for Scientists and Professionals"
-      },
-      {
-        "resource_id": 959,
-        "title": "arXiv 2610.27034v1 — Fluent but Fallible: Benchmarking Hallucination and Factual Reliability in Large Language Models"
-      },
-      {
-        "resource_id": 443,
-        "title": "arXiv 2610.37684v1 — An Introduction to Large Language Models for Scientists and Professionals"
-      },
-      {
-        "resource_id": 712,
-        "title": "arXiv 2612.04878v1 — A Knowledge-Base-Grounded Framework for Task-Agnostic Semantic Communication via In-Context LLM Decoding"
-      }
-    ],
-    "evidence_score": 0.6461003621419271,
-    "latency_ms": 5120.306099997833,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Large Language Model Prompting"
-    ],
-    "recall_at_5": 0.0,
-    "citation_accuracy": 0.0
-  },
-  {
-    "id": 51,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Based on the available course materials, I cannot provide a substantive answer to this question.\n\nThe only chunk that mentions \"level-adaptive prompting\" is [3], where it appears solely as a review question (\"How does level-adaptive prompting help differentiated learning?\") without any accompanying explanation or content. None of the other chunks [1], [2], [4], or [5] discuss level-adaptive prompting or differentiated learning—they address topics such as Prompt-Based Learning as a reflective process [1][5], in-context learning and test-time adaptation [2], and teacher-student credit assignment [4].\n\nSince the materials contain no information explaining the mechanism or benefits of level-adaptive prompting for differentiated learning, I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 932,
-        "title": "arXiv 2611.23106v1 — Natural Language Programming: Rethinking Language, Memory, and Cognition in the Era of Generative AI"
-      },
-      {
-        "resource_id": 264,
-        "title": "arXiv 2610.39671v1 — Incentivizing Self-Learning in Large Language Models via Reinforcement Learning"
-      },
-      {
-        "resource_id": 31,
-        "title": "Large Language Model Prompting"
-      },
-      {
-        "resource_id": 218,
-        "title": "arXiv 2611.36826v1 — More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation"
-      },
-      {
-        "resource_id": 932,
-        "title": "arXiv 2611.23106v1 — Natural Language Programming: Rethinking Language, Memory, and Cognition in the Era of Generative AI"
-      }
-    ],
-    "evidence_score": 0.6019509037335714,
-    "latency_ms": 5313.535900000716,
-    "judged": "INCORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Large Language Model Prompting"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 52,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Calibration in model evaluation refers to the alignment between a classification model's predicted probabilities and the true, empirical probabilities observed in the data [1]. For example, when a model assigns a probability of 0.8 to class i for a sample, approximately 80% of such samples should indeed belong to class i according to their ground truth labels [1].\n\nFormally, calibration is defined as:\n\nP(Y = i | pᵢ(X) = q) = q, for all q ∈ [0, 1], i ∈ [k] [1][4]\n\nwhere k is the number of classes, X and Y are random variables representing the model input and the ground truth class respectively, and pᵢ(X) is a random variable signifying the model's output probability for class i given X [4].\n\nEquivalently, a model is calibrated if its confidence matches its accuracy: 80% of predictions made at 80% confidence are correct [2]. Modern neural networks are often overconfident [2].\n\nCommon calibration measures include expected calibration error (ECE) and reliability diagrams [2]. A simple and effective fix is temperature scaling—dividing logits by a temperature tuned on validation data [2].\n\nFor settings with a single ground-truth observation (scientific datasets), calibration error (Gneiting et al., 2007; lower is better) is evaluated by comparing empirical coverage to nominal coverage levels: for each target point, the empirical rank of the ground-truth value among S model samples is computed and the coverage of central prediction intervals is estimated; the calibration error is the average absolute deviation (1/|A|) Σ_{α∈A} |ĉ(α) − α|, where A = {0.05, 0.10, …, 0.95} and ĉ(α) denotes empirical coverage, penalizing both under- and over-coverage [5].",
-    "citations": [
-      {
-        "resource_id": 454,
-        "title": "arXiv 2612.05653v1 — Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression"
-      },
-      {
-        "resource_id": 32,
-        "title": "Advanced Model Evaluation"
-      },
-      {
-        "resource_id": 729,
-        "title": "arXiv 2612.03206v1 — DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring"
-      },
-      {
-        "resource_id": 454,
-        "title": "arXiv 2612.05653v1 — Unimodal, Calibrated, and Order-Aware: A Deep Architecture for Reliable Ordinal Regression"
-      },
-      {
-        "resource_id": 325,
-        "title": "arXiv 2612.05828v1 — Flow Neural Processes: Efficient Probabilistic Inference via Amortized Probability Flows"
-      }
-    ],
-    "evidence_score": 0.6815590858459473,
-    "latency_ms": 5767.60220000142,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Advanced Model Evaluation"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 53,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "Both are needed because they serve complementary roles and have different cost/risk profiles.\n\n**Offline evaluation** uses held-out data. It is cheap and repeatable, but it is \"blind to real-world distribution\" [1]. In the fixed sense used in the materials, offline covers everything that happens once, before any request — profiling, evolutionary search, materialisation, and validation — with cost paid once per (model, hardware) pair, measured in GPU-hours, and never on the decoding critical path [2][3]. Its product is a serialized artifact [3].\n\n**Online evaluation** (A/B tests, canary deployments) measures live behaviour. It is slower, riskier, and \"the final authority\" [1]. Online covers everything per request — the PADR controller plus the narrowed draft and exact verification passes [3].\n\n**Why both:** \"Use both: offline gates for regressions, online for launch decisions\" [1]. Offline's cheapness and repeatability make it suitable as a gate against regressions, while online's measurement of live behaviour makes it the authority for launch decisions [1].\n\nAn edge case worth noting: offline is explicitly blind to real-world distribution [1], so it cannot substitute for online measurement of live behaviour; conversely, online is slower and riskier [1], so it is not suited to the cheap, repeatable regression-gating role.",
-    "citations": [
-      {
-        "resource_id": 32,
-        "title": "Advanced Model Evaluation"
-      },
-      {
-        "resource_id": 695,
-        "title": "arXiv 2612.05672v1 — Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets"
-      },
-      {
-        "resource_id": 695,
-        "title": "arXiv 2612.05672v1 — Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets"
-      },
-      {
-        "resource_id": 463,
-        "title": "arXiv 2612.05567v1 — Online Active Testing: Adaptive Importance Sampling for Unbiased Risk Estimation in Data Streams"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      }
-    ],
-    "evidence_score": 0.6523000200589498,
-    "latency_ms": 5741.565600001195,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "Advanced Model Evaluation"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.25
-  },
-  {
-    "id": 54,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "LoRA reduces fine-tuning cost through the following mechanisms described in the materials:\n\n**1. Freezing the base model and training only low-rank corrections.** Full fine-tuning updates every parameter of a large pretrained model, which is costly in both memory and compute. LoRA avoids this by freezing each pretrained weight matrix W ∈ ℝ^(m×n) and learning only a rank-k correction ΔW = BA, where B ∈ ℝ^(m×k) and A ∈ ℝ^(k×n) [2]. This means the adapter uses k(m + n) trainable parameters instead of mn [2].\n\n**2. Dramatic parameter reduction.** For a 4096 × 4096 layer with k = 8, the parameter count drops from 16,777,216 to 8 · 8192 = 65,536 — just 0.39% [2].\n\n**3. Order-of-magnitude savings in memory and compute.** By freezing the base model and training small low-rank matrices injected into attention layers, LoRA cuts memory and compute by orders of magnitude while matching full fine-tuning on many tasks [3].\n\n**4. Selective application of adapters.** In one configuration, the embedding layer and LM head (tied in Llama 3.2 1B) are frozen during fine-tuning, and LoRA adapters are applied only to the attention layers (q_proj, k_proj, v_proj, o_proj) and FFN projections (gate_proj, up_proj, down_proj) [1]. Another setup used rank 16 with lora_alpha 32, targeting only q_proj and v_proj modules [4].\n\n**Edge cases and limitations noted in the materials:**\n- LoRA \"balances quality against cost,\" while QLoRA is recommended when resources are scarce [5] — implying LoRA is not always the cheapest option.\n- The materials note a gap: none of these approaches ties parameter-efficient adaptation to post-training conciseness in one procedure, and this gap is widest for sub-2B small language models [5].\n- In one case, LoRA was combined with 4-bit quantization (BitsAndBytes) and bfloat16 compute to further reduce memory usage [4] — suggesting LoRA alone may not suffice under tight hardware constraints.",
-    "citations": [
-      {
-        "resource_id": 896,
-        "title": "arXiv 2611.22308v1 — VRLLM: Turning LLMs into Powerful Tabular Classifiers"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 33,
-        "title": "LLM Fine-Tuning: Core Concepts"
-      },
-      {
-        "resource_id": 227,
-        "title": "arXiv 2611.29286v1 — LLM-Based Assistant for Dog Care Guidance"
-      },
-      {
-        "resource_id": 934,
-        "title": "arXiv 2611.17128v1 — Parameter-Efficient Conciseness Adaptation: Differentiable Length Control for Concise Clinical Reasoning in Smaller Language Models"
-      }
-    ],
-    "evidence_score": 0.6323526899019877,
-    "latency_ms": 6198.093400002108,
-    "judged": "CORRECT",
-    "answerable": true,
-    "gold_resources": [
-      "LLM Fine-Tuning: Core Concepts"
-    ],
-    "recall_at_5": 1.0,
-    "citation_accuracy": 0.2
-  },
-  {
-    "id": 55,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 629,
-        "title": "arXiv 2611.34989v1 — ERA5-Derived Data and Resources for Generative Modeling of 2-m Air Temperature over South Asia"
-      },
-      {
-        "resource_id": 370,
-        "title": "arXiv 2611.25075v1 — Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh"
-      },
-      {
-        "resource_id": 581,
-        "title": "arXiv 2601.21913v2 — Rapid estimation of global sea surface temperatures from sparse streaming in situ observations"
-      },
-      {
-        "resource_id": 370,
-        "title": "arXiv 2611.25075v1 — Evaluation of machine-learning and deep-learning SPEI drought forecasts against persistence across timescales and lead times in Bangladesh"
-      },
-      {
-        "resource_id": 76,
-        "title": "Acquisition and  Construction of Knowledge  Graph"
-      }
-    ],
-    "evidence_score": 0.45126142104466754,
-    "latency_ms": 3712.474400002975,
-    "judged": "n/a",
-    "answerable": false,
-    "gold_resources": [],
-    "recall_at_5": null,
-    "citation_accuracy": null
-  },
-  {
-    "id": 56,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 465,
-        "title": "arXiv 2612.05557v1 — Trading Width for Depth: Exact and Approximate Serialization of Shallow Neural Networks into Deep Narrow Networks, with an Extension to Convolutional Architectures"
-      },
-      {
-        "resource_id": 499,
-        "title": "arXiv 2612.05267v1 — Understanding Gradient Dynamics of Restricted Boltzmann Machines for Variational Inference"
-      },
-      {
-        "resource_id": 857,
-        "title": "arXiv 2611.33527v1 — Casper: A Projection-Based Neurosymbolic Layer for Scalable & Guaranteed Constraint Satisfaction"
-      },
-      {
-        "resource_id": 499,
-        "title": "arXiv 2612.05267v1 — Understanding Gradient Dynamics of Restricted Boltzmann Machines for Variational Inference"
-      },
-      {
-        "resource_id": 909,
-        "title": "arXiv 2611.23321v1 — Error Analysis of Deep Learning"
-      }
-    ],
-    "evidence_score": 0.5482161243756613,
-    "latency_ms": 4800.680300002568,
-    "judged": "n/a",
-    "answerable": false,
-    "gold_resources": [],
-    "recall_at_5": null,
-    "citation_accuracy": null
-  },
-  {
-    "id": 57,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 581,
-        "title": "arXiv 2601.21913v2 — Rapid estimation of global sea surface temperatures from sparse streaming in situ observations"
-      },
-      {
-        "resource_id": 76,
-        "title": "Acquisition and  Construction of Knowledge  Graph"
-      },
-      {
-        "resource_id": 76,
-        "title": "Acquisition and  Construction of Knowledge  Graph"
-      },
-      {
-        "resource_id": 680,
-        "title": "arXiv 2609.25953v1 — Analysis of trade-offs in urban heat mitigation using a Bayesian Optimization framework for an urban canopy layer model"
-      },
-      {
-        "resource_id": 54,
-        "title": "Skilful Precipitation Nowcasting using Deep Generative Models of Radar"
-      }
-    ],
-    "evidence_score": 0.4019886652628581,
-    "latency_ms": 3895.0859000033233,
-    "judged": "n/a",
-    "answerable": false,
-    "gold_resources": [],
-    "recall_at_5": null,
-    "citation_accuracy": null
-  },
-  {
-    "id": 58,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 38,
-        "title": "Dive into Deep Learning (full text)"
-      },
-      {
-        "resource_id": 854,
-        "title": "arXiv 2611.33759v1 — Understanding Double Descent through Universal Compression"
-      },
-      {
-        "resource_id": 472,
-        "title": "arXiv 2612.05476v1 — The Price of a Vocabulary: Finite-Sample Laws for Time-Series Tokenization"
-      }
-    ],
-    "evidence_score": 0.4487442374229431,
-    "latency_ms": 4331.029699998908,
-    "judged": "n/a",
-    "answerable": false,
-    "gold_resources": [],
-    "recall_at_5": null,
-    "citation_accuracy": null
-  },
-  {
-    "id": 59,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 60,
-        "title": "Stull, Practical Meteorology — Water Vapour"
-      },
-      {
-        "resource_id": 60,
-        "title": "Stull, Practical Meteorology — Water Vapour"
-      },
-      {
-        "resource_id": 57,
-        "title": "Stull, Practical Meteorology — Atmosphere Basics"
-      },
-      {
-        "resource_id": 60,
-        "title": "Stull, Practical Meteorology — Water Vapour"
-      },
-      {
-        "resource_id": 60,
-        "title": "Stull, Practical Meteorology — Water Vapour"
-      }
-    ],
-    "evidence_score": 0.548709511756897,
-    "latency_ms": 3689.1551000007894,
-    "judged": "n/a",
-    "answerable": false,
-    "gold_resources": [],
-    "recall_at_5": null,
-    "citation_accuracy": null
-  },
-  {
-    "id": 60,
-    "mode": "filtered",
-    "abstained": false,
-    "answer": "I cannot reliably answer this question based on the available course materials. Please try rephrasing it, or ask your teacher about this topic.\n\n基于现有课程资料，我无法可靠地回答这个问题。请尝试换一种问法，或向老师咨询。",
-    "citations": [
-      {
-        "resource_id": 895,
-        "title": "arXiv 2611.22504v1 — Efficient Self-Supervised Adaptation of 3D Abdominal Vision-Language Model for Institution-Specific HCC Classification via Full Fine-Tuning and PEFT"
-      },
-      {
-        "resource_id": 764,
-        "title": "arXiv 2612.00254v1 — What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses"
-      },
-      {
-        "resource_id": 755,
-        "title": "arXiv 2612.01210v1 — Multilingual Bulls & Cows: Large Language Models Play Worse Than a Simple Algorithmic Policy"
-      },
-      {
-        "resource_id": 289,
-        "title": "arXiv 2612.06223v1 — Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning"
-      },
-      {
-        "resource_id": 252,
-        "title": "arXiv 2611.05596v1 — RAGCompass: Generalizable Retriever Routing via Reranking"
-      }
-    ],
-    "evidence_score": 0.4890930652618408,
-    "latency_ms": 4313.181700003042,
-    "judged": "n/a",
-    "answerable": false,
-    "gold_resources": [],
-    "recall_at_5": null,
-    "citation_accuracy": null
   }
 ]
