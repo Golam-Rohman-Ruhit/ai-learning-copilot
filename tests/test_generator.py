@@ -134,6 +134,22 @@ def test_citations_fallback_when_no_markers():
     assert [c.resource_id for c in result.citations] == [1]
 
 
+def test_keyword_boost_promotes_exact_match():
+    """On a noisy corpus the chunk containing the question's key term must win."""
+    class NoiseStore:
+        def search(self, query, discipline=None, level=None, kps=None, k=10, approved_only=True):
+            return [
+                _hit("irrelevant noisy content", score=0.43, rid=2),
+                _hit("the Bergeron process relies on ice crystals", score=0.42, rid=1),
+            ]
+
+    llm = FakeLLM()
+    result = answer_question(NoiseStore(), llm, "What is the Bergeron process?",
+                             "meteorology-geoscience", "foundation")
+    context = llm.calls[0][1]["content"]
+    assert "[1] the Bergeron process relies" in context  # keyword chunk ranks first
+
+
 def test_level_matched_chunks_survive_merge():
     """Score-only merging can crowd level-matched chunks out of top-5 — boosted."""
     class LevelSplitStore:

@@ -11,8 +11,15 @@ from app.rag.retrieval import retrieve
 
 EXCERPT_LENGTH = 120
 LEVEL_MATCH_BOOST = 0.10
+KEYWORD_BOOST = 0.15
 _ABSTAIN_EN_PREFIX = ABSTAIN_MESSAGE.splitlines()[0][:60]
 _CITE_MARKER = re.compile(r"\[(\d+)\]")
+_QUERY_STOPWORDS = {
+    "what", "is", "are", "the", "a", "an", "of", "in", "on", "to", "and",
+    "how", "why", "does", "do", "did", "which", "can", "you", "explain",
+    "describe", "name", "list", "define", "with", "for", "about", "it",
+    "that", "this", "mean", "means", "process",
+}
 
 
 @dataclass
@@ -72,9 +79,15 @@ def answer_question(
         plain_hits = retrieve(store, question, discipline, level=None, kps=None, k=k, mode=mode)
         seen_ids = {h.chunk_id for h in hits}
         merged = hits + [h for h in plain_hits if h.chunk_id not in seen_ids]
+        terms = [
+            w for w in re.findall(r"[a-zA-Z]{3,}", question.lower())
+            if w not in _QUERY_STOPWORDS
+        ]
         for h in merged:
             if h.metadata.get("level") == level:
                 h.score += LEVEL_MATCH_BOOST
+            if terms and any(term in h.text.lower() for term in terms):
+                h.score += KEYWORD_BOOST
         merged.sort(key=lambda h: h.score, reverse=True)
         hits = merged[:k]
     if not hits:
