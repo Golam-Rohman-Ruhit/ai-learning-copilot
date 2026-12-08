@@ -25,6 +25,11 @@ BUILTIN_DEFAULTS = {
     "secret_key": DEV_DEFAULT_SECRET,
     "rate_limit_per_minute": 30,
     "teacher_access_code": "",
+    "public_mode": False,
+    "ollama_base_url": "http://127.0.0.1:11434/v1",
+    "ollama_model": "qwen2.5:7b",
+    "cloudflare_account_id": "",
+    "cloudflare_model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
 }
 
 
@@ -73,6 +78,20 @@ class Settings(BaseSettings):
     )
     teacher_access_code: str = Field(
         default=DEFAULT_VALUES["teacher_access_code"], validation_alias="TEACHER_ACCESS_CODE"
+    )
+    public_mode: bool = Field(default=DEFAULT_VALUES["public_mode"], validation_alias="PUBLIC_MODE")
+    ollama_base_url: str = Field(
+        default=DEFAULT_VALUES["ollama_base_url"], validation_alias="OLLAMA_BASE_URL"
+    )
+    ollama_model: str = Field(default=DEFAULT_VALUES["ollama_model"], validation_alias="OLLAMA_MODEL")
+    cloudflare_account_id: str = Field(
+        default=DEFAULT_VALUES["cloudflare_account_id"], validation_alias="CLOUDFLARE_ACCOUNT_ID"
+    )
+    cloudflare_model: str = Field(
+        default=DEFAULT_VALUES["cloudflare_model"], validation_alias="CLOUDFLARE_MODEL"
+    )
+    cloudflare_api_token: str = Field(
+        default="", validation_alias="CLOUDFLARE_API_TOKEN"
     )
 
     @property

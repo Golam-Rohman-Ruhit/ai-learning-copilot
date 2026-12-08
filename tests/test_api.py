@@ -21,7 +21,7 @@ def app(tmp_path, monkeypatch):
     monkeypatch.setenv("DB_PATH", str(tmp_path / "app.db"))
     monkeypatch.setenv("CHROMA_PATH", str(tmp_path / "chroma"))
     monkeypatch.setenv("SECRET_KEY", "test-secret")
-    settings = Settings()
+    settings = Settings(_env_file=None)  # hermetic — never reads the real .env
     from app.main import create_app
 
     return create_app(settings=settings, store=None, embedding_fn=FakeEmbeddings(), llm=FakeLLM())
