@@ -26,6 +26,7 @@ from app.db.models import Resource  # noqa: E402
 from app.db.session import build_engine, init_db  # noqa: E402
 from app.kb.vector_store import VectorStore  # noqa: E402
 from app.llm.client import generate_chat  # noqa: E402
+from app.llm.prompts import ABSTAIN_MESSAGE  # noqa: E402
 from app.rag.generator import answer_question  # noqa: E402
 from scripts.metrics import citation_accuracy, mean_latency, recall_at_k  # noqa: E402
 
@@ -143,7 +144,16 @@ def run_rag(settings, llm, store, title_to_id, testset: list[dict], mode: str) -
     return rows
 
 
+def effective_abstained(row: dict) -> bool:
+    """True when the gate abstained OR the model's answer is refusal wording."""
+    if row.get("abstained"):
+        return True
+    answer = (row.get("answer") or "").strip()
+    return answer.startswith(ABSTAIN_MESSAGE.splitlines()[0][:60])
+
+
 def summarize(rows: list[dict], mode: str) -> str:
+    rows = [{**r, "abstained": effective_abstained(r)} for r in rows]
     answerable = [r for r in rows if r["answerable"]]
     judged = [r for r in answerable if r["judged"] in ("CORRECT", "INCORRECT")]
     correct = sum(1 for r in judged if r["judged"] == "CORRECT")

@@ -1,0 +1,1070 @@
+[
+  {
+    "id": 1,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Layers of the Atmosphere"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 2,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 3,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 4,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 5,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Zones of the Earth"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 6,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 7,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 8,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 9,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 10,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Atmospheric Physics: Radiation and Energy Balance"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 11,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 12,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Numerical Weather Prediction: The Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 13,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Atmospheric Physics: Radiation and Energy Balance"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 14,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Clouds and Precipitation Physics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 15,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Clouds and Precipitation Physics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 16,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 17,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Air Masses and Atmospheric Stability"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 18,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Numerical Weather Prediction: The Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 19,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Ensemble Forecasting"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 20,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 21,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 22,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Satellite Remote Sensing of the Atmosphere"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 23,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Satellite Remote Sensing of the Atmosphere"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 24,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Models"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 25,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Models"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 26,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Ensemble Forecasting"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 27,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 28,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Python Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 29,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Python Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 30,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Data Structures in Python"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 31,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 32,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 33,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Python Data Processing Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 34,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Git and Version Control Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 35,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Data Visualization Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 36,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Data Visualization Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 37,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Machine Learning Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 38,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Machine Learning Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 39,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Neural Networks: An Introduction"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 40,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Neural Networks: An Introduction"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 41,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 42,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 43,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 44,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 45,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Model Evaluation Basics"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 46,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 47,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 48,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 49,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 50,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 51,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 52,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 53,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 54,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "LLM Fine-Tuning: Core Concepts"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 55,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 56,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 57,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 58,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 59,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 60,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 61,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 62,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 63,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 64,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": false,
+    "gold_resources": [],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 65,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 66,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 67,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  },
+  {
+    "id": 68,
+    "mode": "filtered",
+    "abstained": false,
+    "answer": "ERROR: No LLM provider succeeded: gemini: provider gemini returned status 404: [{\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest feat",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": null,
+    "judged": "ERROR",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ],
+    "recall_at_5": null,
+    "citation_accuracy": null
+  }
+]
