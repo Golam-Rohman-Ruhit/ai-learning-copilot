@@ -9,8 +9,8 @@ No accuracy target is imposed — results are reported as measured.
 | Mode | n | Correct (judged) | Abstained | Recall@5 | Citation acc | Mean latency (ms) |
 |------|---|------------------|-----------|----------|--------------|-------------------|
 | direct | 68 | 58/58 (100.0%) | 0/58 | n/a | n/a | 2655 ± 550 |
-| baseline_rag | 68 | 51/58 (87.9%) | 5/58 | 0.655 ± 0.475 | 0.207 ± 0.174 | 4689 ± 3985 |
-| filtered_rag | 68 | 52/58 (89.7%) | 4/58 | 0.707 ± 0.455 | 0.228 ± 0.176 | 5832 ± 4507 |
+| baseline_rag | 68 | 51/58 (87.9%) | 0/58 | 0.655 ± 0.475 | 0.207 ± 0.174 | 4461 ± 3549 |
+| filtered_rag | 68 | 52/58 (89.7%) | 0/58 | 0.707 ± 0.455 | 0.228 ± 0.176 | 5534 ± 4095 |
 
 ### Experiment A — failure cases (judged INCORRECT)
 
@@ -27,13 +27,6 @@ No accuracy target is imposed — results are reported as measured.
   - Q30: Which structure gives an average O(1) membership test?…
   - Q51: How does level-adaptive prompting help differentiated learning?…
   - Q66: 什么是过拟合？…
-
-## Experiment A2 — model ablation (same filtered RAG, different LLMs)
-
-| Model | Correctness | Abstained | Recall@5 | Citation acc | Latency (ms) |
-|-------|-------------|-----------|----------|--------------|--------------|
-| DeepSeek (deepseek-chat) | 52/58 (89.7%) | 4/58 | 0.707 | 0.228 | 5832 |
-| NVIDIA (nemotron-3.5-lightning) | 51/58 (87.9%) | 5/58 | 0.707 | 0.228 | 21034 |
 
 ## Experiment B — discipline-only vs profile-weighted recommendation
 
