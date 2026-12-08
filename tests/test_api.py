@@ -380,6 +380,41 @@ def test_qa_citations_include_pages_and_source_file(client):
     assert source.content  # readable source bytes
 
 
+def test_page_preview_renders_png(client):
+    """Students see the actual book page as an image preview."""
+    import io
+
+    import pymupdf
+
+    pdf_buf = io.BytesIO()
+    doc = pymupdf.open()
+    for text in ("alpha First page.", "alpha Second page."):
+        page = doc.new_page()
+        page.insert_text((72, 72), text)
+    doc.save(pdf_buf)
+    doc.close()
+
+    headers = teacher_headers(client)
+    up = client.post(
+        "/resources/upload",
+        headers=headers,
+        files={"file": ("preview.pdf", pdf_buf.getvalue(), "application/pdf")},
+        data={"title": "Preview Doc", "knowledge_points": "atmosphere-basics",
+              "discipline": "meteorology-geoscience", "level": "foundation",
+              "auto_approve": "true"},
+    )
+    assert up.status_code == 200
+    rid = up.json()["id"]
+    preview = client.get(
+        f"/kb/resource/{rid}/page/2/image",
+        headers=student_headers(client, "stu_prev"),
+    )
+    assert preview.status_code == 200
+    assert preview.content[:4] == b"\x89PNG"
+    missing = client.get(f"/kb/resource/{rid}/page/99/image", headers=student_headers(client, "stu_prev"))
+    assert missing.status_code == 404
+
+
 def test_source_file_student_only_and_approved_only(client):
     headers = teacher_headers(client)
     up = upload(client, headers, title="Pending Source")
