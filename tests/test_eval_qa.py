@@ -21,7 +21,7 @@ class OKStore:
 
 def _item():
     return {
-        "id": 1, "question": "alpha", "discipline": "meteorology-geoscience",
+        "id": 1, "question": "zzz no overlap", "discipline": "meteorology-geoscience",
         "level": "foundation", "answerable": True, "gold_answer": "x",
         "gold_resources": ["T"],
     }
