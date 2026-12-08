@@ -113,6 +113,17 @@ def render_upload():
 
 def render_batch_import():
     st.header("Batch import (books & papers)")
+    with get_api() as api:
+        try:
+            meter = api.get("/kb/storage").json()
+        except httpx.HTTPError:
+            meter = None
+    if meter:
+        percent = 100.0 * meter["used_bytes"] / meter["budget_bytes"]
+        st.progress(min(percent / 100.0, 1.0))
+        st.caption(meter["message"])
+        if percent >= 90:
+            st.error("⚠️ Hard 9.5 GB limit approaching — importing is blocked.")
     st.caption(
         "Drop files + a manifest.json into `data/teacher_materials/` (or add open "
         "corpus entries), then click below. New resources are indexed automatically; "

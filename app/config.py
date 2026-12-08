@@ -31,6 +31,9 @@ BUILTIN_DEFAULTS = {
     "cloudflare_account_id": "",
     "cloudflare_model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
     "corpus_dir": "",
+    "storage_budget_gb": 9.5,
+    "r2_account_id": "1831c1a12118546bac7d18205003cd2d",
+    "r2_bucket": "copilot-corpus",
 }
 
 
@@ -95,6 +98,15 @@ class Settings(BaseSettings):
         default="", validation_alias="CLOUDFLARE_API_TOKEN"
     )
     corpus_dir: str = Field(default=DEFAULT_VALUES["corpus_dir"], validation_alias="CORPUS_DIR")
+    storage_budget_gb: float = Field(
+        default=DEFAULT_VALUES["storage_budget_gb"], validation_alias="STORAGE_BUDGET_GB"
+    )
+    r2_account_id: str = Field(
+        default=DEFAULT_VALUES["r2_account_id"], validation_alias="R2_ACCOUNT_ID"
+    )
+    r2_bucket: str = Field(default=DEFAULT_VALUES["r2_bucket"], validation_alias="R2_BUCKET")
+    r2_access_key_id: str = Field(default="", validation_alias="R2_ACCESS_KEY_ID")
+    r2_secret_access_key: str = Field(default="", validation_alias="R2_SECRET_ACCESS_KEY")
 
     @property
     def has_llm_key(self) -> bool:
