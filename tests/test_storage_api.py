@@ -23,7 +23,7 @@ def _make_app(tmp_path, monkeypatch, budget_gb):
 def _teacher(app):
     client = TestClient(app)
     token = client.post(
-        "/auth/login", json={"username": "Tchr", "access_code": "code"}
+        "/auth/login", json={"username": "T", "access_code": "code"}
     ).json()["token"]
     return client, {"Authorization": f"Bearer {token}"}
 

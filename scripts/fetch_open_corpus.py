@@ -150,6 +150,15 @@ def fetch(url: str, dest: Path) -> bool:
             with httpx.Client(timeout=180, follow_redirects=True, trust_env=trust_env) as client:
                 response = client.get(url)
                 if response.status_code == 200 and len(response.content) > 10000:
+                    from app.storage_budget import budget_bytes, storage_message
+
+                    used = sum(
+                        f.stat().st_size for f in OUT_DIR.rglob("*") if f.is_file()
+                    )
+                    if used + len(response.content) > budget_bytes():
+                        print(storage_message(used))
+                        print("HARD BUDGET BREAKER: download refused — 9.5 GB limit.")
+                        return False
                     dest.write_bytes(response.content)
                     return True
                 print(f"  [{trust_env}] status {response.status_code} for {url}")

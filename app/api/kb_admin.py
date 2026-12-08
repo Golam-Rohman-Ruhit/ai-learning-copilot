@@ -25,7 +25,34 @@ from app.kb.tags import validate_tags
 from app.security import require_role
 from scripts.seed_kb import SeedReport, load_manifests, seed_entries
 
+from app.storage_budget import budget_bytes, check_budget, storage_message
+
 router = APIRouter(tags=["kb-admin"])
+
+
+def _dir_bytes(path: Path) -> int:
+    if not path.exists():
+        return 0
+    return sum(f.stat().st_size for f in path.rglob("*") if f.is_file())
+
+
+def _used_bytes() -> int:
+    return _dir_bytes(PROJECT_ROOT / "data") + _dir_bytes(PROJECT_ROOT / "chroma_db")
+
+
+@router.get("/kb/storage")
+def storage(
+    request: Request = None,
+    db: Session = Depends(get_db),
+    user: dict = Depends(require_role("teacher")),
+):
+    """Live storage meter against the hard budget (9.5 GB) with reminder."""
+    used = _used_bytes()
+    return {
+        "used_bytes": used,
+        "budget_bytes": int(budget_bytes(request.app.state.settings)),
+        "message": storage_message(used, request.app.state.settings),
+    }
 
 
 def _resource_dict(r: Resource) -> dict:
@@ -111,6 +138,11 @@ async def upload_resource(
         save_path.unlink(missing_ok=True)
         db.rollback()
         raise HTTPException(status_code=400, detail="Empty content")
+    ok, budget_message = check_budget(_used_bytes(), settings=request.app.state.settings)
+    if not ok:
+        save_path.unlink(missing_ok=True)
+        db.rollback()
+        raise HTTPException(status_code=413, detail=budget_message)
     try:
         parsed = parse_document_with_pages(save_path)
     except IngestionError as exc:
@@ -215,6 +247,9 @@ def reseed(
 ):
     """One-click batch import: index everything in the seed/open-corpus/teacher
     manifests that is not already in the KB. Idempotent."""
+    ok, budget_message = check_budget(_used_bytes(), settings=request.app.state.settings)
+    if not ok:
+        raise HTTPException(status_code=413, detail=budget_message)
     existing_titles = {r.title for r in db.execute(select(Resource)).scalars().all()}
     report = seed_entries(db, request.app.state.store, load_manifests(), existing_titles, SeedReport())
     db.commit()
