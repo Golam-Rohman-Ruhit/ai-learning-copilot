@@ -66,7 +66,7 @@ def render_upload():
     )
     title = st.text_input("Title")
     smart = st.toggle("Smart upload — auto-detect tags from the content", value=True)
-    index_now = st.toggle("Index immediately (skip review queue)", value=True)
+    index_now = st.toggle("Index immediately (skip review queue)", value=False)
     if not smart:
         discipline = st.selectbox("Discipline", DISCIPLINES, key="up_discipline")
         level = st.selectbox("Level", LEVELS, key="up_level")
@@ -185,6 +185,28 @@ def render_review():
             st.caption(
                 f"Source: {resource['source'] or '(none)'} — uploaded by {resource['uploaded_by']}"
             )
+            if st.toggle("Preview source content", key=f"preview_review_{resource['id']}"):
+                with get_api() as api:
+                    try:
+                        page_image = api.get(
+                            f"/kb/resource/{resource['id']}/page/1/image"
+                        )
+                        if page_image.status_code == 200:
+                            st.image(page_image.content, width=320,
+                                     caption=f"{resource['title']} — page 1")
+                    except httpx.HTTPError:
+                        pass
+                    try:
+                        source = api.get(f"/kb/resource/{resource['id']}/file")
+                        source.raise_for_status()
+                        st.download_button(
+                            f"Download {resource['title'][:40]}",
+                            data=source.content,
+                            file_name=f"review_{resource['id']}.pdf",
+                            key=f"review_dl_{resource['id']}",
+                        )
+                    except httpx.HTTPError:
+                        st.caption("Full source unavailable (non-PDF or pending file).")
             note = st.text_input("Review note", key=f"note_{resource['id']}")
             col1, col2 = st.columns(2)
             with col1:
