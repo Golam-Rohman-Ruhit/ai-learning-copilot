@@ -1,5 +1,10 @@
 """Prompt templates for the adaptive RAG assistant."""
 
+DIRECT_PROMPT = (
+    "Answer the question directly using your own knowledge. "
+    "Answer in the same language as the question.\n\nQuestion: {question}"
+)
+
 ABSTAIN_MESSAGE = (
     "I cannot reliably answer this question based on the available course materials. "
     "Please try rephrasing it, or ask your teacher about this topic."

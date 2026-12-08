@@ -93,9 +93,9 @@ def render_ask():
     question = st.text_area("Your question", placeholder="e.g. Why does wind blow?")
     discipline = st.selectbox("Discipline", DISCIPLINES, key="ask_discipline")
     mode = st.selectbox(
-        "Mode", ["filtered", "baseline"], key="ask_mode",
+        "Mode", ["filtered", "baseline", "direct"], key="ask_mode",
         help="filtered = discipline-constrained, level/weak-point ranked RAG; "
-             "baseline = plain vector RAG",
+             "baseline = plain vector RAG; direct = the LLM alone, no retrieval",
     )
     st.caption("Level adaptation is automatic — your profile level shapes the explanation.")
     if st.button("Ask", type="primary") and question.strip():
