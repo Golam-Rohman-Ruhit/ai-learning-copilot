@@ -1,0 +1,934 @@
+[
+  {
+    "id": 1,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "对流层",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2611.7728000026545,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Layers of the Atmosphere"
+    ]
+  },
+  {
+    "id": 2,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The average mean sea-level atmospheric pressure is **1013.25 hPa** (hectopascals), which is equivalent to **1013.25 mb** (millibars), **101.325 kPa**, or **29.92 inHg** (inches of mercury), and is also expressed as **1 atm** (one standard atmosphere).",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2591.4823999992223,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ]
+  },
+  {
+    "id": 3,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A barometer measures atmospheric pressure (air pressure).",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2145.3513000014937,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ]
+  },
+  {
+    "id": 4,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Because cooler air can hold less water vapor. Relative humidity is the amount of moisture in the air compared with the maximum it could hold at that temperature. As air cools, its capacity to hold moisture decreases, so the same amount of water vapor represents a larger fraction of that smaller capacity—causing relative humidity to rise.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2605.052099999739,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ]
+  },
+  {
+    "id": 5,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "BWh and BWk — the arid (B) group, specifically the hot desert (BWh) and cold desert (BWk) subtypes.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2324.195699999109,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Zones of the Earth"
+    ]
+  },
+  {
+    "id": 6,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The pressure gradient force.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2135.7041000010213,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ]
+  },
+  {
+    "id": 7,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The dew point temperature is the temperature to which air must be cooled, at constant pressure and moisture content, for it to become saturated — that is, for water vapor to begin condensing into dew, fog, or clouds. It is a measure of atmospheric moisture: the higher the dew point, the more humid the air.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2416.7797999980394,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ]
+  },
+  {
+    "id": 8,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A sea breeze blows inland during the afternoon because the land heats up faster than the sea. As the land warms, the air above it rises, creating lower pressure over land. Cooler, denser air over the sea then flows toward the land to replace the rising air, producing an onshore breeze.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2393.6652000047616,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Wind and Atmospheric Pressure"
+    ]
+  },
+  {
+    "id": 9,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "An anemometer.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2205.100400002266,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Weather Observation: Instruments and Measurements"
+    ]
+  },
+  {
+    "id": 10,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The greenhouse effect is the process by which certain gases in Earth's atmosphere—such as carbon dioxide, methane, water vapor, and nitrous oxide—trap heat from the Sun. Sunlight passes through the atmosphere and warms the Earth's surface, which then radiates heat back toward space. Greenhouse gases absorb much of this outgoing infrared radiation and re-emit it in all directions, including back toward the surface, keeping the planet warmer than it would be otherwise. This natural effect is essential for life, maintaining Earth's average temperature at about 15°C rather than -18°C. However, human activities that increase greenhouse gas concentrations enhance the effect, leading to global warming and climate change.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2812.6142999972217,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Atmospheric Physics: Radiation and Energy Balance"
+    ]
+  },
+  {
+    "id": 11,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A cold front occurs when a cold air mass pushes into and under a warm air mass, forcing the warm air up steeply. This produces fast-moving storms, heavy but brief precipitation, and a sharp temperature drop, often followed by clear, cooler weather. A warm front occurs when a warm air mass rides up over a retreating cold air mass at a gentle slope, producing gradual cloud buildup, light prolonged precipitation, and a slow temperature rise, often followed by milder, more humid weather.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2816.281600004004,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+    ]
+  },
+  {
+    "id": 12,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Data assimilation is necessary for numerical weather prediction because the forecast model needs an accurate initial state of the atmosphere, and observations alone are insufficient—they are sparse, unevenly distributed, and contain errors. Data assimilation combines observations with a short-range model forecast (the background) to produce the best possible estimate of the current atmospheric state, while also ensuring dynamical balance and consistency with the model's physics. Without it, forecasts would start from incomplete or unbalanced initial conditions and quickly degrade.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2730.107000003045,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Numerical Weather Prediction: The Basics"
+    ]
+  },
+  {
+    "id": 13,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Earth's albedo is approximately 0.3 (about 30%).",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2206.3538000002154,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Atmospheric Physics: Radiation and Energy Balance"
+    ]
+  },
+  {
+    "id": 14,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "1. Orographic lifting (air forced up over mountains)  \n2. Convection (surface heating causes warm air to rise)  \n3. Frontal lifting (warm air rises over denser cold air at fronts)",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2382.3596000002,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Clouds and Precipitation Physics"
+    ]
+  },
+  {
+    "id": 15,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The Bergeron process is a mechanism of precipitation formation in cold clouds whereby ice crystals grow at the expense of supercooled water droplets. Because the saturation vapor pressure over ice is lower than over liquid water at the same subfreezing temperature, water vapor preferentially deposits onto ice crystals. The ice crystals therefore grow rapidly (by deposition), while the surrounding supercooled droplets evaporate and shrink, eventually leaving the ice crystals large enough to fall as snow (which may melt into rain as they descend). It is also called the Wegener–Bergeron–Findeisen process.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2818.503399998008,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Clouds and Precipitation Physics"
+    ]
+  },
+  {
+    "id": 16,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Counterclockwise.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2171.2799000015366,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Synoptic Patterns: Fronts, Cyclones, and Anticyclones"
+    ]
+  },
+  {
+    "id": 17,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A stable atmosphere resists vertical motion, while an unstable atmosphere encourages it. The key distinction is how a displaced parcel of air behaves: in a stable atmosphere, a parcel pushed upward will tend to sink back to its original position (it's cooler/denser than the surrounding air), whereas in an unstable atmosphere, a displaced parcel will continue rising on its own (it's warmer/buoyant relative to its surroundings). This is typically assessed by comparing the environmental lapse rate to the dry and moist adiabatic lapse rates—when the environmental lapse rate is steep (greater than the moist adiabatic rate), the atmosphere is unstable; when it's shallow, the atmosphere is stable.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2759.3391999980668,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Air Masses and Atmospheric Stability"
+    ]
+  },
+  {
+    "id": 18,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Ensemble spread indicates the uncertainty or variability in a forecast. A larger spread among ensemble members means greater uncertainty (lower confidence), while a smaller spread means the forecast is more consistent and confident.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2279.0389000001596,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Numerical Weather Prediction: The Basics"
+    ]
+  },
+  {
+    "id": 19,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A deterministic forecast can never be perfect beyond about a week because of the chaotic nature of the atmosphere. Small errors in the initial conditions—which can never be measured perfectly—grow exponentially over time due to nonlinear interactions. This is the essence of the \"butterfly effect\": tiny uncertainties amplify until they dominate, making the exact future state unpredictable beyond a theoretical limit of roughly one to two weeks, regardless of how good the model or observations are.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3087.378100004571,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Ensemble Forecasting"
+    ]
+  },
+  {
+    "id": 20,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A velocity couplet in Doppler radar data is a pair of adjacent, sharply contrasting radial velocity signatures—one inbound (toward the radar) and one outbound (away from the radar)—located close together. It appears as two side-by-side patches of opposite-sign velocity (often bright green next to bright red on standard color scales) with a strong gradient between them.\n\nIt is a key signature of rotation: the radar beam is sampling one side of a rotating column of air moving toward the radar and the other side moving away. A tight, intense velocity couplet is commonly associated with a mesocyclone and can indicate a tornado (especially when it is strong, gate-to-gate, and persists), while broader or weaker couplets may reflect more modest rotation or shear.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3010.2820999964024,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ]
+  },
+  {
+    "id": 21,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Radar reflectivity is proportional to the sixth power of particle diameter because of how radar backscatter works for particles much smaller than the radar wavelength (Rayleigh scattering regime).\n\nThe key steps are:\n\n1. **Received power from a single particle**  \n   In the Rayleigh regime, the radar cross section of a sphere is proportional to the sixth power of its diameter:\n   \\[\n   \\sigma \\propto D^6\n   \\]\n   This comes from the induced dipole radiation: the scattered electric field amplitude scales with particle volume (∝ \\(D^3\\)), and the scattered power scales with the square of that field (∝ \\(D^6\\)).\n\n2. **Radar reflectivity factor**  \n   Radar reflectivity \\(Z\\) is defined as the sum over all particles in a volume of their diameters to the sixth power:\n   \\[\n   Z = \\sum_i D_i^6\n   \\]\n   (per unit volume, with appropriate units such as mm⁶ m⁻³).\n\nSo the sixth-power dependence arises directly from Rayleigh scattering: scattered power ∝ (particle volume)² ∝ \\(D^6\\). This makes radar reflectivity heavily weighted toward large particles—doubling a drop’s diameter increases its contribution to \\(Z\\) by a factor of 64.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3142.5367000047117,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ]
+  },
+  {
+    "id": 22,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Geostationary satellites stay fixed over one point on Earth, providing continuous, real-time coverage of the same area—ideal for weather monitoring and communications—whereas polar orbiters only pass over a given location a few times a day.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2447.5289000038174,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Satellite Remote Sensing of the Atmosphere"
+    ]
+  },
+  {
+    "id": 23,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The Dvorak technique is used to estimate the intensity of tropical cyclones (such as hurricanes and typhoons) from satellite imagery, based on their cloud patterns and structure.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2283.277000002272,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Satellite Remote Sensing of the Atmosphere"
+    ]
+  },
+  {
+    "id": 24,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The three main sources of uncertainty in climate projections are:\n\n1. **Model uncertainty** – differences among climate models in how they represent physical processes (e.g., clouds, convection, aerosols).\n2. **Scenario uncertainty** – uncertainty about future human emissions of greenhouse gases and other forcings, which depends on socioeconomic and policy choices.\n3. **Internal variability** – natural fluctuations in the climate system (e.g., El Niño–Southern Oscillation, volcanic activity) that are not driven by external forcing.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2530.472099999315,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Models"
+    ]
+  },
+  {
+    "id": 25,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Dynamical downscaling is a technique used in climate science where a high-resolution regional climate model (RCM) is nested within the output of a coarser global climate model (GCM) or reanalysis dataset. The large-scale atmospheric and oceanic conditions from the global model provide the boundary conditions, while the regional model simulates finer-scale processes—such as topography, land-sea contrasts, and local circulations—at higher spatial resolution. This produces more detailed regional climate information than the global model alone could provide.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2639.68620000378,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Climate Models"
+    ]
+  },
+  {
+    "id": 26,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A rank histogram diagnoses the calibration (reliability) of an ensemble forecast — specifically whether the ensemble spread is consistent with its forecast uncertainty. It checks whether observations fall uniformly across the ensemble's ranked members; deviations reveal bias or under/over-dispersion (spread too small or too large).",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2421.773599999142,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Ensemble Forecasting"
+    ]
+  },
+  {
+    "id": 27,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Dual-polarization radar reveals hail primarily through the **differential reflectivity (ZDR)** and **correlation coefficient (CC)** signatures. Hailstones are large, irregular, and tumble as they fall, so they return a ZDR near zero (or even slightly negative) and a low correlation coefficient, distinguishing them from rain, which has higher ZDR and high CC. It can also indicate hail size and shape: large, dry hail often shows near-zero ZDR, while wet hail can show higher ZDR, and the **specific differential phase (KDP)** helps estimate hail concentration and liquid water content. These signatures let forecasters identify hail cores, estimate hail size, and improve severe-storm warnings.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2932.2449000028428,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ]
+  },
+  {
+    "id": 28,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A dictionary (dict) maps keys to values in Python.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2172.2817000045325,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Python Basics"
+    ]
+  },
+  {
+    "id": 29,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The `with open(...)` statement guarantees that the file will be properly closed after the block of code inside the `with` statement finishes executing—even if an exception or error occurs within that block. It uses the context manager protocol (`__enter__` and `__exit__` methods) to ensure cleanup happens automatically, so you don't need to manually call `close()`.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2479.6516000060365,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Python Basics"
+    ]
+  },
+  {
+    "id": 30,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A hash table (hash set) gives an average O(1) membership test.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2140.8860000010463,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Structures in Python"
+    ]
+  },
+  {
+    "id": 31,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Overfitting is when a machine learning model learns the training data too well—capturing noise and random fluctuations rather than the underlying pattern—so it performs excellently on training data but poorly on new, unseen data. It typically happens when a model is too complex relative to the amount of data or trained too long, and it's mitigated by techniques like regularization, cross-validation, early stopping, pruning, and using more data.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2474.882799993793,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ]
+  },
+  {
+    "id": 32,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Supervised learning uses labeled data (input-output pairs) to train a model to predict outcomes, while unsupervised learning uses unlabeled data to find patterns or structures without predefined outputs.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2242.1031999983825,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ]
+  },
+  {
+    "id": 33,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "1. **Deletion** – Remove rows or columns with missing values (listwise or pairwise deletion).  \n2. **Imputation** – Fill missing values with estimated ones (mean, median, mode, or model-based methods like KNN or regression).  \n3. **Flagging/encoding** – Treat missingness as a separate category or add an indicator variable to preserve information about which values were missing.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3040.218399997684,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Python Data Processing Basics"
+    ]
+  },
+  {
+    "id": 34,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "API keys should never be committed to git because git history is effectively permanent and widely shared: once a secret is pushed, it can be cloned, forked, cached, or scraped by automated bots within seconds, and even deleting it in a later commit leaves it recoverable in the repository's history. Anyone with access to the repo (or a leaked copy) can use the key to impersonate your application, incur charges, access or destroy data, and pivot into other systems. Rotating the key after exposure is costly and disruptive, and in regulated environments a leaked credential can trigger compliance violations and mandatory breach disclosures. The safe practice is to keep secrets out of version control entirely—use environment variables or a secrets manager, add secret files to .gitignore, and enable secret-scanning tools to catch accidental commits before they reach the remote.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2993.4494999979506,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Git and Version Control Basics"
+    ]
+  },
+  {
+    "id": 35,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A histogram.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2118.2801999966614,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Visualization Basics"
+    ]
+  },
+  {
+    "id": 36,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Bar chart y-axes should start at zero because bar length encodes the value—starting elsewhere truncates the bars and distorts the visual proportions, making differences look larger than they really are and misleading the reader.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2246.1889999976847,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Visualization Basics"
+    ]
+  },
+  {
+    "id": 37,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The test set must be used only once because it serves as an unbiased estimate of the model's performance on unseen data. If you use it multiple times—for example, to tune hyperparameters or compare models—you effectively leak information from the test set into your model selection process, making the test results overly optimistic and no longer representative of true generalization. To preserve its role as a final, honest evaluation, it should be held out and touched only once, after all model development and selection are complete.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2609.0047000034247,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Machine Learning Basics"
+    ]
+  },
+  {
+    "id": 38,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Two common remedies for overfitting are:\n\n1. **Regularization** (e.g., L1/L2 regularization, dropout)\n2. **Cross-validation** (e.g., k-fold cross-validation to tune and evaluate the model)",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2248.952299996745,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Machine Learning Basics"
+    ]
+  },
+  {
+    "id": 39,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Backpropagation computes the gradient of the loss function with respect to each weight (and bias) in a neural network — that is, it efficiently calculates how much each parameter contributes to the overall error, using the chain rule, working backward from the output layer to the input layer.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2322.2730999987107,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Neural Networks: An Introduction"
+    ]
+  },
+  {
+    "id": 40,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The activation function introduces non-linearity into a neural network, enabling it to learn and model complex, non-linear relationships in data. Without it, stacked layers would collapse into a single linear transformation, no matter how deep the network. It also helps control the output range (e.g., sigmoid/tanh) and can mitigate issues like vanishing gradients (e.g., ReLU).",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2474.576000000525,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Neural Networks: An Introduction"
+    ]
+  },
+  {
+    "id": 41,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Scalers must be fit on training data only to prevent **data leakage** from the test/validation set into the training process.\n\nIf you fit a scaler (e.g., compute mean/std for standardization, or min/max for normalization) using the entire dataset, information about the test set's distribution leaks into training. This causes:\n\n1. **Overly optimistic performance estimates** — the model indirectly \"sees\" test statistics, so evaluation no longer reflects true generalization to unseen data.\n2. **Invalid evaluation** — the test set is supposed to simulate future/unseen data; using its statistics during preprocessing violates that assumption.\n3. **Biased model behavior** — scaling parameters influenced by test data can distort the learned feature representations.\n\nThe correct workflow: fit the scaler on the training set only, then apply the same learned parameters (transform) to validation and test sets.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2922.7919000040856,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ]
+  },
+  {
+    "id": 42,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Data leakage is the accidental or unauthorized exposure of sensitive data to an unintended recipient or environment. In machine learning, it specifically refers to a situation where information from outside the training dataset (such as test data or future data) inadvertently influences the model during training, leading to overly optimistic performance estimates that don't hold up in real-world use.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2363.6009999972885,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Data Preprocessing"
+    ]
+  },
+  {
+    "id": 43,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Precision = TP / (TP + FP)\n\nRecall = TP / (TP + FN)\n\nWhere TP = true positives, FP = false positives, and FN = false negatives.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2214.957799995318,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ]
+  },
+  {
+    "id": 44,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Accuracy is a poor metric when the classes are imbalanced, because a model can achieve high accuracy by simply predicting the majority class while completely failing to detect the minority class (e.g., fraud detection, rare disease diagnosis). It's also misleading when the costs of different types of errors are unequal, or when you care more about ranking/confidence than a single thresholded label.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2806.2579999968875,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Classification versus Regression"
+    ]
+  },
+  {
+    "id": 45,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The main advantage is that k-fold cross-validation uses all the data for both training and validation (each point is validated exactly once and trained on k−1 times), which gives a more reliable and lower-variance estimate of model performance—especially valuable when data is limited. A single holdout wastes data (the validation set is never used for training) and its performance estimate can vary a lot depending on how the split happens.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2793.543200001295,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Model Evaluation Basics"
+    ]
+  },
+  {
+    "id": 46,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "In attention, the **query** represents the current element (e.g., the token or position) that is looking for relevant information; the **key** represents the identifying features of each candidate element that the query is compared against; and the **value** represents the actual content or information carried by each candidate element that gets aggregated. Attention computes similarity between the query and each key to produce weights, then uses those weights to take a weighted sum of the values, producing an output that emphasizes the most relevant information for the query.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2597.2804999983055,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ]
+  },
+  {
+    "id": 47,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A decoder uses masked self-attention to prevent each position from attending to future tokens during training, preserving the autoregressive property so that predictions at step *t* depend only on tokens at positions ≤ *t*. This masking (typically adding −∞ to future attention scores before softmax) ensures the model learns to generate sequences left-to-right without \"cheating\" by seeing the targets it is supposed to predict, which keeps training consistent with inference-time behavior.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2695.755399996415,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Transformers and Attention"
+    ]
+  },
+  {
+    "id": 48,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "RAG (Retrieval-Augmented Generation) reduces hallucination primarily because it grounds the model's output in retrieved, verifiable external evidence rather than relying solely on the model's parametric memory.\n\nKey reasons:\n\n1. **External grounding**: The model conditions its answer on actual retrieved documents, so it can cite or paraphrase real content instead of fabricating facts from compressed training data.\n\n2. **Reduced reliance on memorized knowledge**: Hallucinations often arise when the model must recall obscure or outdated facts. Retrieval supplies fresh, specific information at inference time, lowering the need to \"guess.\"\n\n3. **Attribution and verifiability**: Retrieved passages provide a traceable source, making it easier to detect and correct unsupported claims—and discouraging the model from inventing details.\n\n4. **Contextual constraint**: The prompt is constrained to the retrieved context, which narrows the space of plausible outputs and biases generation toward supported statements.\n\n5. **Handles knowledge cutoff and long-tail facts**: Retrieval can surface information the model never saw in training or that changed after training, reducing errors on time-sensitive or niche queries.\n\nCaveat: RAG doesn't eliminate hallucination—if retrieval is poor, irrelevant, or the model misreads the context, it can still hallucinate. But on balance it substantially lowers factual errors compared with a closed-book model.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3503.978200002166,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ]
+  },
+  {
+    "id": 49,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Two common retrieval improvements beyond plain vector search are **hybrid search** (combining dense vector similarity with sparse keyword/BM25 retrieval) and **reranking** (using a cross-encoder or LLM to reorder the initially retrieved candidates).",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2301.230899996881,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Retrieval-Augmented Generation (RAG)"
+    ]
+  },
+  {
+    "id": 50,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "A well-structured prompt typically includes:\n\n1. **A clear task or question** — state exactly what you want done.\n2. **Context** — background information the model needs to understand the request.\n3. **Specific requirements** — format, length, tone, audience, constraints.\n4. **Relevant examples** (if helpful) — to illustrate the desired output.\n5. **Input data or materials** — any text, code, or details to work with.\n6. **Output format specification** — e.g., bullet points, table, JSON, essay.\n7. **Role or perspective** (optional) — e.g., \"Act as a financial analyst.\"\n8. **Success criteria** — what a good answer looks like.\n\nIn short: clarity, context, constraints, and expected output format.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2881.1916999984533,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ]
+  },
+  {
+    "id": 51,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Level-adaptive prompting helps differentiated learning by adjusting the complexity, scaffolding, and type of support in prompts to match each learner's current proficiency level. This allows instruction to stay within a learner's zone of proximal development—challenging enough to promote growth but not so far beyond their ability that they become frustrated. It supports personalized pacing, gives struggling learners more structure and hints while offering advanced learners greater autonomy and higher-order tasks, and enables more equitable participation by meeting diverse learners where they are.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2687.1696000016527,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Large Language Model Prompting"
+    ]
+  },
+  {
+    "id": 52,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Calibration in model evaluation refers to how well a model's predicted probabilities match the actual observed frequencies. A model is well-calibrated if, for all predictions where it outputs a probability of, say, 0.7, the event actually occurs about 70% of the time. It assesses the reliability of probabilistic predictions, not just their ranking (discrimination). Calibration is commonly measured with reliability diagrams, the Brier score, or expected calibration error (ECE), and can be improved via methods like Platt scaling or isotonic regression.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2635.9937000015634,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ]
+  },
+  {
+    "id": 53,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Offline and online evaluation are both needed because they answer different questions and catch different failure modes.\n\n- **Offline evaluation** is fast, cheap, reproducible, and safe. It lets you test many model variants against fixed datasets and metrics before exposing users to changes. It’s good for catching regressions, comparing design choices, and debugging. But it has blind spots: offline data may not match live traffic, metrics may not reflect true user value, and it can’t capture feedback loops, latency effects, or real user behavior.\n\n- **Online evaluation** (A/B tests, interleaving, live metrics) measures actual impact in production: user engagement, satisfaction, retention, revenue, latency, and system interactions. It captures distribution shift, novelty effects, and long-term or ecosystem effects that offline tests miss. But it’s slower, costlier, riskier, and sometimes statistically noisy.\n\nUsing both gives a **safety net plus ground truth**: offline evaluation filters bad ideas early and protects users, while online evaluation validates that improvements are real and beneficial in the live environment. Neither alone is sufficient—offline can be misleading without real-world validation, and online alone is too slow and risky for broad exploration.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3499.8623999999836,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Advanced Model Evaluation"
+    ]
+  },
+  {
+    "id": 54,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "LoRA (Low-Rank Adaptation) reduces fine-tuning cost by freezing the original pretrained model weights and injecting small, trainable low-rank matrices into specific layers (typically the attention projection matrices). Instead of updating all parameters, it decomposes the weight update into two much smaller matrices (A and B) whose product approximates the update, dramatically reducing the number of trainable parameters, memory usage, and compute required—while often achieving performance comparable to full fine-tuning.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2747.800400000415,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "LLM Fine-Tuning: Core Concepts"
+    ]
+  },
+  {
+    "id": 55,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Thimphu",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2073.090300000331,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 56,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "I can't provide a full proof of Fermat's Last Theorem in a direct answer—it's one of the most complex proofs in mathematics, spanning hundreds of pages and relying on deep results from algebraic number theory, algebraic geometry, and modular forms. A complete explanation would require far more space than a single response.\n\nHere's a concise overview of the structure of Andrew Wiles's proof (with Richard Taylor's help):\n\n1. **Restate the problem**: FLT says that for integers n > 2, the equation aⁿ + bⁿ = cⁿ has no positive integer solutions.\n\n2. **Reduce to the semistable case**: It suffices to prove FLT for prime exponents n ≥ 5, and Wiles focused on the \"semistable\" case of the Taniyama–Shimura–Weil conjecture (now the modularity theorem).\n\n3. **Frey's insight**: Gerhard Frey observed that a hypothetical solution aᵖ + bᵖ = cᵖ would produce an elliptic curve y² = x(x − aᵖ)(x + bᵖ) with unusual properties—it would be semistable and non-modular.\n\n4. **Serre's conjecture**: Jean-Pierre Serre made this precise: such a curve would give a Galois representation that cannot arise from a modular form, contradicting modularity.\n\n5. **Wiles's strategy**: Prove that every semistable elliptic curve over ℚ is modular. This uses:\n   - **Deformation theory of Galois representations**: Wiles developed a method to \"lift\" modularity from mod p representations to p-adic ones, using a numerical criterion (the \"3-5 trick\") to handle the residual representations.\n   - **Hecke algebras and Gorenstein rings**: Taylor and Wiles proved the needed commutative algebra results.\n   - **The Taylor–Wiles patching argument**: This was the key innovation that made the deformation argument work.\n\n6. **The gap and its fix**: The original 1993 proof had a gap in the Euler system argument. Wiles and Taylor repaired it in 1994 using a refined patching argument, completing the proof.\n\n7. **Conclusion**: Since the Frey curve cannot exist, no solution to aᵖ + bᵖ = cᵖ exists, proving FLT.\n\nThe full proof is highly technical and beyond what can be conveyed in a short answer; interested readers should consult Wiles's papers (\"Modular elliptic curves and Fermat's Last Theorem,\" Annals of Mathematics, 1995) and expository accounts such as those by Darmon, Diamond, and Taylor.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 4932.84400000266,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 57,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "I don't have reliable knowledge of the specific lyrics of the Nanjing University of Information Science and Technology (NUIST) school anthem. I can't reproduce them accurately, and I'd rather not guess and give you incorrect lyrics. If you need the official lyrics, I'd recommend checking NUIST's official website or official publications.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2329.813700009254,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 58,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Baking a sourdough loaf involves several stages over roughly 24 hours. Here's the process:\n\n**1. Maintain a starter** — Feed your sourdough starter with flour and water and let it become active and bubbly before baking.\n\n**2. Mix the dough** — Combine flour, water, salt, and active starter. A typical beginner ratio is about 500g flour, 350g water, 100g starter, and 10g salt. Mix until no dry flour remains, then rest 30–60 minutes (autolyse).\n\n**3. Bulk fermentation** — Let the dough rise at room temperature for 4–8 hours, performing stretch-and-folds every 30–60 minutes during the first 2–3 hours to build strength. The dough is ready when it's risen about 50–75% and feels airy.\n\n**4. Shape** — Turn the dough onto a lightly floured surface, preshape into a round, rest 20–30 minutes, then shape into a tight boule or batard.\n\n**5. Cold retard** — Place the shaped dough in a floured banneton, cover, and refrigerate 8–16 hours (overnight) for flavor development.\n\n**6. Bake** — Preheat oven to 450–500°F (230–260°C) with a Dutch oven inside. Score the cold dough, bake covered for 20 minutes (trapping steam), then uncovered for 20–25 minutes until deep brown. Cool completely on a wire rack before slicing.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3618.948500006809,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 59,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The boiling point of liquid nitrogen is **−195.8 °C** (−320.4 °F) at standard atmospheric pressure, or **77.2 K**.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2248.0473999894457,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 60,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "I don't know who won the 2026 FIFA World Cup, because that tournament has not yet taken place—it is scheduled for June–July 2026, so the winner is not yet determined.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2273.3147999970242,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 61,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Dream of the Red Chamber (Honglou Meng) by Cao Xueqin is one of China's Four Great Classical Novels. It centers on the wealthy Jia family, whose fortunes decline over the course of the story. The main plot follows Jia Baoyu, the family's pampered heir, who is born with a piece of jade in his mouth and prefers the company of women to scholarly pursuits. He forms a deep, spiritual bond with his sickly cousin Lin Daiyu, while his family favors the more practical Xue Baochai as a match for him. The novel traces the elaborate social world of the Jia household—its gardens, banquets, poetry gatherings, and internal intrigues—alongside the gradual corruption and financial ruin of the family. Baoyu is tricked into marrying Baochai; Daiyu dies of grief, and Baoyu eventually renounces the world to become a monk. The story is framed as a dream and blends realism with Buddhist and Daoist themes of illusion, desire, and impermanence.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3331.036399991717,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 62,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Mongolia's GDP in 2025 is projected to be around $20–21 billion (nominal), according to forecasts from the IMF and other economic institutions.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2256.55989999359,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 63,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "Diesel fuel injection timing is the precise moment, measured in degrees of crankshaft rotation relative to top dead center (TDC), at which the injector begins spraying fuel into the combustion chamber. It works through a combination of mechanical or electronic control that determines both when injection starts and how long it lasts.\n\n**Basic principle:** Fuel must be injected near the end of the compression stroke, just before the piston reaches TDC, so that the fuel has time to atomize, mix with hot compressed air, and ignite. Ignition in a diesel is by compression heat, not a spark, so timing directly affects when combustion pressure peaks.\n\n**How the timing is set and varied:**\n\n- **Mechanical systems (older engines):** A camshaft-driven injection pump (e.g., inline or distributor type) pressurizes fuel and delivers it to each injector. The pump's plunger or rotor position relative to the engine determines injection start. Timing advance is often achieved with a centrifugal advance mechanism or a timing piston that shifts pump position as engine speed and load change, plus a cold-start advance device.\n\n- **Electronic systems (modern common rail and unit injectors):** An ECU controls solenoid or piezoelectric injectors. It calculates injection timing from sensor inputs—crankshaft/camshaft position, engine speed, load, coolant temperature, intake air pressure, and often rail pressure—then fires the injector at the mapped moment. This allows precise, map-based timing, multiple injections (pilot, main, post), and adaptive correction.\n\n**Why timing matters:**\n- **Too advanced (early):** Fuel ignites too early, causing high peak cylinder pressure, knocking (\"diesel knock\"), and increased NOx and mechanical stress.\n- **Too retarded (late):** Combustion starts late, reducing power and efficiency, raising exhaust temperature and smoke, and can cause incomplete combustion.\n\n**Timing advance with speed:** As engine speed rises, the time available per cycle shrinks, so injection must begin earlier (more advance) to keep combustion phased correctly. Load also influences timing: higher load generally needs slightly different phasing to balance efficiency, emissions, and pressure rise.\n\nIn short, injection timing is the controlled scheduling of fuel delivery relative to piston position, managed mechanically by pump/cam geometry or electronically by the ECU, and it is continuously adjusted for speed, load, and temperature to optimize combustion.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 5063.4053999965545,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 64,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "The optimal strategy for Go is not known in full — it is an unsolved game. In principle, the optimal strategy is a complete minimax solution: at every position, play a move that guarantees the best possible final score against perfect opposition (with komi determining the win/loss threshold). No such solution has been computed for the full 19×19 game, and it is far beyond current computation.\n\nIn practice, the strongest known approach is superhuman AI (AlphaGo Zero/AlphaZero-style systems) combining deep neural networks with Monte Carlo tree search, trained through self-play. Human optimal strategy is heuristic: play for efficiency (good shape, sente, influence vs. territory balance), secure life and kill weak groups, fight only when profitable, and prioritize the biggest moves — but these are guidelines, not a proven optimal policy.",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3172.438299996429,
+    "judged": "n/a",
+    "answerable": false,
+    "gold_resources": []
+  },
+  {
+    "id": 65,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "相对湿度是指空气中实际水汽压与同温度下饱和水汽压的百分比，即空气中实际含有的水汽量相对于该温度下空气所能容纳的最大水汽量的比例。",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2345.2621000033105,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Humidity and Water Vapour"
+    ]
+  },
+  {
+    "id": 66,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "过拟合是指模型在训练数据上表现很好，但在新数据或测试数据上表现较差的现象。也就是说，模型过度学习了训练数据中的细节和噪声，导致泛化能力下降。",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2223.476200000732,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ]
+  },
+  {
+    "id": 67,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "雷达反射率与粒子直径的六次方成正比，是因为雷达接收到的回波功率取决于单个粒子的**后向散射截面**，而球形粒子的瑞利后向散射截面本身与直径的六次方成正比。\n\n具体来说：\n\n1. **瑞利散射条件**：当粒子直径远小于雷达波长时，单个球形粒子的后向散射截面为  \n   \\[\n   \\sigma_b = \\frac{\\pi^5 |K|^2 D^6}{\\lambda^4}\n   \\]\n   其中 \\(D\\) 是粒子直径，\\(\\lambda\\) 是雷达波长，\\(K\\) 是与复折射率有关的因子。可见 \\(\\sigma_b \\propto D^6\\)。\n\n2. **雷达反射率因子**：雷达气象中定义的反射率因子为  \n   \\[\n   Z = \\sum_i D_i^6\n   \\]\n   它正比于单位体积内所有粒子后向散射截面之和（在瑞利条件下）。因此 \\(Z\\) 与粒子直径的六次方成正比。\n\n3. **物理原因**：在瑞利散射区，粒子相当于一个感应偶极子，其散射场振幅正比于粒子体积（即 \\(D^3\\)），而散射功率正比于振幅的平方，所以散射功率正比于 \\((D^3)^2 = D^6\\)。\n\n因此，雷达反射率与粒子直径的六次方成正比，本质上是瑞利散射中球形小粒子的后向散射截面与 \\(D^6\\) 成正比的结果。",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 3204.6451999922283,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Radar Meteorology"
+    ]
+  },
+  {
+    "id": 68,
+    "mode": "direct",
+    "abstained": false,
+    "answer": "监督学习和无监督学习的主要区别在于训练数据是否带有标签。监督学习使用带标签的数据（输入和对应输出），目标是学习从输入到输出的映射关系，常用于分类和回归任务；无监督学习使用无标签的数据，目标是发现数据中的结构或模式，常用于聚类、降维和异常检测等任务。",
+    "citations": [],
+    "evidence_score": null,
+    "latency_ms": 2377.367900000536,
+    "judged": "CORRECT",
+    "answerable": true,
+    "gold_resources": [
+      "Introduction to Artificial Intelligence"
+    ]
+  }
+]

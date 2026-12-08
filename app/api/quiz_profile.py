@@ -128,12 +128,28 @@ def complete_task(
     if recorded:
         p = crud.get_profile(db, user["username"])
         if p is not None:
-            updated = update_profile_after_task(p, resource)
+            # Cautious mastery rule: a weak point clears only after TWO completed
+            # resources cover it — one completion is practice, not mastery.
+            MASTERY_THRESHOLD = 2
+            completed = db.execute(
+                select(TaskRecord).where(TaskRecord.username == user["username"])
+            ).scalars().all()
+            cover_counts: dict[str, int] = {}
+            for record in completed:
+                done_resource = db.get(Resource, record.resource_id)
+                if done_resource is None:
+                    continue
+                for kp in done_resource.knowledge_points or []:
+                    cover_counts[kp] = cover_counts.get(kp, 0) + 1
+            weak_points = [
+                kp for kp in (p.weak_points or [])
+                if cover_counts.get(kp, 0) < MASTERY_THRESHOLD
+            ]
             crud.upsert_profile(
                 db, user["username"],
-                discipline=updated.discipline, level=updated.level,
-                weak_points=updated.weak_points, goals=updated.goals,
-                quiz_score=updated.quiz_score,
+                discipline=p.discipline, level=p.level,
+                weak_points=weak_points, goals=p.goals,
+                quiz_score=p.quiz_score,
             )
         crud.add_activity_log(
             db, user["username"], "task_complete", {"resource_id": body.resource_id}

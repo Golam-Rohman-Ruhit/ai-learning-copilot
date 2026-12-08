@@ -39,8 +39,57 @@ def render_login():
         st.rerun()
 
 
+def _render_answer(body):
+    """Render a Q&A result from session state — survives page reruns."""
+    if body["abstained"]:
+        st.warning(body["text"])
+        return
+    st.markdown(body["text"])
+    with st.expander(
+        f"Sources ({len(body['citations'])}) — evidence {body['evidence_score']:.2f}"
+    ):
+        for i, citation in enumerate(body["citations"], start=1):
+            page = citation.get("page", 0)
+            page_text = f" — page {page}" if page else ""
+            st.markdown(
+                f"**[{i}] {citation['title']}** — chunk {citation['chunk_index']}{page_text}"
+            )
+            st.caption(citation["text_excerpt"])
+            if page and st.toggle(
+                f"Preview page {page}", key=f"prev_{citation['resource_id']}_{i}"
+            ):
+                with get_api() as api:
+                    try:
+                        preview = api.get(
+                            f"/kb/resource/{citation['resource_id']}/page/{page}/image"
+                        )
+                        preview.raise_for_status()
+                        st.image(preview.content, caption=f"{citation['title']} — p. {page}")
+                    except httpx.HTTPError:
+                        st.caption("Preview unavailable for this source.")
+            if st.button(
+                f"Read source page {page}" if page else "Read source",
+                key=f"src_{citation['resource_id']}_{i}",
+            ):
+                with get_api() as api:
+                    try:
+                        source = api.get(f"/kb/resource/{citation['resource_id']}/file")
+                        source.raise_for_status()
+                    except httpx.HTTPError as exc:
+                        st.error(f"Source unavailable: {exc}")
+                        continue
+                st.download_button(
+                    f"Download {citation['title'][:40]}{page_text}",
+                    data=source.content,
+                    file_name=f"{citation['resource_id']}_p{page or 1}.pdf",
+                    key=f"dl_{citation['resource_id']}_{i}",
+                )
+
+
 def render_ask():
     st.header("Ask a question")
+    if st.session_state.get("last_answer"):
+        _render_answer(st.session_state["last_answer"])
     question = st.text_area("Your question", placeholder="e.g. Why does wind blow?")
     discipline = st.selectbox("Discipline", DISCIPLINES, key="ask_discipline")
     mode = st.selectbox(
@@ -62,50 +111,8 @@ def render_ask():
                 except httpx.HTTPError as exc:
                     st.error(f"Backend error: {exc}")
                     return
-        body = response.json()
-        if body["abstained"]:
-            st.warning(body["text"])
-        else:
-            st.markdown(body["text"])
-            with st.expander(
-                f"Sources ({len(body['citations'])}) — evidence {body['evidence_score']:.2f}"
-            ):
-                for i, citation in enumerate(body["citations"], start=1):
-                    page = citation.get("page", 0)
-                    page_text = f" — page {page}" if page else ""
-                    st.markdown(
-                        f"**[{i}] {citation['title']}** — chunk {citation['chunk_index']}{page_text}"
-                    )
-                    st.caption(citation["text_excerpt"])
-                    if page and st.toggle(
-                        f"Preview page {page}", key=f"prev_{citation['resource_id']}_{i}"
-                    ):
-                        with get_api() as api:
-                            try:
-                                preview = api.get(
-                                    f"/kb/resource/{citation['resource_id']}/page/{page}/image"
-                                )
-                                preview.raise_for_status()
-                                st.image(preview.content, caption=f"{citation['title']} — p. {page}")
-                            except httpx.HTTPError:
-                                st.caption("Preview unavailable for this source.")
-                    if st.button(
-                        f"Read source page {page}" if page else "Read source",
-                        key=f"src_{citation['resource_id']}_{i}",
-                    ):
-                        with get_api() as api:
-                            try:
-                                source = api.get(f"/kb/resource/{citation['resource_id']}/file")
-                                source.raise_for_status()
-                            except httpx.HTTPError as exc:
-                                st.error(f"Source unavailable: {exc}")
-                                continue
-                        st.download_button(
-                            f"Download {citation['title'][:40]}{page_text}",
-                            data=source.content,
-                            file_name=f"{citation['resource_id']}_p{page or 1}.pdf",
-                            key=f"dl_{citation['resource_id']}_{i}",
-                        )
+        st.session_state["last_answer"] = response.json()
+        st.rerun()
 
 
 def render_quiz():
@@ -199,6 +206,26 @@ def render_recommendations():
                 f"0.4·K({breakdown['K']}) + 0.2·D({breakdown['D']})"
             )
             st.caption("Knowledge points: " + ", ".join(item["knowledge_points"]))
+            if st.button("Read source", key=f"open_{item['resource_id']}"):
+                with get_api() as api:
+                    try:
+                        source = api.get(f"/kb/resource/{item['resource_id']}/file")
+                        source.raise_for_status()
+                        preview = api.get(
+                            f"/kb/resource/{item['resource_id']}/page/1/image"
+                        )
+                        if preview.status_code == 200:
+                            st.image(preview.content, width=300,
+                                     caption=f"{item['title']} — page 1")
+                    except httpx.HTTPError as exc:
+                        st.error(f"Source unavailable: {exc}")
+                        continue
+                st.download_button(
+                    f"Download {item['title'][:40]}",
+                    data=source.content,
+                    file_name=f"resource_{item['resource_id']}.pdf",
+                    key=f"dl_rec_{item['resource_id']}",
+                )
             if st.button("Mark complete", key=f"done_{item['resource_id']}"):
                 with get_api() as api:
                     try:

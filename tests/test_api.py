@@ -429,6 +429,38 @@ def test_source_file_student_only_and_approved_only(client):
     assert client.get(f"/kb/resource/{rid}/file").status_code == 401
     client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
     assert client.get(f"/kb/resource/{rid}/file", headers=student).status_code == 200
+    # teachers need the same access to inspect sources before review decisions
+    assert client.get(f"/kb/resource/{rid}/file", headers=headers).status_code == 200
+
+
+def test_weak_point_removed_only_after_two_covering_completions(client):
+    """Cautious rule: one completion is not mastery — two covering resources are."""
+    headers = teacher_headers(client)
+    created = []
+    for title in ("Cover One", "Cover Two"):
+        up = upload(client, headers, title=title, knowledge_points="atmosphere-basics",
+                    discipline="meteorology-geoscience", level="foundation")
+        rid = up.json()["id"]
+        client.post(f"/resources/{rid}/review", json={"status": "approved"}, headers=headers)
+        created.append(rid)
+    student = student_headers(client, "stu_cautious")
+    client.post(
+        "/quiz/submit",
+        json={
+            "discipline": "meteorology-geoscience", "goals": [],
+            "answers": [{"question_id": 9, "selected_index": 0},
+                        {"question_id": 10, "selected_index": 1}],  # 1/2 correct on both KPs
+        },
+        headers=student,
+    )
+    profile = client.get("/profile", headers=student).json()
+    assert "atmosphere-basics" in profile["weak_points"]
+    client.post("/tasks/complete", json={"resource_id": created[0]}, headers=student)
+    profile = client.get("/profile", headers=student).json()
+    assert "atmosphere-basics" in profile["weak_points"]  # one completion: still weak
+    client.post("/tasks/complete", json={"resource_id": created[1]}, headers=student)
+    profile = client.get("/profile", headers=student).json()
+    assert "atmosphere-basics" not in profile["weak_points"]  # two completions: mastered
 
 
 def test_batch_reseed_endpoint(client):
