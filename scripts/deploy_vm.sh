@@ -2,13 +2,13 @@
 # One-shot production deployment to a fresh Ubuntu VM.
 #
 # Usage (from your machine):
-#   DOMAIN=copilotstrata.com SSH_HOST=<droplet-ip> bash scripts/deploy_vm.sh
+#   DOMAIN=golamrohmanruhit.tech SSH_HOST=<droplet-ip> bash scripts/deploy_vm.sh
 #
 # Steps: docker install -> repo clone -> prod env -> nginx domain fill ->
 # initial cert issuance -> compose up -> seed check.
 set -euo pipefail
 
-DOMAIN="${DOMAIN:?set DOMAIN, e.g. copilotstrata.com}"
+DOMAIN="${DOMAIN:?set DOMAIN, e.g. golamrohmanruhit.tech}"
 SSH_HOST="${SSH_HOST:?set SSH_HOST to the droplet IP}"
 SSH_USER="${SSH_USER:-root}"
 REPO_URL="${REPO_URL:-https://github.com/Golam-Rohman-Ruhit/ai-learning-copilot.git}"
