@@ -35,6 +35,17 @@ def test_run_rag_captures_llm_errors(monkeypatch):
     assert "ERROR" in rows[0]["answer"]
 
 
+def test_effective_abstained_from_answer_text():
+    """Model-generated refusals (abstained=False but refusal wording) must count."""
+    from app.llm.prompts import ABSTAIN_MESSAGE
+    from scripts.eval_qa import effective_abstained
+
+    refusal = {"abstained": False, "answer": ABSTAIN_MESSAGE}
+    assert effective_abstained(refusal) is True
+    normal = {"abstained": False, "answer": "The answer is ..."}
+    assert effective_abstained(normal) is False
+
+
 def test_summarize_handles_direct_mode_rows():
     """Direct-LLM rows have no recall/citation fields — summarize must tolerate."""
     from scripts.eval_qa import summarize

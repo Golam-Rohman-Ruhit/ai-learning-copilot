@@ -8,6 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.config import PROJECT_ROOT  # noqa: E402
+from scripts.eval_qa import effective_abstained  # noqa: E402
 
 RESULTS = PROJECT_ROOT / "results"
 REPORT_PATH = PROJECT_ROOT / "docs" / "evaluation" / "evaluation-report.md"
@@ -16,7 +17,8 @@ MODES = ("direct", "baseline_rag", "filtered_rag")
 
 def load(mode: str) -> list[dict]:
     with (RESULTS / f"expA_{mode}.json").open(encoding="utf-8") as fh:
-        return json.load(fh)
+        data = json.load(fh)
+    return [{**r, "abstained": effective_abstained(r)} for r in data]
 
 
 def _mean(values) -> float:
@@ -85,7 +87,7 @@ def expa2_model_rows() -> list[str] | None:
              "| Model | Correctness | Abstained | Recall@5 | Citation acc | Latency (ms) |",
              "|-------|-------------|-----------|----------|--------------|--------------|"]
     for name, filename in present:
-        data = load(filename.removesuffix(".json"))
+        data = load(filename[len("expA_"):-len(".json")])
         answerable = [r for r in data if r["answerable"]]
         judged = [r for r in answerable if r["judged"] in ("CORRECT", "INCORRECT")]
         correct = sum(1 for r in judged if r["judged"] == "CORRECT")
